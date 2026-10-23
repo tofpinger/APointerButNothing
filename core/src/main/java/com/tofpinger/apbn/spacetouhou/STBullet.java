@@ -1,0 +1,84 @@
+package com.tofpinger.apbn.spacetouhou;
+
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.Pool;
+import com.tofpinger.apbn.APointerButNothing;
+
+public class STBullet implements Pool.Poolable {
+    public Vector2 pos = new Vector2();
+    public Vector2 vel = new Vector2();
+    public float angle = 0f;
+    public boolean alive = false;
+    public boolean isPlayerBullet = false;
+    public TextureRegion region;
+
+    @Override
+    public void reset() {
+        pos.set(0f, 0f);
+        vel.set(0f, 0f);
+        angle = 0f;
+        alive = false;
+        isPlayerBullet = false;
+        region = null;
+    }
+
+    public static void spawn5Bullets(Pool<STBullet> bulletPool, Array<STBullet> activeBullets, float posX, float posY, float speed, TextureRegion bulletRegion, boolean isPlayerBullet) {
+        float angleStep = 10f;
+
+        for (int i = 0; i < 5; ++i) {
+            float angle = 70f + i * angleStep;
+
+            STBullet b = bulletPool.obtain();
+            b.pos.set(posX, posY);
+            b.vel.x = speed * MathUtils.cosDeg(angle);
+            b.vel.y = speed * MathUtils.sinDeg(angle);
+            b.angle = angle;
+            b.region = bulletRegion;
+            b.isPlayerBullet = isPlayerBullet;
+            b.alive = true;
+
+            activeBullets.add(b);
+        }
+    }
+
+    public static void updateBullets(Pool<STBullet> bulletPool, Array<STBullet> activeBullets, float delta) {
+        for (int i = activeBullets.size - 1; i >= 0; --i) {
+            STBullet b = activeBullets.get(i);
+            if (!b.alive) continue;
+
+            b.pos.x += b.vel.x * delta;
+            b.pos.y += b.vel.y * delta;
+
+            final float epsilon = 50f;
+            if (b.pos.y > APointerButNothing.V_HEIGHT + epsilon || b.pos.x < -epsilon || b.pos.x > APointerButNothing.V_WIDTH + epsilon) {
+                b.alive = false;
+                activeBullets.removeIndex(i);
+                bulletPool.free(b);
+            }
+        }
+    }
+
+    public static void drawBullets(Pool<STBullet> bulletPool, Array<STBullet> activeBullets, SpriteBatch batch) {
+        for (STBullet b : activeBullets) {
+            if (b.region == null) continue;
+
+            if (b.isPlayerBullet) {
+                float width = b.region.getRegionWidth();
+                float height = b.region.getRegionHeight();
+                batch.draw(
+                    b.region,
+                    b.pos.x - width/2f, b.pos.y - height/2f,
+                    width/2f, height/2f,
+                    width, height,
+                    1f, 1f, b.angle - 90f
+                );
+            }
+
+            // TODO: draw enemy bullets
+        }
+    }
+}

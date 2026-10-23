@@ -96,7 +96,7 @@ public class DancingLineScreen extends ScreenAdapter {
 
         // Camera & Viewport init
         camera = new OrthographicCamera();
-        viewport = new FitViewport(1366, 768, camera);
+        viewport = new FitViewport(APointerButNothing.V_WIDTH, APointerButNothing.V_HEIGHT, camera);
         stage = new Stage(viewport, game.batch);
         shapeRenderer = new ShapeRenderer();
 

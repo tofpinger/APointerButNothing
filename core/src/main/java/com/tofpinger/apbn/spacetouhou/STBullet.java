@@ -12,6 +12,8 @@ public class STBullet implements Pool.Poolable {
     public Vector2 pos = new Vector2();
     public Vector2 vel = new Vector2();
     public float angle = 0f;
+    public float scaleX = 1f;
+    public float scaleY = 1f;
     public boolean alive = false;
     public boolean isPlayerBullet = false;
     public TextureRegion region;
@@ -21,22 +23,29 @@ public class STBullet implements Pool.Poolable {
         pos.set(0f, 0f);
         vel.set(0f, 0f);
         angle = 0f;
+        scaleX = 1f;
+        scaleY = 1f;
         alive = false;
         isPlayerBullet = false;
         region = null;
     }
 
-    public static void spawn5Bullets(Pool<STBullet> bulletPool, Array<STBullet> activeBullets, float posX, float posY, float speed, TextureRegion bulletRegion, boolean isPlayerBullet) {
-        float angleStep = 10f;
+    // Some spawning patterns
+    public static void spawn5Bullets(Pool<STBullet> bulletPool, Array<STBullet> activeBullets,
+                                     float startX, float startY, float scaleX, float scaleY,
+                                     float speed, TextureRegion bulletRegion, boolean isPlayerBullet) {
+        float angleStep = 15f;
 
         for (int i = 0; i < 5; ++i) {
-            float angle = 70f + i * angleStep;
+            float angle = 60f + i * angleStep;
 
             STBullet b = bulletPool.obtain();
-            b.pos.set(posX, posY);
+            b.pos.set(startX, startY);
             b.vel.x = speed * MathUtils.cosDeg(angle);
             b.vel.y = speed * MathUtils.sinDeg(angle);
             b.angle = angle;
+            b.scaleX = scaleX;
+            b.scaleY = scaleY;
             b.region = bulletRegion;
             b.isPlayerBullet = isPlayerBullet;
             b.alive = true;
@@ -45,6 +54,57 @@ public class STBullet implements Pool.Poolable {
         }
     }
 
+    public static void spawnRing(Pool<STBullet> bulletPool, Array<STBullet> activeBullets,
+                                 float startX, float startY, float scaleX, float scaleY,
+                                 float speed, TextureRegion bulletRegion, boolean isPlayerBullet,
+                                 float bulletNum) {
+        float angleStep = 360f/bulletNum;
+
+        for (int i = 0; i < bulletNum; ++i) {
+            float angle = i * angleStep;
+
+            STBullet b = bulletPool.obtain();
+            b.pos.set(startX, startY);
+            b.vel.x = speed * MathUtils.cosDeg(angle);
+            b.vel.y = speed * MathUtils.sinDeg(angle);
+            b.angle = angle;
+            b.scaleX = scaleX;
+            b.scaleY = scaleY;
+            b.region = bulletRegion;
+            b.isPlayerBullet = isPlayerBullet;
+            b.alive = true;
+
+            activeBullets.add(b);
+        }
+    }
+
+    public static float spawnSpiral(Pool<STBullet> bulletPool, Array<STBullet> activeBullets,
+                                    float startX, float startY, float scaleX, float scaleY,
+                                    float speed, TextureRegion bulletRegion, boolean isPlayerBullet,
+                                    float sumAngle, float currentAngle, float angleStep, int armNum) {
+        float armStep = sumAngle / armNum;      // sumAngle should be 360f
+
+        for (int i = 0; i < armNum; ++i) {
+            float angle = currentAngle + i * armStep;
+
+            STBullet b = bulletPool.obtain();
+            b.pos.set(startX, startY);
+            b.vel.x = speed * MathUtils.cosDeg(angle);
+            b.vel.y = speed * MathUtils.sinDeg(angle);
+            b.angle = angle;
+            b.scaleX = scaleX;
+            b.scaleY = scaleY;
+            b.region = bulletRegion;
+            b.isPlayerBullet = isPlayerBullet;
+            b.alive = true;
+
+            activeBullets.add(b);
+        }
+
+        return (currentAngle + angleStep) % sumAngle;
+    }
+
+    // Bullet handling
     public static void updateBullets(Pool<STBullet> bulletPool, Array<STBullet> activeBullets, float delta) {
         for (int i = activeBullets.size - 1; i >= 0; --i) {
             STBullet b = activeBullets.get(i);
@@ -74,7 +134,7 @@ public class STBullet implements Pool.Poolable {
                     b.pos.x - width/2f, b.pos.y - height/2f,
                     width/2f, height/2f,
                     width, height,
-                    1f, 1f, b.angle - 90f
+                    b.scaleX, b.scaleY, b.angle - 90f
                 );
             }
 

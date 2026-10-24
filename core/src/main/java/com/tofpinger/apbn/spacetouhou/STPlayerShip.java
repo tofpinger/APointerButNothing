@@ -14,6 +14,7 @@ public class STPlayerShip {
     public float speed = 400f;
     public float width = 64f;
     public float height = 64f;
+    public float hitboxRadius = 4f;
     private Texture texture;
 
     public STPlayerShip(float startX, float startY, Texture texture) {

@@ -41,18 +41,19 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     // HUD stage decl
     private Stage hudStage;
     private Viewport hudViewport;
-    private final int hudPad = 10;
+    private int hudPad;
     private float stageTime;
 
     // UI elements decl
+    private final int MAX_HEART_NUM = 10;
     private Image[] heartImages;
-    private final int heartNum = 3;
-    private final int heartSize = 32;
-    private final int heartPad = 4;
+    private int heartNum;
+    private int heartSize;
+    private int heartPad;
     private Drawable brokenHeartDrawable;
     private Label scoreLabel;
-    private int playerHealth = 3;
-    private int score = 0;
+    private int playerHealth;
+    private int score;
 
     // Background decl&init
     private Texture bgTile;
@@ -65,7 +66,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     private Pool<STBullet> bulletPool;
     private TextureRegion bulletRegion;
 
-    // playerShip decl
+    // player decl
     private Texture playerTex;
     private STPlayerShip player;
     private float playerFireRate = 0.075f;
@@ -110,6 +111,12 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         hudTable.top().left();
         hudTable.setFillParent(true);
 
+        hudPad = 10;
+
+        heartNum = MAX_HEART_NUM;
+        heartSize = 32;
+        heartPad = 4;
+
         // red & broken hearts init
         Texture redHeartTex = game.assets.get("textures/ui/ui_red_heart.png", Texture.class);
         Texture brokenHeartTex = game.assets.get("textures/ui/ui_broken_heart.png", Texture.class);
@@ -136,7 +143,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     @Override
     public void show() {
         // UI elements init
-        playerHealth = 3;
+        playerHealth = MAX_HEART_NUM;
         score = 0;
         state = GameState.RUNNING;
         stageTime = 0f;
@@ -227,7 +234,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     }
 
     public void addScore(int amount) {
-        this.score += amount; // NEED HANDLING FOR OVERFLOW!!!!!!!!
+        this.score = Math.min(this.score + amount, 9999999);
         scoreLabel.setText(String.format("ĐIỂM: %07d", score));
     }
 
@@ -238,8 +245,9 @@ public class SpaceTouhouScreen extends ScreenAdapter {
 
         if (isShooting && playerShootTimer >= playerFireRate) {
             playerShootTimer = 0f;
-            STBullet.spawn5Bullets(bulletPool, activeBullets, player.pos.x, player.pos.y, playerShootSpeed, playerLaserRegion, true);
-            playerShootSFX.play(0.5f, 1f, 1f);
+            STBullet.spawn5Bullets(bulletPool, activeBullets, player.pos.x, player.pos.y + player.height/2f,
+                                    0.5f, 0.5f, playerShootSpeed, playerLaserRegion, true);
+            playerShootSFX.play(0.5f, 1f, 0f);
         }
     }
 

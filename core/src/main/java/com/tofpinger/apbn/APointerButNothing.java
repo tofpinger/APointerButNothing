@@ -67,6 +67,11 @@ public class APointerButNothing extends Game {
         assets.load("textures/ships/playerShip1_red.png", Texture.class);
         assets.load("textures/ships/lasers/laserBlue01.png", Texture.class);
 
+        assets.load("textures/ships/meteors/meteorBrown_big1.png", Texture.class);
+        assets.load("textures/ships/enemies/enemyBlack1.png", Texture.class);
+        assets.load("textures/ships/enemies/enemyRed1.png", Texture.class);
+        assets.load("textures/ships/lasers/laserRed06.png", Texture.class);
+
         assets.load("audio/touhou_graze.mp3", Sound.class);
         assets.load("audio/touhou_bad_apple.mp3", Music.class);
 

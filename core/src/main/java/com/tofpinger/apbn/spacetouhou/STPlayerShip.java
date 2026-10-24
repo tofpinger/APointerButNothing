@@ -14,8 +14,11 @@ public class STPlayerShip {
     public float speed = 400f;
     public float width = 64f;
     public float height = 64f;
-    public float hitboxRadius = 4f;
+    public float hitboxRadius = 25f;
     private Texture texture;
+
+    private float invincibleTimer = 0f;
+    private final float INVINCIBLE_DURATION = 1.5f;
 
     public STPlayerShip(float startX, float startY, Texture texture) {
         this.pos.set(startX, startY);
@@ -39,9 +42,23 @@ public class STPlayerShip {
         // avoid getting out of screen
         pos.x = MathUtils.clamp(pos.x, width/2f, (float) APointerButNothing.V_WIDTH - width/2f);
         pos.y = MathUtils.clamp(pos.y, height/2f, (float) APointerButNothing.V_HEIGHT - height/2f);
+
+        if (invincibleTimer > 0f) {
+            invincibleTimer = Math.max(invincibleTimer - delta, 0f);
+        }
+    }
+
+    public boolean isInvincible() {
+        return invincibleTimer > 0f;
+    }
+    public void triggerInvincibility() {
+        invincibleTimer = INVINCIBLE_DURATION;
     }
 
     public void draw(SpriteBatch batch) {
+        if (isInvincible() && (int)(invincibleTimer * 15) % 2 == 0) {
+            return; // skip this frame for flash effect
+        }
         batch.draw(texture, pos.x - width/2f, pos.y - height/2f, width, height);
     }
 

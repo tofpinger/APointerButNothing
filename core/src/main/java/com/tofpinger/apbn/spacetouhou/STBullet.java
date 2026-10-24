@@ -104,6 +104,24 @@ public class STBullet implements Pool.Poolable {
         return (currentAngle + angleStep) % sumAngle;
     }
 
+    public static void spawnSingle(Pool<STBullet> bulletPool, Array<STBullet> activeBullets,
+                                    float startX, float startY, float scaleX, float scaleY,
+                                    float speed, TextureRegion bulletRegion, boolean isPlayerBullet,
+                                    float angle) {
+        STBullet b = bulletPool.obtain();
+        b.pos.set(startX, startY);
+        b.vel.x = speed * MathUtils.cosDeg(angle);
+        b.vel.y = speed * MathUtils.sinDeg(angle);
+        b.angle = angle;
+        b.scaleX = scaleX;
+        b.scaleY = scaleY;
+        b.region = bulletRegion;
+        b.isPlayerBullet = isPlayerBullet;
+        b.alive = true;
+
+        activeBullets.add(b);
+    }
+
     // Bullet handling
     public static void updateBullets(Pool<STBullet> bulletPool, Array<STBullet> activeBullets, float delta) {
         for (int i = activeBullets.size - 1; i >= 0; --i) {
@@ -126,19 +144,15 @@ public class STBullet implements Pool.Poolable {
         for (STBullet b : activeBullets) {
             if (b.region == null) continue;
 
-            if (b.isPlayerBullet) {
-                float width = b.region.getRegionWidth();
-                float height = b.region.getRegionHeight();
-                batch.draw(
-                    b.region,
-                    b.pos.x - width/2f, b.pos.y - height/2f,
-                    width/2f, height/2f,
-                    width, height,
-                    b.scaleX, b.scaleY, b.angle - 90f
-                );
-            }
-
-            // TODO: draw enemy bullets
+            float width = b.region.getRegionWidth();
+            float height = b.region.getRegionHeight();
+            batch.draw(
+                b.region,
+                b.pos.x - width/2f, b.pos.y - height/2f,
+                width/2f, height/2f,
+                width, height,
+                b.scaleX, b.scaleY, b.angle - 90f
+            );
         }
     }
 }

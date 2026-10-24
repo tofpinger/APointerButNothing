@@ -11,6 +11,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -60,12 +61,6 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     private float bgScrollY = 0f;
     private float bgScrollSpeed = 15f;
 
-    // Bullet pool decl
-    private final int MAX_BULLET_NUM = 1000;
-    private Array<STBullet> activeBullets;
-    private Pool<STBullet> bulletPool;
-    private TextureRegion bulletRegion;
-
     // player decl
     private Texture playerTex;
     private STPlayerShip player;
@@ -74,6 +69,28 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     private float playerShootSpeed = 900f;
     private TextureRegion playerLaserRegion;
     private Sound playerShootSFX;
+
+    // Bullet pool decl
+    private final int MAX_BULLET_NUM = 1000;
+    private Array<STBullet> activeBullets;
+    private Pool<STBullet> bulletPool;
+    private TextureRegion bulletRegion;
+
+    // Enemy pool decl
+    private final int MAX_ENEMY_NUM = 1000;
+    private Array<STEnemy> activeEnemies;
+    private Pool<STEnemy> enemyPool;
+    private TextureRegion meteorRegion;
+    private TextureRegion shipStraightRegion;
+    private TextureRegion shipSpiralRegion;
+    private TextureRegion enemyBulletRegion;
+
+    // wave test flags
+    private boolean waveMeteorDone = false;
+    private boolean waveStraightDone = false;
+    private boolean waveRingDone = false;
+    private boolean waveSpiralDone = false;
+    private float meteorTimer = 0f;
 
     // Bgm decl
     private Music bgm;
@@ -102,6 +119,15 @@ public class SpaceTouhouScreen extends ScreenAdapter {
             @Override
             protected STBullet newObject() {
                 return new STBullet();
+            }
+        };
+
+        // Enemy pool init
+        activeEnemies = new Array<>();
+        enemyPool = new Pool<STEnemy>() {
+            @Override
+            protected STEnemy newObject() {
+                return new STEnemy();
             }
         };
     }
@@ -148,9 +174,13 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         state = GameState.RUNNING;
         stageTime = 0f;
 
-        // Reset bullet pool
-        // TODO: reset enemy pool
-        activeBullets.clear();
+        Texture redHeartTex = game.assets.get("textures/ui/ui_red_heart.png", Texture.class);
+        TextureRegionDrawable redHeartDrawable = new TextureRegionDrawable(redHeartTex);
+        for (int i = 0; i < MAX_HEART_NUM; i++) {
+            if (heartImages[i] != null) {
+                heartImages[i].setDrawable(redHeartDrawable);
+            }
+        }
 
         // Background init
         bgTile = game.assets.get("textures/background/starry_pattern.png", Texture.class);
@@ -162,6 +192,21 @@ public class SpaceTouhouScreen extends ScreenAdapter {
             playerTex.getHeight()/2f + 10f, playerTex);
         playerLaserRegion = new TextureRegion(game.assets.get("textures/ships/lasers/laserBlue01.png", Texture.class));
         playerShootSFX = game.assets.get("audio/touhou_graze.mp3", Sound.class);
+
+        // Bullets & enemies init (cont.)
+        activeBullets.clear();
+
+        activeEnemies.clear();
+        waveMeteorDone = false;
+        waveStraightDone = false;
+        waveRingDone = false;
+        waveSpiralDone = false;
+        meteorTimer = 0f;
+
+        meteorRegion = new TextureRegion(game.assets.get("textures/ships/meteors/meteorBrown_big1.png", Texture.class));
+        shipStraightRegion = new TextureRegion(game.assets.get("textures/ships/enemies/enemyBlack1.png", Texture.class));
+        shipSpiralRegion = new TextureRegion(game.assets.get("textures/ships/enemies/enemyRed1.png", Texture.class));
+        enemyBulletRegion = new TextureRegion(game.assets.get("textures/ships/lasers/laserRed06.png", Texture.class));
 
         // Bgm init
         bgm = game.assets.get("audio/touhou_bad_apple.mp3", Music.class);
@@ -182,11 +227,17 @@ public class SpaceTouhouScreen extends ScreenAdapter {
             bgScrollY += bgScrollSpeed * delta;
             if (bgScrollY >= bgTile.getHeight()) bgScrollY %= bgTile.getHeight();
 
-            // ship update
+            // player update
             player.update(delta);
+
+            updateWaveTest(delta);
 
             handlePlayerShooting(delta);
             STBullet.updateBullets(bulletPool, activeBullets, delta);
+            STEnemy.updateEnemies(enemyPool, activeEnemies, bulletPool, activeBullets, delta);
+
+            STCollision.checkAllCollisions(player, bulletPool, activeBullets,
+                                            enemyPool, activeEnemies, this);
 
             hudStage.act(delta);
         }
@@ -211,9 +262,10 @@ public class SpaceTouhouScreen extends ScreenAdapter {
             false, false    // flipX, flipY
         );
 
-        // Draw playerShip
+        // Draw player & bullets & enemies
         player.draw(game.batch);
         STBullet.drawBullets(bulletPool, activeBullets, game.batch);
+        STEnemy.drawEnemies(activeEnemies, game.batch);
 
         game.batch.end();
 
@@ -248,6 +300,95 @@ public class SpaceTouhouScreen extends ScreenAdapter {
             STBullet.spawn5Bullets(bulletPool, activeBullets, player.pos.x, player.pos.y + player.height/2f,
                                     0.5f, 0.5f, playerShootSpeed, playerLaserRegion, true);
             playerShootSFX.play(0.5f, 1f, 0f);
+        }
+    }
+
+    // TODO: updateWaveTest properly
+    private void updateWaveTest(float delta) {
+        // -------------------------------------------------------------------------
+        // CƠ CHẾ 1: METEOR (Rơi ngẫu nhiên và tự xoay tròn)
+        // Liên tục rơi 1 quả mỗi 1.5 giây từ giây thứ 1 đến giây thứ 10
+        // -------------------------------------------------------------------------
+        if (stageTime >= 1.0f && stageTime <= 10.0f) {
+            meteorTimer += delta;
+            if (meteorTimer >= 1.5f) {
+                meteorTimer = 0f;
+                float randomX = MathUtils.random(60f, APointerButNothing.V_WIDTH - 60f);
+
+                STEnemy.spawnEnemy(
+                    enemyPool, activeEnemies,
+                    randomX, APointerButNothing.V_HEIGHT + 50f, // Xuất phát trên mép màn hình
+                    MathUtils.random(-20f, 20f), -150f,         // Vận tốc (vx chao nhẹ, vy rơi xuống)
+                    STEnemy.EnemyType.METEOR_BIG,
+                    meteorRegion, null                          // Thiên thạch không có đạn
+                );
+            }
+        }
+
+        // -------------------------------------------------------------------------
+        // CƠ CHẾ 2: SHIP_STRAIGHT (Bắn đạn đơn cắm thẳng xuống)
+        // Giây thứ 2: Sinh dàn 3 tàu xả đạn đơn
+        // -------------------------------------------------------------------------
+        if (stageTime >= 2.0f && !waveStraightDone) {
+            waveStraightDone = true;
+
+            for (int i = 0; i < 3; i++) {
+                float spawnX = 200f + i * 200f; // Tọa độ X: 200, 400, 600
+
+                STEnemy.spawnSingleEnemy(
+                    enemyPool, activeEnemies,
+                    spawnX, APointerButNothing.V_HEIGHT + 50f,
+                    0f, -100f,                                  // Bay chậm từ trên xuống
+                    STEnemy.EnemyType.SHIP_STRAIGHT,
+                    shipStraightRegion, enemyBulletRegion,
+                    1.0f,                                       // fireRate: 1 giây / 1 viên
+                    300f,                                       // bulletSpeed
+                    0.5f, 0.8f                                  // bulletScaleX, bulletScaleY (Đạn thon)
+                );
+            }
+        }
+
+        // -------------------------------------------------------------------------
+        // CƠ CHẾ 3: SHIP_RING / BOSS (Bắn đạn vòng tròn tỏa 360 độ)
+        // Giây thứ 7: Sinh 1 tàu dạng Ring giữa màn hình
+        // -------------------------------------------------------------------------
+        if (stageTime >= 7.0f && !waveRingDone) {
+            waveRingDone = true;
+
+            STEnemy.spawnRingEnemy(
+                enemyPool, activeEnemies,
+                APointerButNothing.V_WIDTH / 2f, APointerButNothing.V_HEIGHT + 60f,
+                0f, -40f,                                       // Bay rất chậm
+                STEnemy.EnemyType.BOSS,
+                meteorRegion, enemyBulletRegion,
+                1.8f,                                           // fireRate: 1.8 giây / 1 đợt Ring
+                200f,                                           // bulletSpeed
+                0.6f, 0.6f,                                     // bulletScaleX, bulletScaleY
+                12,                                             // bulletNum: 12 viên tỏa đều
+                360f                                            // bulletSumAngle: Tỏa đủ 360 độ
+            );
+        }
+
+        // -------------------------------------------------------------------------
+        // CƠ CHẾ 4: SHIP_SPIRAL (Bắn đạn xoắn ốc Touhou liên tục)
+        // Giây thứ 12: Sinh 1 tàu bay góc xéo xả đạn xoáy 3 cánh
+        // -------------------------------------------------------------------------
+        if (stageTime >= 12.0f && !waveSpiralDone) {
+            waveSpiralDone = true;
+
+            STEnemy.spawnSpiralEnemy(
+                enemyPool, activeEnemies,
+                150f, APointerButNothing.V_HEIGHT + 60f,
+                30f, -30f,                                      // Bay chéo nhẹ sang phải
+                STEnemy.EnemyType.SHIP_SPIRAL,
+                shipSpiralRegion, enemyBulletRegion,
+                0.06f,                                          // fireRate: Xả đạn cực nhanh
+                220f,                                           // bulletSpeed
+                0.5f, 0.5f,                                     // bulletScaleX, bulletScaleY
+                3,                                              // bulletArmNum: Xoáy 3 cánh
+                12f,                                            // bulletAngleStep: Bước xoay nòng
+                360f                                            // bulletSumAngle
+            );
         }
     }
 

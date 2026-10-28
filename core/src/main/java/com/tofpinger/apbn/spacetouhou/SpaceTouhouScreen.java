@@ -71,13 +71,13 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     private Sound playerShootSFX;
 
     // Bullet pool decl
-    private final int MAX_BULLET_NUM = 1000;
+    private final int MAX_BULLET_NUM = 10000;
     private Array<STBullet> activeBullets;
     private Pool<STBullet> bulletPool;
     private TextureRegion bulletRegion;
 
     // Enemy pool decl
-    private final int MAX_ENEMY_NUM = 1000;
+    private final int MAX_ENEMY_NUM = 10000;
     private Array<STEnemy> activeEnemies;
     private Pool<STEnemy> enemyPool;
     private TextureRegion meteorRegion;
@@ -124,7 +124,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
 
         // Enemy pool init
         activeEnemies = new Array<>();
-        enemyPool = new Pool<STEnemy>() {
+        enemyPool = new Pool<STEnemy>(MAX_ENEMY_NUM) {
             @Override
             protected STEnemy newObject() {
                 return new STEnemy();
@@ -343,7 +343,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
                     shipStraightRegion, enemyBulletRegion,
                     1.0f,                                       // fireRate: 1 giây / 1 viên
                     300f,                                       // bulletSpeed
-                    0.5f, 0.8f                                  // bulletScaleX, bulletScaleY (Đạn thon)
+                    0.5f, 0.5f                                  // bulletScaleX, bulletScaleY (Đạn thon)
                 );
             }
         }
@@ -361,10 +361,10 @@ public class SpaceTouhouScreen extends ScreenAdapter {
                 0f, -40f,                                       // Bay rất chậm
                 STEnemy.EnemyType.BOSS,
                 meteorRegion, enemyBulletRegion,
-                1.8f,                                           // fireRate: 1.8 giây / 1 đợt Ring
-                200f,                                           // bulletSpeed
-                0.6f, 0.6f,                                     // bulletScaleX, bulletScaleY
-                12,                                             // bulletNum: 12 viên tỏa đều
+                1.0f,                                           // fireRate: 1.8 giây / 1 đợt Ring
+                280f,                                           // bulletSpeed
+                0.5f, 0.5f,                                     // bulletScaleX, bulletScaleY
+                50,                                             // bulletNum: 12 viên tỏa đều
                 360f                                            // bulletSumAngle: Tỏa đủ 360 độ
             );
         }
@@ -385,8 +385,8 @@ public class SpaceTouhouScreen extends ScreenAdapter {
                 0.06f,                                          // fireRate: Xả đạn cực nhanh
                 220f,                                           // bulletSpeed
                 0.5f, 0.5f,                                     // bulletScaleX, bulletScaleY
-                3,                                              // bulletArmNum: Xoáy 3 cánh
-                12f,                                            // bulletAngleStep: Bước xoay nòng
+                6,                                              // bulletArmNum: Xoáy 3 cánh
+                4f,                                            // bulletAngleStep: Bước xoay nòng
                 360f                                            // bulletSumAngle
             );
         }

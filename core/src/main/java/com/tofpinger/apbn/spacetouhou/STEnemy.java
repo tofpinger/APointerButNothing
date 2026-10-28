@@ -9,6 +9,9 @@ import com.badlogic.gdx.utils.Pool;
 import com.tofpinger.apbn.APointerButNothing;
 
 public class STEnemy implements Pool.Poolable {
+    private static final int DEFAULT_MAX_BURST = 50;
+    private static final float DEFAULT_REST_DURATION = 2f;
+
     public enum EnemyType {
         METEOR_SMALL,
         METEOR_BIG,
@@ -16,6 +19,13 @@ public class STEnemy implements Pool.Poolable {
         SHIP_RING,
         SHIP_STRAIGHT,
         BOSS
+    }
+
+    private enum FiringPattern {
+        NONE,
+        SINGLE,
+        RING,
+        SPIRAL
     }
 
     public Vector2 pos = new Vector2();
@@ -37,6 +47,7 @@ public class STEnemy implements Pool.Poolable {
     public float shootTimer = 0f;
     public float fireRate = 1.5f;
     public float spiralAngle = 0f;
+    private FiringPattern firingPattern = FiringPattern.NONE;
 
     public TextureRegion enemyRegion;
 
@@ -50,6 +61,11 @@ public class STEnemy implements Pool.Poolable {
     public float bulletAngleStep = 15f;     // FOR SPIRAL ONLY
     public float bulletAngle = 0f;
     public float bulletSumAngle = 360f;
+
+    public int burstCount = 0;
+    public int maxBurst = DEFAULT_MAX_BURST;
+    public float restTimer = 0f;
+    public float restDuration = DEFAULT_REST_DURATION;
 
     @Override
     public void reset() {
@@ -68,6 +84,7 @@ public class STEnemy implements Pool.Poolable {
         shootTimer = 0f;
         fireRate = 1.5f;
         spiralAngle = 0f;
+        firingPattern = FiringPattern.NONE;
         enemyRegion = null;
 
         bulletSpeed = 100f;
@@ -79,6 +96,11 @@ public class STEnemy implements Pool.Poolable {
         bulletAngleStep = 15f;     // FOR SPIRAL ONLY
         bulletAngle = 0f;
         bulletSumAngle = 360f;
+
+        burstCount = 0;
+        maxBurst = DEFAULT_MAX_BURST;
+        restTimer = 0f;
+        restDuration = DEFAULT_REST_DURATION;
     }
 
     // !!! MASTER spawnEnemy
@@ -90,7 +112,8 @@ public class STEnemy implements Pool.Poolable {
         float scaleX, float scaleY, float rotation, float rotationSpeed,
         float fireRate, float bulletSpeed,
         float bulletScaleX, float bulletScaleY,
-        int bulletNum, int bulletArmNum, float bulletAngleStep, float bulletSumAngle, float bulletAngle
+        int bulletNum, int bulletArmNum, float bulletAngleStep, float bulletSumAngle, float bulletAngle,
+        int burstCount, int maxBurst, float restTimer, float restDuration
     ) {
         STEnemy e = enemyPool.obtain();
 
@@ -117,6 +140,7 @@ public class STEnemy implements Pool.Poolable {
         e.fireRate = fireRate;
         e.shootTimer = 0f;
         e.spiralAngle = 0f;
+        e.firingPattern = defaultFiringPattern(type);
 
         e.bulletSpeed = bulletSpeed;
         e.bulletScaleX = bulletScaleX;
@@ -127,17 +151,44 @@ public class STEnemy implements Pool.Poolable {
         e.bulletSumAngle = bulletSumAngle;
         e.bulletAngle = bulletAngle;
 
+        e.burstCount = burstCount;
+        e.maxBurst = maxBurst;
+        e.restTimer = restTimer;
+        e.restDuration = restDuration;
+
         activeEnemies.add(e);
         return e;
     }
 
+    private static FiringPattern defaultFiringPattern(EnemyType type) {
+        switch (type) {
+            case SHIP_STRAIGHT:
+                return FiringPattern.SINGLE;
+            case SHIP_RING:
+            case BOSS:
+                return FiringPattern.RING;
+            case SHIP_SPIRAL:
+                return FiringPattern.SPIRAL;
+            default:
+                return FiringPattern.NONE;
+        }
+    }
+
     // spawnEnemy overloads
-    // vice-master (?)
     public static STEnemy spawnEnemy(Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
                                     float startX, float startY, float vx, float vy,
                                     EnemyType type, TextureRegion enemyRegion, TextureRegion bulletRegion) {
+        return spawnEnemy(
+            enemyPool, activeEnemies, startX, startY, vx, vy, type, enemyRegion, bulletRegion,
+            DEFAULT_MAX_BURST, DEFAULT_REST_DURATION
+        );
+    }
+
+    public static STEnemy spawnEnemy(Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
+                                    float startX, float startY, float vx, float vy,
+                                    EnemyType type, TextureRegion enemyRegion, TextureRegion bulletRegion,
+                                    int maxBurst, float restDuration) {
         float width = (enemyRegion != null) ? enemyRegion.getRegionWidth() : 48f;
-        float height = (enemyRegion != null) ? enemyRegion.getRegionWidth() : 48f;
 
         // default
         int hp = 1;
@@ -151,28 +202,35 @@ public class STEnemy implements Pool.Poolable {
 
         switch (type) {
             case METEOR_BIG:
-                hp = 5;
+                hp = 50;
                 score = 500;
                 hitbox = width * 0.4f;
                 rotSpeed = MathUtils.random(-90f, 90f);
                 break;
 
             case METEOR_SMALL:
-                hp = 1;
+                hp = 10;
                 score = 100;
                 hitbox = width * 0.35f;
                 rotSpeed = MathUtils.random(-180f, 180f);
                 break;
 
             case SHIP_STRAIGHT:
-                hp = 3;
+                hp = 30;
                 score = 300;
                 fireRate = 1.2f;
                 bulletSpeed = 250f;
                 break;
 
+            case SHIP_RING:
+                hp = 30;
+                score = 500;
+                fireRate = 1.5f;
+                bulletSpeed = 220f;
+                break;
+
             case SHIP_SPIRAL:
-                hp = 8;
+                hp = 8000;
                 score = 1000;
                 fireRate = 0.08f;
                 bulletSpeed = 200f;
@@ -198,16 +256,31 @@ public class STEnemy implements Pool.Poolable {
             1f, 1f, 0f, rotSpeed,          // scaleX, scaleY, rotation, rotationSpeed
             fireRate, bulletSpeed,
             0.6f, 0.6f,                     // bulletScaleX, bulletScaleY
-            15, armNum, angleStep, 360f, 0f // bulletNum, bulletArmNum, bulletAngleStep, bulletSumAngle, bulletAngle
+            15, armNum, angleStep, 360f, 0f, // bulletNum, bulletArmNum, bulletAngleStep, bulletSumAngle, bulletAngle
+            0, maxBurst, 0f, restDuration
         );
     }
 
-    // ????
+    // Override enemy scale and bullet speed.
     public static STEnemy spawnEnemy(Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
                                     float startX, float startY, float vx, float vy,
                                     EnemyType type, TextureRegion enemyRegion, TextureRegion bulletRegion,
                                     float scaleX, float scaleY, float bulletSpeed) {
-        STEnemy e = spawnEnemy(enemyPool, activeEnemies, startX, startY, vx, vy, type, enemyRegion, bulletRegion);
+        return spawnEnemy(
+            enemyPool, activeEnemies, startX, startY, vx, vy, type, enemyRegion, bulletRegion,
+            scaleX, scaleY, bulletSpeed, DEFAULT_MAX_BURST, DEFAULT_REST_DURATION
+        );
+    }
+
+    public static STEnemy spawnEnemy(Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
+                                    float startX, float startY, float vx, float vy,
+                                    EnemyType type, TextureRegion enemyRegion, TextureRegion bulletRegion,
+                                    float scaleX, float scaleY, float bulletSpeed,
+                                    int maxBurst, float restDuration) {
+        STEnemy e = spawnEnemy(
+            enemyPool, activeEnemies, startX, startY, vx, vy, type, enemyRegion, bulletRegion,
+            maxBurst, restDuration
+        );
         e.scaleX = scaleX;
         e.scaleY = scaleY;
         e.bulletSpeed = bulletSpeed;
@@ -221,9 +294,22 @@ public class STEnemy implements Pool.Poolable {
         EnemyType type, TextureRegion enemyRegion, TextureRegion bulletRegion,
         float fireRate, float bulletSpeed, float bulletScaleX, float bulletScaleY
     ) {
+        return spawnSingleEnemy(
+            enemyPool, activeEnemies, startX, startY, vx, vy, type, enemyRegion, bulletRegion,
+            fireRate, bulletSpeed, bulletScaleX, bulletScaleY, DEFAULT_MAX_BURST, DEFAULT_REST_DURATION
+        );
+    }
+
+    public static STEnemy spawnSingleEnemy(
+        Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
+        float startX, float startY, float vx, float vy,
+        EnemyType type, TextureRegion enemyRegion, TextureRegion bulletRegion,
+        float fireRate, float bulletSpeed, float bulletScaleX, float bulletScaleY,
+        int maxBurst, float restDuration
+    ) {
         float width = (enemyRegion != null) ? enemyRegion.getRegionWidth() : 48f;
 
-        return spawnEnemy(
+        STEnemy e = spawnEnemy(
             enemyPool, activeEnemies,
             startX, startY, vx, vy,
             type, enemyRegion, bulletRegion,
@@ -231,8 +317,11 @@ public class STEnemy implements Pool.Poolable {
             1f, 1f, 0f, 0f,                  // scaleX, scaleY, rotation, rotationSpeed
             fireRate, bulletSpeed,
             bulletScaleX, bulletScaleY,
-            1, 1, 0f, 360f, 0f               // bulletNum, bulletArmNum, bulletAngleStep, bulletSumAngle, bulletAngle
+            1, 1, 0f, 360f, 0f,              // bulletNum, bulletArmNum, bulletAngleStep, bulletSumAngle, bulletAngle
+            0, maxBurst, 0f, restDuration
         );
+        e.firingPattern = FiringPattern.SINGLE;
+        return e;
     }
 
     // ring
@@ -243,9 +332,23 @@ public class STEnemy implements Pool.Poolable {
         float fireRate, float bulletSpeed, float bulletScaleX, float bulletScaleY,
         int bulletNum, float bulletSumAngle
     ) {
+        return spawnRingEnemy(
+            enemyPool, activeEnemies, startX, startY, vx, vy, type, enemyRegion, bulletRegion,
+            fireRate, bulletSpeed, bulletScaleX, bulletScaleY, bulletNum, bulletSumAngle,
+            DEFAULT_MAX_BURST, DEFAULT_REST_DURATION
+        );
+    }
+
+    public static STEnemy spawnRingEnemy(
+        Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
+        float startX, float startY, float vx, float vy,
+        EnemyType type, TextureRegion enemyRegion, TextureRegion bulletRegion,
+        float fireRate, float bulletSpeed, float bulletScaleX, float bulletScaleY,
+        int bulletNum, float bulletSumAngle, int maxBurst, float restDuration
+    ) {
         float width = (enemyRegion != null) ? enemyRegion.getRegionWidth() : 48f;
 
-        return spawnEnemy(
+        STEnemy e = spawnEnemy(
             enemyPool, activeEnemies,
             startX, startY, vx, vy,
             type, enemyRegion, bulletRegion,
@@ -253,8 +356,11 @@ public class STEnemy implements Pool.Poolable {
             1f, 1f, 0f, 0f,                  // scaleX, scaleY, rotation, rotationSpeed
             fireRate, bulletSpeed,
             bulletScaleX, bulletScaleY,
-            bulletNum, 1, 0f, bulletSumAngle, 0f // bulletNum, bulletArmNum, bulletAngleStep, bulletSumAngle, bulletAngle
+            bulletNum, 1, 0f, bulletSumAngle, 0f, // bulletNum, bulletArmNum, bulletAngleStep, bulletSumAngle, bulletAngle
+            0, maxBurst, 0f, restDuration
         );
+        e.firingPattern = FiringPattern.RING;
+        return e;
     }
 
     // spiral
@@ -265,9 +371,25 @@ public class STEnemy implements Pool.Poolable {
         float fireRate, float bulletSpeed, float bulletScaleX, float bulletScaleY,
         int bulletArmNum, float bulletAngleStep, float bulletSumAngle
     ) {
+        return spawnSpiralEnemy(
+            enemyPool, activeEnemies, startX, startY, vx, vy, type, enemyRegion, bulletRegion,
+            fireRate, bulletSpeed, bulletScaleX, bulletScaleY,
+            bulletArmNum, bulletAngleStep, bulletSumAngle,
+            DEFAULT_MAX_BURST, DEFAULT_REST_DURATION
+        );
+    }
+
+    public static STEnemy spawnSpiralEnemy(
+        Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
+        float startX, float startY, float vx, float vy,
+        EnemyType type, TextureRegion enemyRegion, TextureRegion bulletRegion,
+        float fireRate, float bulletSpeed, float bulletScaleX, float bulletScaleY,
+        int bulletArmNum, float bulletAngleStep, float bulletSumAngle,
+        int maxBurst, float restDuration
+    ) {
         float width = (enemyRegion != null) ? enemyRegion.getRegionWidth() : 48f;
 
-        return spawnEnemy(
+        STEnemy e = spawnEnemy(
             enemyPool, activeEnemies,
             startX, startY, vx, vy,
             type, enemyRegion, bulletRegion,
@@ -275,8 +397,11 @@ public class STEnemy implements Pool.Poolable {
             1f, 1f, 0f, 0f,                  // scaleX, scaleY, rotation, rotationSpeed
             fireRate, bulletSpeed,
             bulletScaleX, bulletScaleY,
-            15, bulletArmNum, bulletAngleStep, bulletSumAngle, 0f // bulletNum, bulletArmNum, bulletAngleStep, bulletSumAngle, bulletAngle
+            15, bulletArmNum, bulletAngleStep, bulletSumAngle, 0f, // bulletNum, bulletArmNum, bulletAngleStep, bulletSumAngle, bulletAngle
+            0, maxBurst, 0f, restDuration
         );
+        e.firingPattern = FiringPattern.SPIRAL;
+        return e;
     }
 
 
@@ -292,26 +417,52 @@ public class STEnemy implements Pool.Poolable {
             e.pos.y += e.vel.y * delta;
             e.rotation += e.rotationSpeed * delta;
 
-            // if it is an enemy ship
-            if (e.type == EnemyType.SHIP_STRAIGHT || e.type == EnemyType.SHIP_SPIRAL) {
-                e.shootTimer += delta;
-                if (e.shootTimer >= e.fireRate) {
-                    e.shootTimer = 0f;
+            if (e.firingPattern != FiringPattern.NONE) {
+                if (e.restTimer > 0f) {
+                    e.restTimer = Math.max(0f, e.restTimer - delta);
+                    if (e.restTimer == 0f) {
+                        e.burstCount = 0;
+                        e.shootTimer = 0f;
+                    }
+                } else {
+                    e.shootTimer += delta;
+                    if (e.shootTimer >= e.fireRate) {
+                        e.shootTimer = 0f;
 
-                    if (e.type == EnemyType.SHIP_STRAIGHT) {
-                        // shoot 1 bullet at a time
-                        STBullet.spawnSingle(bulletPool, activeBullets, e.pos.x, e.pos.y - e.height/2f,
-                                            e.scaleX, e.scaleY, e.bulletSpeed, e.bulletRegion, false,
-                                            e.rotation + 270f);
-                    } else if (e.type == EnemyType.SHIP_SPIRAL) {
-                        // shoot spiral
-                        e.spiralAngle = STBullet.spawnSpiral(bulletPool, activeBullets, e.pos.x, e.pos.y,
-                                            e.bulletScaleX, e.bulletScaleY, e.bulletSpeed, e.bulletRegion, false,
-                                            e.bulletSumAngle, e.spiralAngle, e.bulletAngleStep, e.bulletArmNum);
-                    } else if (e.type == EnemyType.SHIP_RING) {
-                        STBullet.spawnRing(bulletPool, activeBullets, e.pos.x, e.pos.y - e.height/2f,
-                            e.scaleX, e.scaleY, e.bulletSpeed, e.bulletRegion, false,
-                            e.rotation + 270f);
+                        switch (e.firingPattern) {
+                            case SINGLE:
+                                STBullet.spawnSingle(
+                                    bulletPool, activeBullets, e.pos.x, e.pos.y - e.height / 2f,
+                                    e.bulletScaleX, e.bulletScaleY, e.bulletSpeed, e.bulletRegion, false,
+                                    e.rotation + 270f
+                                );
+                                break;
+                            case RING:
+                                STBullet.spawnRing(
+                                    bulletPool, activeBullets, e.pos.x, e.pos.y - e.height / 2f,
+                                    e.bulletScaleX, e.bulletScaleY, e.bulletSpeed, e.bulletRegion, false,
+                                    e.bulletNum, e.bulletSumAngle, e.rotation + 270f + e.bulletAngle
+                                );
+                                break;
+                            case SPIRAL:
+                                e.spiralAngle = STBullet.spawnSpiral(
+                                    bulletPool, activeBullets, e.pos.x, e.pos.y,
+                                    e.bulletScaleX, e.bulletScaleY, e.bulletSpeed, e.bulletRegion, false,
+                                    e.bulletSumAngle, e.spiralAngle, e.bulletAngleStep, e.bulletArmNum
+                                );
+                                break;
+                            default:
+                                break;
+                        }
+
+                        e.burstCount++;
+                        if (e.maxBurst > 0 && e.burstCount >= e.maxBurst) {
+                            if (e.restDuration > 0f) {
+                                e.restTimer = e.restDuration;
+                            } else {
+                                e.burstCount = 0;
+                            }
+                        }
                     }
                 }
             }

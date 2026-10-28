@@ -57,11 +57,21 @@ public class STBullet implements Pool.Poolable {
     public static void spawnRing(Pool<STBullet> bulletPool, Array<STBullet> activeBullets,
                                  float startX, float startY, float scaleX, float scaleY,
                                  float speed, TextureRegion bulletRegion, boolean isPlayerBullet,
-                                 float bulletNum) {
-        float angleStep = 360f/bulletNum;
+                                 float bulletNum, float sumAngle, float centerAngle
+    ) {
+        float startAngle;
+        float angleStep;
+
+        if (sumAngle >= 360f) {
+            angleStep = 360f/bulletNum;
+            startAngle = centerAngle;
+        } else {
+            angleStep = (bulletNum > 1) ? sumAngle/(bulletNum - 1) : 0f;
+            startAngle = centerAngle - sumAngle/2f;
+        }
 
         for (int i = 0; i < bulletNum; ++i) {
-            float angle = i * angleStep;
+            float angle = startAngle + i * angleStep;
 
             STBullet b = bulletPool.obtain();
             b.pos.set(startX, startY);

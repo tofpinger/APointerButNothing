@@ -101,6 +101,9 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     public SpaceTouhouScreen(APointerButNothing game) {
         this.game = game;
 
+        // Load all assets
+        queueAssets();
+
         // Camera & viewport init
         gameCamera = new OrthographicCamera();
         gameViewport = new FitViewport(APointerButNothing.V_WIDTH, APointerButNothing.V_HEIGHT, gameCamera);
@@ -275,6 +278,26 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     }
 
     // METHODS
+
+    public void queueAssets() {
+        // Load DancingLineScreen assets
+        // Load SpaceTouhouScreen assets
+        game.assets.load("textures/ui/ui_red_heart.png", Texture.class);
+        game.assets.load("textures/ui/ui_broken_heart.png", Texture.class);
+        game.assets.load("textures/background/starry_pattern.png", Texture.class);
+        game.assets.load("textures/ships/playerShip1_red.png", Texture.class);
+        game.assets.load("textures/ships/lasers/laserBlue01.png", Texture.class);
+
+        game.assets.load("textures/ships/meteors/meteorBrown_big1.png", Texture.class);
+        game.assets.load("textures/ships/enemies/enemyBlack1.png", Texture.class);
+        game.assets.load("textures/ships/enemies/enemyRed1.png", Texture.class);
+        game.assets.load("textures/ships/lasers/laserRed06.png", Texture.class);
+
+        game.assets.load("audio/touhou_graze.mp3", Sound.class);
+        game.assets.load("audio/touhou_bad_apple.mp3", Music.class);
+
+        game.assets.finishLoading();
+    }
 
     public void takeDamage() {
         if (playerHealth > 0) {

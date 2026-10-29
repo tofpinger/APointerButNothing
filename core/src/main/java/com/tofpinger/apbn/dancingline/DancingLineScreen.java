@@ -88,6 +88,9 @@ public class DancingLineScreen extends ScreenAdapter {
     public DancingLineScreen(final APointerButNothing game) {
         this.game = game;
 
+        // Load all assets
+        queueAssets();
+
         // Load recorded level data (OLD)
 //        if (!isRecorderOn) {
 //            Json json = new Json();
@@ -333,6 +336,14 @@ public class DancingLineScreen extends ScreenAdapter {
     }
 
     /* ================== METHODS =========================== */
+
+    public void queueAssets() {
+        // Load DancingLineScreen assets
+        game.assets.load("audio/intro.ogg", Music.class);
+        game.assets.load("audio/die_sound.wav", Sound.class);
+
+        game.assets.finishLoading();
+    }
 
     public void checkCollisions() {
         for (DLTrigger trig : triggers) {

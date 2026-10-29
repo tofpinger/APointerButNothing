@@ -56,25 +56,6 @@ public class APointerButNothing extends Game {
         // Load freetypefont
         initFonts();
 
-        // Load DancingLineScreen assets
-        assets.load("audio/intro.ogg", Music.class);
-        assets.load("audio/die_sound.wav", Sound.class);
-
-        // Load SpaceTouhouScreen assets
-        assets.load("textures/ui/ui_red_heart.png", Texture.class);
-        assets.load("textures/ui/ui_broken_heart.png", Texture.class);
-        assets.load("textures/background/starry_pattern.png", Texture.class);
-        assets.load("textures/ships/playerShip1_red.png", Texture.class);
-        assets.load("textures/ships/lasers/laserBlue01.png", Texture.class);
-
-        assets.load("textures/ships/meteors/meteorBrown_big1.png", Texture.class);
-        assets.load("textures/ships/enemies/enemyBlack1.png", Texture.class);
-        assets.load("textures/ships/enemies/enemyRed1.png", Texture.class);
-        assets.load("textures/ships/lasers/laserRed06.png", Texture.class);
-
-        assets.load("audio/touhou_graze.mp3", Sound.class);
-        assets.load("audio/touhou_bad_apple.mp3", Music.class);
-
         assets.finishLoading();
     }
 

@@ -34,9 +34,9 @@ public class APointerButNothing extends Game {
 
         queueAssets();
 
-//        DLLevelConverter.convertOldLevelToTiled("levels/level1.json", "levels/level1_tiled.json");
+//        DLLevelConverter.convertOldLevelToTiled("levels/sunnyrain.json", "levels/sunnyrain_tiled.json");
 
-        this.safeSetScreen(new SpaceTouhouScreen(this));
+        this.safeSetScreen(new DancingLineScreen(this));
     }
 
     @Override

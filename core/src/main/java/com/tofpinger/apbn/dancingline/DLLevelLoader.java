@@ -83,22 +83,65 @@ public class DLLevelLoader {
 
                     // trigger type
                     String typeStr = obj.getString("class", obj.getString("type", "OBSTACLE"));
-                    DLTrigger.Type type = "FINISH".equalsIgnoreCase(typeStr) ? DLTrigger.Type.FINISH : DLTrigger.Type.OBSTACLE;
+                    DLTrigger.Type type;
+                    try {
+                        type = DLTrigger.Type.valueOf(typeStr.toUpperCase());
+                    } catch (IllegalArgumentException e) {
+                        type = DLTrigger.Type.OBSTACLE; // Fallback nếu gán sai tên type
+                    }
 
                     // color set
-                    Color color = Color.WHITE;
+                    String texturePath = null;
+                    Color displayColor = Color.CORAL;
+                    Color colorParam = null;
+                    float floatParam = 0f;
 
                     if (obj.has("properties")) {
                         for (JsonValue prop : obj.get("properties")) {
-                            if ("color".equals(prop.getString("name"))) {
-                                color = parseTiledColor(prop.getString("value"));
+                            String propName = prop.getString("name", "");
+
+                            if ("color".equals(propName)) {
+                                displayColor = parseTiledColor(prop.getString("value"));
+                            } else if ("colorParam".equals(propName)) {
+                                colorParam = parseTiledColor(prop.getString("value"));
+                            } else if ("texture".equals(propName)) {
+                                texturePath = prop.getString("value");
+                            } else if ("floatParam".equals(propName) || "value".equals(propName) || "speed".equals(propName) || "zoom".equals(propName)) {
+                                floatParam = prop.getFloat("value", 0f);
                             }
                         }
                     }
 
+                    // if no colorParam, take displayColor as colorParam
+                    if (colorParam == null && !displayColor.equals(Color.CORAL)) {
+                        colorParam = displayColor;
+                    }
+
                     DLTrigger trig;
 
-                    if (obj.has("polygon")) {// polygon?
+                    if (obj.has("gid") || texturePath != null) {   // tile object?
+                        float width = obj.getFloat("width", 30f);
+                        float height = obj.getFloat("height", 30f);
+                        float rotation = obj.getFloat("rotation", 0f);
+
+                        float xGame = objX;
+                        float yGame = mapHeight - objY;
+
+                        trig = new DLTrigger(type, texturePath, xGame, yGame, width, height, -rotation);
+
+                        if (type != DLTrigger.Type.DECORATION) {
+                            float halfW = width / 2f;
+                            float halfH = height / 2f;
+                            float rotRad = MathUtils.degreesToRadians * (-rotation);
+
+                            float centerX = xGame + halfW * MathUtils.cos(rotRad) - halfH * MathUtils.sin(rotRad);
+                            float centerY = yGame + halfW * MathUtils.sin(rotRad) + halfH * MathUtils.cos(rotRad);
+
+                            trig.bounds = DLTrigger.createBox(type, centerX, centerY, width, height, -rotation).bounds;
+                        }
+                    }
+
+                    else if (obj.has("polygon")) {// polygon?
                         JsonValue points = obj.get("polygon");
                         float[] verts = new float[2*points.size];
 
@@ -106,8 +149,8 @@ public class DLLevelLoader {
                         for (JsonValue pt : points) {
                             float px = objX + pt.getFloat("x");
                             float py = mapHeight - (objY + pt.getFloat("y"));
-                            verts[idx] = px; ++idx;
-                            verts[idx] = py; ++idx;
+                            verts[idx++] = px;
+                            verts[idx++] = py;
                         }
 
                         Polygon poly = new Polygon(verts);
@@ -130,7 +173,10 @@ public class DLLevelLoader {
                         trig = DLTrigger.createBox(type, centerX, centerY, width, height, -rotation);
                     }
 
-                    trig.displayColor = color;
+                    trig.displayColor = displayColor;
+                    trig.colorParam = colorParam;
+                    trig.floatParam = floatParam;
+
                     result.triggers.add(trig);
                 }
             }

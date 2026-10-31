@@ -280,7 +280,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     // METHODS
 
     public void queueAssets() {
-        // Load DancingLineScreen assets
+        // Load OldDancingLineScreen assets
         // Load SpaceTouhouScreen assets
         game.assets.load("textures/ui/ui_red_heart.png", Texture.class);
         game.assets.load("textures/ui/ui_broken_heart.png", Texture.class);

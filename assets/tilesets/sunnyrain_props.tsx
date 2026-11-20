@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1558" tileheight="1091" tilecount="19" columns="0">
+<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1558" tileheight="2668" tilecount="29" columns="0">
  <grid orientation="orthogonal" width="1" height="1"/>
  <tile id="0">
   <image source="../textures/dancingline/p1/rock_path_1.png" width="1477" height="455"/>
@@ -41,7 +41,7 @@
   <image source="../textures/dancingline/p1/broken_wood.png" width="1558" height="338"/>
  </tile>
  <tile id="19">
-  <image source="../textures/dancingline/p1/random_plant_1.png" width="911" height="1030"/>
+  <image source="../textures/dancingline/p1/random_plant_1.png" width="99" height="83"/>
  </tile>
  <tile id="20">
   <image source="../textures/dancingline/p1/random_plant_2.png" width="911" height="1030"/>
@@ -57,5 +57,35 @@
  </tile>
  <tile id="24">
   <image source="../textures/dancingline/p1/tree_1.png" width="949" height="1091"/>
+ </tile>
+ <tile id="25">
+  <image source="../textures/dancingline/p2/flower_1.png" width="1144" height="1100"/>
+ </tile>
+ <tile id="26">
+  <image source="../textures/dancingline/p2/river_1.png" width="1025" height="2668"/>
+ </tile>
+ <tile id="27">
+  <image source="../textures/dancingline/p1/pink_lotus.png" width="1024" height="1024"/>
+ </tile>
+ <tile id="32">
+  <image source="../textures/dancingline/p3/03_Rocks_and_Driftwood/barrel.png" width="168" height="152"/>
+ </tile>
+ <tile id="33">
+  <image source="../textures/dancingline/p3/03_Rocks_and_Driftwood/broken_plank.png" width="114" height="81"/>
+ </tile>
+ <tile id="34">
+  <image source="../textures/dancingline/p3/03_Rocks_and_Driftwood/crate_wooden.png" width="165" height="113"/>
+ </tile>
+ <tile id="35">
+  <image source="../textures/dancingline/p3/03_Rocks_and_Driftwood/driftwood_small.png" width="159" height="100"/>
+ </tile>
+ <tile id="36">
+  <image source="../textures/dancingline/p4/01_Lotus_and_Lily_Pads/lily_pad_01.png" width="217" height="215"/>
+ </tile>
+ <tile id="37">
+  <image source="../textures/dancingline/p4/01_Lotus_and_Lily_Pads/lily_pad_02.png" width="212" height="211"/>
+ </tile>
+ <tile id="38">
+  <image source="../textures/dancingline/p4/01_Lotus_and_Lily_Pads/lily_pad_03.png" width="200" height="195"/>
  </tile>
 </tileset>

@@ -96,6 +96,12 @@ public class DLLevelLoader {
                     Color colorParam = null;
                     float floatParam = 0f;
 
+                    // ripple init
+                    boolean hasRipples = false;
+
+                    // particle init
+                    String particleName = "";
+
                     if (obj.has("properties")) {
                         for (JsonValue prop : obj.get("properties")) {
                             String propName = prop.getString("name", "");
@@ -108,6 +114,10 @@ public class DLLevelLoader {
                                 texturePath = prop.getString("value");
                             } else if ("floatParam".equals(propName) || "value".equals(propName) || "speed".equals(propName) || "zoom".equals(propName)) {
                                 floatParam = prop.getFloat("value", 0f);
+                            } else if ("hasRipples".equals(propName)) {
+                                hasRipples = prop.getBoolean("value", false);
+                            } else if ("particle".equals(propName) || "particleName".equals(propName)) {
+                                particleName = prop.getString("value", "");
                             }
                         }
                     }
@@ -176,6 +186,8 @@ public class DLLevelLoader {
                     trig.displayColor = displayColor;
                     trig.colorParam = colorParam;
                     trig.floatParam = floatParam;
+                    trig.hasRipples = hasRipples;
+                    trig.particleName = particleName;
 
                     result.triggers.add(trig);
                 }

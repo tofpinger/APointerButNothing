@@ -3,6 +3,8 @@ package com.tofpinger.apbn.dancingline;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Polygon;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap;
 
 public class DLTrigger {
 
@@ -14,13 +16,19 @@ public class DLTrigger {
         CHANGE_BACKGROUND_COLOR,
         CHANGE_ROAD_COLOR,
         CHANGE_AMBIENT_OVERLAY,
+
         START_PARTICLE,
         STOP_PARTICLE,
         START_JUMP,
         STOP_JUMP,
+        START_OCEAN,
+        STOP_OCEAN,
+
         CHANGE_SPEED,
         CAMERA_ZOOM,
         CAMERA_TILT,
+
+        WATER,
         U_TURN
     }
 
@@ -37,6 +45,11 @@ public class DLTrigger {
     public float width = 0;
     public float height = 0;
     public float rotation;
+
+    public boolean hasRipples = false;
+    public float ripplePhase = com.badlogic.gdx.math.MathUtils.random(0f, 10f);
+
+    public String particleName = "";
 
     public DLTrigger(Type type, Polygon bounds) {
         this.type = type;
@@ -78,7 +91,7 @@ public class DLTrigger {
                 if (screen.state != DancingLineScreen.GameState.VICTORY) {
                     screen.state = DancingLineScreen.GameState.VICTORY;
                     screen.finishPoint = new Vector2(screen.headPos);
-                    screen.runtimeWaypoints.add(new Vector2(screen.headPos));
+                    screen.addWaypoint(new Vector2(screen.headPos));
                     screen.angle = 90f;
                 }
                 trig.triggered = true;
@@ -137,35 +150,85 @@ public class DLTrigger {
 //                break;
 
             case START_PARTICLE:
-                screen.isParticleActive = true;
-                if (screen.firefliesEffect != null) screen.firefliesEffect.start();
+                DLTrigger.startParticle(screen, trig.particleName);
                 trig.triggered = true;
                 break;
 
             case STOP_PARTICLE:
-                screen.isParticleActive = false;
-                if (screen.firefliesEffect != null) screen.firefliesEffect.allowCompletion();
+                DLTrigger.stopParticle(screen, trig.particleName);
                 trig.triggered = true;
                 break;
 
             case START_JUMP:
-                screen.isJumping = true;
+                DLTrigger.startJump(screen);
                 trig.triggered = true;
                 break;
 
             case STOP_JUMP:
-                screen.isJumping = false;
+                DLTrigger.stopJump(screen);
+                trig.triggered = true;
+                break;
+
+            case START_OCEAN:
+                screen.isOceanActive = true;
+                trig.triggered = true;
+                break;
+
+            case STOP_OCEAN:
+                screen.isOceanActive = false;
+                trig.triggered = true;
+                break;
+
+            case WATER:
+                DLTrigger.triggerWater(screen, trig.floatParam);
                 trig.triggered = true;
                 break;
 
             case U_TURN:
                 screen.angle += 180f;
-                screen.runtimeWaypoints.add(new Vector2(screen.headPos));
+                screen.addWaypoint(new Vector2(screen.headPos));
                 trig.triggered = true;
                 break;
 
             default:
                 break;
         }
+    }
+
+    public static void startParticle(DancingLineScreen screen, String particleName) {
+        String key = (particleName == null || particleName.isEmpty()) ? "fireflies" : particleName;
+        DLParticle p = screen.particles.get(key);
+        if (p != null) p.start();
+    }
+
+    public static void stopParticle(DancingLineScreen screen, String particleName) {
+        String key = (particleName == null || particleName.isEmpty()) ? "fireflies" : particleName;
+        DLParticle p = screen.particles.get(key);
+        if (p != null) p.stop();
+    }
+
+    public static void startJump(DancingLineScreen screen) {
+        if (screen.isJumping) return;
+
+        if (screen.currentSegment != null) {
+            screen.currentSegment.add(new Vector2(screen.headPos));
+        }
+        screen.isJumping = true;
+    }
+
+    public static void stopJump(DancingLineScreen screen) {
+        if (!screen.isJumping) return;
+        screen.isJumping = false;
+
+        screen.currentSegment = new Array<>();
+        screen.currentSegment.add(new Vector2(screen.headPos));
+        screen.lineSegments.add(screen.currentSegment);
+    }
+
+    public static void triggerWater(DancingLineScreen screen, float delaySeconds) {
+        if (screen.isDrowning) return;
+        startJump(screen);
+        screen.isDrowning = true;
+        screen.drownTimer = delaySeconds > 0 ? delaySeconds : 0.25f;
     }
 }

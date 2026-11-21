@@ -28,6 +28,7 @@ public class DLTrigger {
         CAMERA_ZOOM,
         CAMERA_TILT,
 
+        START_POS,
         WATER,
         U_TURN
     }
@@ -229,6 +230,6 @@ public class DLTrigger {
         if (screen.isDrowning) return;
         startJump(screen);
         screen.isDrowning = true;
-        screen.drownTimer = delaySeconds > 0 ? delaySeconds : 0.25f;
+        screen.drownTimer = delaySeconds > 0 ? delaySeconds : 0.1f;
     }
 }

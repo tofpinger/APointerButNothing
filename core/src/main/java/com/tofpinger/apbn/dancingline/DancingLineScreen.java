@@ -53,8 +53,8 @@ public class DancingLineScreen extends ScreenAdapter {
     private float lineWidth = 16f;
     private float halfWidth;
     Color lineColor;
-//    float speed = 200f;
-    float speed = 100f;     // for quick test
+    float speed = 200f;
+//    float speed = 100f;     // for quick test
     float angle = 45f;
     private boolean turnLeft = true;
     private boolean isPlaying = false;
@@ -125,6 +125,10 @@ public class DancingLineScreen extends ScreenAdapter {
     // Debug rendered
     boolean debugRendered = false;
 
+    // Debug with startPos
+    private boolean enableStartPos = true;
+    private float startMusicTime = 0f;
+
     // Constructor
     public DancingLineScreen(final APointerButNothing game) {
         this.game = game;
@@ -184,7 +188,33 @@ public class DancingLineScreen extends ScreenAdapter {
         if (loadWaypoints.size > 0) {
             headPos = new Vector2(loadWaypoints.first());
         }
-//        prevHeadPos = new Vector2(headPos);
+
+        if (enableStartPos && triggers != null) {
+            for (DLTrigger trig : triggers) {
+                if (trig.type == DLTrigger.Type.START_POS) {
+                    if (trig.bounds != null) {     // if start pos is a rectangle
+                        Rectangle rect = trig.bounds.getBoundingRectangle();
+                        headPos.set(rect.x + rect.width / 2f, rect.y + rect.height / 2f);
+                    } else {                    // if start pos is a point
+                        headPos.set(trig.x, trig.y);
+                    }
+
+                    // line will take Rotation in Tiled
+                    if (trig.rotation != 0f) {
+                        angle = trig.rotation;
+                    }
+
+                    turnLeft = MathUtils.isEqual(angle % 360f, 45f, 1f);
+
+                    if (trig.floatParam > 0f) {
+                        startMusicTime = trig.floatParam;
+                    }
+
+                    trig.triggered = true;
+                    break; // take only the first start pos found
+                }
+            }
+        }
 
         currentSegment = new Array<>();
         currentSegment.add(new Vector2(headPos));
@@ -562,11 +592,9 @@ public class DancingLineScreen extends ScreenAdapter {
         float tileW = currentFrame.getRegionWidth() * oceanScale;
         float tileH = currentFrame.getRegionHeight() * oceanScale;
 
-        // Tạo dòng chảy ngầm trôi chéo nhẹ để tăng cảm giác biển động
         float driftX = (oceanStateTime * 25f) % tileW;
         float driftY = (oceanStateTime * 15f) % tileH;
 
-        // Tính biên vùng nhìn hiện tại của Camera
         float viewW = camera.viewportWidth * camera.zoom;
         float viewH = camera.viewportHeight * camera.zoom;
         float camLeft = camera.position.x - viewW / 2f;
@@ -574,7 +602,6 @@ public class DancingLineScreen extends ScreenAdapter {
         float camRight = camLeft + viewW;
         float camTop = camBottom + viewH;
 
-        // Dùng MathUtils.floor để làm tròn chuẩn ngay cả khi tọa độ map bị âm
         float startX = MathUtils.floor((camLeft + driftX) / tileW) * tileW - driftX;
         float startY = MathUtils.floor((camBottom + driftY) / tileH) * tileH - driftY;
 
@@ -587,7 +614,7 @@ public class DancingLineScreen extends ScreenAdapter {
 
     public void checkCollisions() {
         for (DLTrigger trig : triggers) {
-            if (trig.bounds == null || trig.type == DLTrigger.Type.DECORATION) {
+            if (trig.bounds == null || trig.type == DLTrigger.Type.DECORATION || trig.type == DLTrigger.Type.START_POS) {
                 continue;
             }
 
@@ -667,6 +694,9 @@ public class DancingLineScreen extends ScreenAdapter {
         if (state == GameState.READY) {
             state = GameState.PLAYING;
             bgm.play();
+            if (startMusicTime > 0f) {
+                bgm.setPosition(startMusicTime);
+            }
             return;
         }
         // VICTORY or GAMEOVER

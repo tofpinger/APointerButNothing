@@ -189,6 +189,7 @@ public class DLTrigger {
                 screen.angle += 180f;
                 screen.addWaypoint(new Vector2(screen.headPos));
                 trig.triggered = true;
+                DLSkin.onPivotEvent(screen);
                 break;
 
             default:
@@ -215,6 +216,8 @@ public class DLTrigger {
             screen.currentSegment.add(new Vector2(screen.headPos));
         }
         screen.isJumping = true;
+
+        DLSkin.onPivotEvent(screen);
     }
 
     public static void stopJump(DancingLineScreen screen) {
@@ -224,6 +227,8 @@ public class DLTrigger {
         screen.currentSegment = new Array<>();
         screen.currentSegment.add(new Vector2(screen.headPos));
         screen.lineSegments.add(screen.currentSegment);
+
+        DLSkin.onPivotEvent(screen);
     }
 
     public static void triggerWater(DancingLineScreen screen, float delaySeconds) {
@@ -231,5 +236,7 @@ public class DLTrigger {
         startJump(screen);
         screen.isDrowning = true;
         screen.drownTimer = delaySeconds > 0 ? delaySeconds : 0.1f;
+
+        DLSkin.onPivotEvent(screen);
     }
 }

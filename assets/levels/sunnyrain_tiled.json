@@ -4248,8 +4248,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":65,
-                 "x":546.5,
-                 "y":-4171
+                 "x":549.5,
+                 "y":-4167
                 }, 
                 {
                  "gid":26,
@@ -4267,8 +4267,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":65,
-                 "x":590.5,
-                 "y":-4259
+                 "x":585.5,
+                 "y":-4258
                 }, 
                 {
                  "height":568.697308879486,
@@ -5128,8 +5128,8 @@
                  "type":"CHANGE_ROAD_COLOR",
                  "visible":true,
                  "width":354.880666666666,
-                 "x":163.893,
-                 "y":-12812.88665
+                 "x":195.893,
+                 "y":-15302.2199833333
                 }, 
                 {
                  "gid":33,
@@ -6027,7 +6027,7 @@
                  "y":-7858.06338608213
                 }, 
                 {
-                 "height":40.9705627484764,
+                 "height":29.6568542494915,
                  "id":523,
                  "name":"start_pos",
                  "opacity":1,
@@ -6035,14 +6035,14 @@
                         {
                          "name":"floatParam",
                          "type":"float",
-                         "value":35.25
+                         "value":71.5
                         }],
                  "rotation":45,
                  "type":"START_POS",
                  "visible":true,
-                 "width":42.9705627484782,
-                 "x":392.5,
-                 "y":-5016
+                 "width":31.6568542494919,
+                 "x":797.833333333333,
+                 "y":-10150.6666666667
                 }, 
                 {
                  "gid":40,
@@ -9947,8 +9947,8 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":876.557666666667,
-                 "x":1027.5545,
+                 "width":872.557666666667,
+                 "x":1031.5545,
                  "y":-13170.184
                 }, 
                 {
@@ -10097,6 +10097,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p5\/01_Manta_Rays\/stylized_top_down_manta_ray.png"
@@ -10115,6 +10120,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -10135,6 +10145,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p5\/01_Manta_Rays\/stylized_top_down_manta_ray.png"
@@ -10153,6 +10168,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -11131,6 +11151,119 @@
                  "width":342.215,
                  "x":239.8925,
                  "y":-5019.88665
+                }, 
+                {
+                 "gid":73,
+                 "height":65.025931253033,
+                 "id":849,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R01_0101_round_boulder.png"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":79.1738326135255,
+                 "x":684.636609126936,
+                 "y":-3361.1173543549
+                }, 
+                {
+                 "gid":75,
+                 "height":87.5937440826847,
+                 "id":851,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R01_0204_broad_flat_slab.png"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":124.700741635629,
+                 "x":628.180116979304,
+                 "y":-3647.04141677671
+                }, 
+                {
+                 "gid":76,
+                 "height":125.730879006153,
+                 "id":852,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R02_0101_rounded_large_stone.png"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":125.404965548433,
+                 "x":185.303389363461,
+                 "y":-4225.01101250465
+                }, 
+                {
+                 "gid":77,
+                 "height":64.4817812007064,
+                 "id":853,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R02_0304_large_hexagonal_boulder.png"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":72.9161070117692,
+                 "x":542.731441743834,
+                 "y":-3991.90232964906
+                }, 
+                {
+                 "gid":26,
+                 "height":48,
+                 "id":854,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":45,
+                 "x":678.5,
+                 "y":-3608
+                }, 
+                {
+                 "height":67.7733,
+                 "id":856,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"particleName",
+                         "type":"string",
+                         "value":"bubbles"
+                        }],
+                 "rotation":0,
+                 "type":"START_PARTICLE",
+                 "visible":true,
+                 "width":342.214,
+                 "x":775.559666666667,
+                 "y":-10305.88665
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -11826,7 +11959,7 @@
          "y":0
         }],
  "nextlayerid":6,
- "nextobjectid":849,
+ "nextobjectid":857,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

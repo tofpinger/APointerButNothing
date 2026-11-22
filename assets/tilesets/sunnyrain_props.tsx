@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1558" tileheight="2668" tilecount="58" columns="0">
+<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1558" tileheight="2668" tilecount="63" columns="0">
  <grid orientation="orthogonal" width="1" height="1"/>
  <tile id="0">
   <image source="../textures/dancingline/p1/rock_path_1.png" width="1477" height="455"/>
@@ -174,5 +174,20 @@
  </tile>
  <tile id="71">
   <image source="../textures/dancingline/p5/01_Manta_Rays/stylized_top_down_manta_ray.png" width="1254" height="1254"/>
+ </tile>
+ <tile id="72">
+  <image source="../textures/dancingline/rocks/01_Single_Rocks/R01_0101_round_boulder.png" width="291" height="239"/>
+ </tile>
+ <tile id="73">
+  <image source="../textures/dancingline/rocks/01_Single_Rocks/R01_0102_cracked_slanted_boulder.png" width="232" height="230"/>
+ </tile>
+ <tile id="74">
+  <image source="../textures/dancingline/rocks/01_Single_Rocks/R01_0204_broad_flat_slab.png" width="292" height="192"/>
+ </tile>
+ <tile id="75">
+  <image source="../textures/dancingline/rocks/01_Single_Rocks/R02_0101_rounded_large_stone.png" width="266" height="262"/>
+ </tile>
+ <tile id="76">
+  <image source="../textures/dancingline/rocks/01_Single_Rocks/R02_0304_large_hexagonal_boulder.png" width="268" height="237"/>
  </tile>
 </tileset>

@@ -31,7 +31,7 @@ public class DancingLineScreen extends ScreenAdapter {
     public final APointerButNothing game;
 
     // ShapeDrawer decl
-    private ShapeDrawer drawer;
+    ShapeDrawer drawer;
     private Texture whitePixelTexture;
 
     // Camera & Viewport decl
@@ -48,10 +48,15 @@ public class DancingLineScreen extends ScreenAdapter {
     }
     GameState state = GameState.READY;
 
+    // Skin decl
+    DLSkin.Type currentSkin = DLSkin.Type.POYNTING;
+    final Array<DLSkin.PulseRing> pulseRings = new Array<>();
+
     // Line decl
     Vector2 headPos = new Vector2();
-    private float lineWidth = 16f;
-    private float halfWidth;
+//    private float lineWidth = 16f;
+float lineWidth = 16f;
+    float halfWidth;
     Color lineColor;
     float speed = 200f;
 //    float speed = 100f;     // for quick test
@@ -126,7 +131,7 @@ public class DancingLineScreen extends ScreenAdapter {
     boolean debugRendered = false;
 
     // Debug with startPos
-    private boolean enableStartPos = true;
+    private final boolean enableStartPos = true;
     private float startMusicTime = 0f;
 
     // Constructor
@@ -312,6 +317,13 @@ public class DancingLineScreen extends ScreenAdapter {
                     setTargetEnvironmentColor(NIGHT_COLOR, 1.0f);
                     return true;
                 }
+
+                if (keycode == Input.Keys.TAB) {
+                    currentSkin = (currentSkin == DLSkin.Type.NORMAL) ? DLSkin.Type.POYNTING : DLSkin.Type.NORMAL;
+                    pulseRings.clear();
+                    return true;
+                }
+
                 return false;
             }
         });
@@ -325,6 +337,10 @@ public class DancingLineScreen extends ScreenAdapter {
     @Override
     public void render(float delta) {
         updateAmbientColor(delta);
+
+        DLSkin.update(this, delta);
+
+        oceanStateTime += delta;
 
         // headPos changes as trig angle changes
         if (state == GameState.PLAYING || state == GameState.VICTORY) {
@@ -404,7 +420,7 @@ public class DancingLineScreen extends ScreenAdapter {
 
                 // if it is sth on ocean
                 float bobY = 0f;
-                if (trig.hasRipples && isOceanActive) {
+                if (trig.hasRipples) {
                     bobY = MathUtils.sin(oceanStateTime * 2.5f + trig.ripplePhase) * 3f;
                 }
 
@@ -438,33 +454,8 @@ public class DancingLineScreen extends ScreenAdapter {
 //            }
         }
 
-        // Draw line trace through all segments
-        drawer.setColor(lineColor);
-        for (Array<Vector2> segment : lineSegments) {
-            for (int i = 0; i < segment.size - 1; ++i) {
-                drawer.line(segment.get(i), segment.get(i + 1), lineWidth);
-            }
-            for (int i = 0; i < segment.size; i++) {
-                Vector2 p = segment.get(i);
-                drawer.filledRectangle(p.x - halfWidth, p.y - halfWidth, lineWidth, lineWidth, 45f * MathUtils.degreesToRadians);
-            }
-        }
-        // Connect from the last segment to the curr headPos
-        if (!isJumping && !isDrowning && currentSegment != null && currentSegment.size > 0) {
-            drawer.line(currentSegment.peek(), headPos, lineWidth);
-        }
-
-        // Draw small squares at waypoints (do not draw if drowned)
-        if (!isDrowning) {
-            drawer.setColor(lineColor);
-            drawer.filledRectangle(headPos.x - halfWidth, headPos.y - halfWidth, lineWidth, lineWidth, angle * MathUtils.degreesToRadians);
-        }
-
-        // Draw line head (small circle)
-        if (!(isDrowning && state == GameState.GAME_OVER)) {
-            drawer.setColor(lineColor);
-            drawer.filledRectangle(headPos.x - halfWidth, headPos.y - halfWidth, lineWidth, lineWidth, angle * MathUtils.degreesToRadians);
-        }
+        // Draw skin
+        DLSkin.draw(this);
 
         // Draw particle effects (yes AFFECTED by ambient overlay)
         for (DLParticle p : particles.values()) {
@@ -517,6 +508,13 @@ public class DancingLineScreen extends ScreenAdapter {
         game.assets.load(musicPath, Music.class);
         game.assets.load(deathSoundPath, Sound.class);
         game.assets.load(waterSplashSoundPath, Sound.class);
+
+        // Load skin textures
+        for (DLSkin.Type skinType : DLSkin.Type.values()) {
+            if (skinType.hasCustomHead() && !game.assets.isLoaded(skinType.headTexturePath)) {
+                game.assets.load(skinType.headTexturePath, Texture.class);
+            }
+        }
 
         // Load all textures
         if (triggers != null) {
@@ -586,7 +584,6 @@ public class DancingLineScreen extends ScreenAdapter {
     private void drawTiledOcean(float delta) {
         if (!isOceanActive || oceanAnimation == null) return;
 
-        oceanStateTime += delta;
         TextureRegion currentFrame = oceanAnimation.getKeyFrame(oceanStateTime, true);
 
         float tileW = currentFrame.getRegionWidth() * oceanScale;
@@ -704,6 +701,9 @@ public class DancingLineScreen extends ScreenAdapter {
 
         // Add waypoint to Array
         addWaypoint(headPos);
+
+        // Skin action changes according to skin
+        DLSkin.onPivotEvent(this);
 
         // Add waypoint to Recorder
         if (isRecorderOn) recorderData.waypoints.add(new Vector2(headPos));

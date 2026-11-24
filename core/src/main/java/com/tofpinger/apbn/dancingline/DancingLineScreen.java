@@ -131,7 +131,7 @@ float lineWidth = 16f;
     boolean debugRendered = false;
 
     // Debug with startPos
-    private final boolean enableStartPos = true;
+    private final boolean enableStartPos = false;
     private float startMusicTime = 0f;
 
     // Constructor
@@ -395,6 +395,11 @@ float lineWidth = 16f;
         // Draw ocean
         drawTiledOcean(delta);
 
+        // Draw particle effect BELOW
+        for (DLParticle p : particles.values()) {
+            if (p.isBehind) p.draw(game.batch);
+        }
+
         // Draw road (path)
         for (int i = 0; i < loadWaypoints.size - 1; ++i) {
             Vector2 p1 = loadWaypoints.get(i);
@@ -409,27 +414,73 @@ float lineWidth = 16f;
         }
 
         // Draw triggers (obstacles and finish)
+        // LƯỢT 1: Vẽ toàn bộ bóng đổ xuống đáy hồ trước (nằm dưới tấm nước và không đè lên mặt cầu)
+        for (DLTrigger trig : triggers) {
+            if (!trig.castShadow || trig.type == DLTrigger.Type.FINISH) continue;
+
+            if (trig.texturePath != null) {
+                Texture tex = game.assets.get(trig.texturePath, Texture.class);
+                float bobY = trig.hasRipples ? MathUtils.sin(oceanStateTime * 2.5f + trig.ripplePhase) * 3f : 0f;
+
+                game.batch.setColor(0.06f, 0.25f, 0.14f, 0.25f);
+                game.batch.draw(
+                    tex,
+                    trig.x + trig.shadowOffsetX, trig.y + trig.shadowOffsetY + bobY,
+                    0f, 0f,
+                    trig.width, trig.height,
+                    1f, 1f,
+                    trig.rotation,
+                    0, 0, tex.getWidth(), tex.getHeight(),
+                    false, false
+                );
+            } else if (trig.bounds != null) {
+                if (trig.type != DLTrigger.Type.OBSTACLE && trig.type != DLTrigger.Type.DECORATION && !debugTriggers) {
+                    continue;
+                }
+
+                drawer.setColor(DLTrigger.SOLID_WATER_SHADOW);
+                Polygon p = trig.bounds;
+
+                if (trig.width > 0 && trig.height > 0) { // Hình chữ nhật (cầu)
+                    drawer.filledRectangle(
+                        p.getX() + trig.shadowOffsetX, p.getY() + trig.shadowOffsetY,
+                        trig.width, trig.height,
+                        p.getRotation() * MathUtils.degreesToRadians
+                    );
+                } else { // Đa giác / Tam giác
+                    p.translate(trig.shadowOffsetX, trig.shadowOffsetY);
+                    float[] verts = p.getTransformedVertices();
+                    if (verts.length == 6) {
+                        drawer.filledTriangle(verts[0], verts[1], verts[2], verts[3], verts[4], verts[5]);
+                    } else if (verts.length > 6) {
+                        drawer.filledPolygon(verts);
+                    }
+                    p.translate(-trig.shadowOffsetX, -trig.shadowOffsetY);
+                }
+            }
+        }
+        game.batch.setColor(Color.WHITE);
+
+// LƯỢT 2: Vẽ các vật thể chính theo đúng thứ tự layer trên Tiled
         for (DLTrigger trig : triggers) {
             if (trig.type == DLTrigger.Type.FINISH) {
-//                drawer.setColor(Color.GOLD);
                 continue;
             }
 
             if (trig.texturePath != null) {
                 Texture tex = game.assets.get(trig.texturePath, Texture.class);
 
-                // if it is sth on ocean
                 float bobY = 0f;
                 if (trig.hasRipples) {
                     bobY = MathUtils.sin(oceanStateTime * 2.5f + trig.ripplePhase) * 3f;
                 }
 
+                game.batch.setColor(Color.WHITE);
                 game.batch.draw(tex, trig.x, trig.y + bobY, 0f, 0f, trig.width, trig.height,
-                        1f, 1f, trig.rotation, 0, 0, tex.getWidth(), tex.getHeight(),
-                        false, false);
-            }
+                    1f, 1f, trig.rotation, 0, 0, tex.getWidth(), tex.getHeight(),
+                    false, false);
 
-            else if (trig.bounds != null) {
+            } else if (trig.bounds != null) {
                 if (trig.type != DLTrigger.Type.OBSTACLE && trig.type != DLTrigger.Type.DECORATION && !debugTriggers) {
                     continue;
                 }
@@ -445,21 +496,19 @@ float lineWidth = 16f;
                     float[] verts = p.getTransformedVertices();
                     if (verts.length == 6) {
                         drawer.filledTriangle(verts[0], verts[1], verts[2], verts[3], verts[4], verts[5]);
+                    } else if (verts.length > 6) {
+                        drawer.filledPolygon(verts);
                     }
                 }
             }
-
-//            if (!debugRendered) {
-//                Gdx.app.log("DEBUG_RENDER", "Đang vẽ Trigger tại: X=" + trig.bounds.getX() + ", Y=" + trig.bounds.getY());
-//            }
         }
 
         // Draw skin
         DLSkin.draw(this);
 
-        // Draw particle effects (yes AFFECTED by ambient overlay)
+        // Draw particle effects ABOVE (yes AFFECTED by ambient overlay)
         for (DLParticle p : particles.values()) {
-            p.draw(game.batch);
+            if (!p.isBehind) p.draw(game.batch);
         }
 
         // Draw ambient overlay

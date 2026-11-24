@@ -3581,44 +3581,6 @@
                  "y":-2576.01507818095
                 }, 
                 {
-                 "gid":25,
-                 "height":735.190191971393,
-                 "id":320,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/tree_1.png"
-                        }],
-                 "rotation":16.4068852694056,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":367.266992664152,
-                 "x":-257.236741655208,
-                 "y":-1753.94646167107
-                }, 
-                {
-                 "gid":25,
-                 "height":952.407,
-                 "id":321,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/tree_1.png"
-                        }],
-                 "rotation":206.474526696956,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":449.783,
-                 "x":1245.47156635813,
-                 "y":-2306.11366685712
-                }, 
-                {
                  "height":67.7732700080146,
                  "id":333,
                  "name":"",
@@ -3699,8 +3661,8 @@
                  "type":"FINISH",
                  "visible":true,
                  "width":50.3333333333333,
-                 "x":636,
-                 "y":-18388
+                 "x":713.333333333333,
+                 "y":-17840
                 }, 
                 {
                  "height":377.688383542068,
@@ -3791,8 +3753,7 @@
                  "width":397.973,
                  "x":369.0135,
                  "y":-3720.844
-                },
-            
+                }, 
                 {
                  "height":368.495611844575,
                  "id":349,
@@ -3828,7 +3789,8 @@
                  "width":397.973,
                  "x":215.0135,
                  "y":-4182.844
-                }, 
+                },
+            
                 {
                  "height":377.688,
                  "id":351,
@@ -3902,24 +3864,6 @@
                  "y":-5468.448
                 }, 
                 {
-                 "height":3067.896,
-                 "id":355,
-                 "name":"p2_wall",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"color",
-                         "type":"color",
-                         "value":"#ff2c7d3f"
-                        }],
-                 "rotation":0,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":565.027,
-                 "x":-373.5135,
-                 "y":-5470.948
-                }, 
-                {
                  "height":789.9,
                  "id":356,
                  "name":"p2_wall",
@@ -3938,6 +3882,24 @@
                  "y":-3190.95
                 }, 
                 {
+                 "height":3067.896,
+                 "id":355,
+                 "name":"p2_wall",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff2a902f"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":565.027,
+                 "x":-373.5135,
+                 "y":-5470.948
+                }, 
+                {
                  "height":135.909596204378,
                  "id":357,
                  "name":"p2_block",
@@ -3951,9 +3913,9 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":298.77985813768,
-                 "x":769.513500000001,
-                 "y":-3140.344
+                 "width":328.006938426724,
+                 "x":766.846833333335,
+                 "y":-3143.01066666667
                 }, 
                 {
                  "height":203.791847198287,
@@ -3969,9 +3931,9 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":107.625324956917,
-                 "x":810.5,
-                 "y":-3349.5
+                 "width":112.810774685619,
+                 "x":808.5,
+                 "y":-3351.5
                 }, 
                 {
                  "height":203.792,
@@ -3987,9 +3949,9 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":99.1397186257611,
-                 "x":808.1875,
-                 "y":-3502.896
+                 "width":103.853763833671,
+                 "x":807.520833333333,
+                 "y":-3503.56266666667
                 }, 
                 {
                  "height":203.792,
@@ -4005,7 +3967,7 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":309.857520793592,
+                 "width":311.743138876756,
                  "x":665.43015,
                  "y":-3808.896
                 }, 
@@ -4191,8 +4153,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":65,
-                 "x":328.5,
-                 "y":-3384
+                 "x":408.5,
+                 "y":-3396
                 }, 
                 {
                  "gid":26,
@@ -4210,12 +4172,12 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":65,
-                 "x":389.5,
-                 "y":-3465
+                 "x":442.833333333333,
+                 "y":-3478.33333333333
                 }, 
                 {
                  "gid":26,
-                 "height":64,
+                 "height":69.3333333333335,
                  "id":372,
                  "name":"",
                  "opacity":1,
@@ -4228,13 +4190,13 @@
                  "rotation":0,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":65,
-                 "x":386.5,
-                 "y":-3871
+                 "width":69,
+                 "x":339.833333333333,
+                 "y":-3859
                 }, 
                 {
                  "gid":26,
-                 "height":64,
+                 "height":55.0571090952235,
                  "id":373,
                  "name":"",
                  "opacity":1,
@@ -4244,12 +4206,12 @@
                          "type":"string",
                          "value":"textures\/dancingline\/p2\/flower_1.png"
                         }],
-                 "rotation":0,
+                 "rotation":52.429109173717,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":65,
-                 "x":549.5,
-                 "y":-4167
+                 "width":53.3752069533949,
+                 "x":551.908313007489,
+                 "y":-4178.70058382704
                 }, 
                 {
                  "gid":26,
@@ -4263,15 +4225,15 @@
                          "type":"string",
                          "value":"textures\/dancingline\/p2\/flower_1.png"
                         }],
-                 "rotation":0,
+                 "rotation":23.8674886902991,
                  "type":"DECORATION",
                  "visible":true,
                  "width":65,
-                 "x":585.5,
-                 "y":-4258
+                 "x":561.998018600496,
+                 "y":-4255.22009429814
                 }, 
                 {
-                 "height":568.697308879486,
+                 "height":561.626241067619,
                  "id":376,
                  "name":"p2_river",
                  "opacity":1,
@@ -4284,9 +4246,9 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":619.514718625762,
-                 "x":1320,
-                 "y":-4688
+                 "width":618.100505063389,
+                 "x":1321,
+                 "y":-4687
                 }, 
                 {
                  "gid":13,
@@ -4849,6 +4811,24 @@
                  "y":-7167.887
                 }, 
                 {
+                 "height":3108,
+                 "id":995,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#9679c694"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":2484,
+                 "x":-469.333333333333,
+                 "y":-10563.3333333333
+                }, 
+                {
                  "height":251.86116292849,
                  "id":422,
                  "name":"p3_path",
@@ -4993,7 +4973,7 @@
                  "y":-5144.66666666667
                 }, 
                 {
-                 "height":1366.46366666667,
+                 "height":1225.797,
                  "id":432,
                  "name":"p2_river",
                  "opacity":1,
@@ -5006,8 +4986,8 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":894.666666666667,
-                 "x":917.333333333333,
+                 "width":888.666666666667,
+                 "x":923.333333333333,
                  "y":-4288.1485
                 }, 
                 {
@@ -5122,14 +5102,14 @@
                         {
                          "name":"colorParam",
                          "type":"color",
-                         "value":"#ff848b75"
+                         "value":"#ffffffff"
                         }],
                  "rotation":0,
                  "type":"CHANGE_ROAD_COLOR",
                  "visible":true,
                  "width":354.880666666666,
-                 "x":195.893,
-                 "y":-15302.2199833333
+                 "x":237.559666666667,
+                 "y":-15373.2199833333
                 }, 
                 {
                  "gid":33,
@@ -5600,6 +5580,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"particleName",
                          "type":"string",
                          "value":"rain"
@@ -5700,8 +5685,7 @@
                  "width":18.8315,
                  "x":697.334249999999,
                  "y":-6123.45466666666
-                },
-            
+                }, 
                 {
                  "height":551.076,
                  "id":487,
@@ -5713,7 +5697,8 @@
                  "width":18.8315,
                  "x":802.250916666667,
                  "y":-6622.038
-                }, 
+                },
+            
                 {
                  "height":551.076,
                  "id":488,
@@ -5901,6 +5886,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"colorParam",
                          "type":"color",
                          "value":"#ffff9500"
@@ -5919,6 +5909,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -5939,6 +5934,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -5957,6 +5957,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -5977,6 +5982,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/03_Lily_And_Flower_Clusters\/LF01_lily_pads_with_pink_lotus.png"
@@ -5995,6 +6005,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6015,6 +6030,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F01_pink_lotus_star.png"
@@ -6027,7 +6047,7 @@
                  "y":-7858.06338608213
                 }, 
                 {
-                 "height":29.6568542494915,
+                 "height":67.6049181731687,
                  "id":523,
                  "name":"start_pos",
                  "opacity":1,
@@ -6035,14 +6055,14 @@
                         {
                          "name":"floatParam",
                          "type":"float",
-                         "value":71.5
+                         "value":0
                         }],
                  "rotation":45,
                  "type":"START_POS",
                  "visible":true,
-                 "width":31.6568542494919,
-                 "x":797.833333333333,
-                 "y":-10150.6666666667
+                 "width":62.5338503613038,
+                 "x":795.833333333333,
+                 "y":-7355.33333333337
                 }, 
                 {
                  "gid":40,
@@ -6051,6 +6071,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6071,6 +6096,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F03_floating_pink_lotus.png"
@@ -6089,6 +6119,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6109,6 +6144,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -6127,6 +6167,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6147,6 +6192,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -6165,6 +6215,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6185,6 +6240,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F03_floating_pink_lotus.png"
@@ -6203,6 +6263,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6223,6 +6288,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L01_round_lily_pad.png"
@@ -6241,6 +6311,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6261,6 +6336,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L01_round_lily_pad.png"
@@ -6279,6 +6359,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6299,6 +6384,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F01_pink_lotus_star.png"
@@ -6317,6 +6407,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6337,6 +6432,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L01_round_lily_pad.png"
@@ -6355,6 +6455,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6375,6 +6480,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L01_round_lily_pad.png"
@@ -6393,6 +6503,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6413,6 +6528,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F03_floating_pink_lotus.png"
@@ -6431,6 +6551,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6451,6 +6576,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -6469,6 +6599,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6489,6 +6624,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -6507,6 +6647,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6527,6 +6672,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -6545,6 +6695,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6565,6 +6720,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -6573,8 +6733,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":120.465,
-                 "x":468.230833333333,
-                 "y":-9133.19566666667
+                 "x":470.230833333333,
+                 "y":-9153.19566666667
                 }, 
                 {
                  "gid":40,
@@ -6583,6 +6743,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6603,6 +6768,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -6621,6 +6791,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6641,6 +6816,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L01_round_lily_pad.png"
@@ -6649,8 +6829,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":129.105,
-                 "x":749.915343917475,
-                 "y":-9016.77274574143
+                 "x":754.915343917475,
+                 "y":-9007.77274574143
                 }, 
                 {
                  "gid":42,
@@ -6659,6 +6839,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6679,6 +6864,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F02_pink_lotus_8_petals.png"
@@ -6698,6 +6888,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -6706,8 +6901,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":136.439,
-                 "x":640.791031465594,
-                 "y":-9165.5635040122
+                 "x":645.791031465594,
+                 "y":-9181.5635040122
                 }, 
                 {
                  "gid":43,
@@ -6717,6 +6912,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F01_pink_lotus_star.png"
@@ -6725,8 +6925,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":256.347,
-                 "x":527.514166666667,
-                 "y":-8961.19566666667
+                 "x":532.514166666667,
+                 "y":-8977.19566666667
                 }, 
                 {
                  "gid":40,
@@ -6736,6 +6936,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L01_round_lily_pad.png"
@@ -6744,8 +6949,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":129.105,
-                 "x":667.444316413369,
-                 "y":-9179.92872954931
+                 "x":673.444316413369,
+                 "y":-9205.92872954931
                 }, 
                 {
                  "gid":42,
@@ -6754,6 +6959,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6774,6 +6984,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F03_floating_pink_lotus.png"
@@ -6792,6 +7007,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6812,6 +7032,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L01_round_lily_pad.png"
@@ -6830,6 +7055,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6850,6 +7080,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F03_floating_pink_lotus.png"
@@ -6868,6 +7103,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6888,6 +7128,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -6906,6 +7151,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6926,6 +7176,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -6944,6 +7199,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -6964,6 +7224,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -6982,6 +7247,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7002,6 +7272,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F02_pink_lotus_8_petals.png"
@@ -7020,6 +7295,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7040,6 +7320,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F01_pink_lotus_star.png"
@@ -7058,6 +7343,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7078,6 +7368,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F01_pink_lotus_star.png"
@@ -7096,6 +7391,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7116,6 +7416,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -7134,6 +7439,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7154,6 +7464,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -7172,6 +7487,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7192,6 +7512,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -7210,6 +7535,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7230,6 +7560,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/02_Lotus_Flowers\/F03_floating_pink_lotus.png"
@@ -7248,6 +7583,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7268,6 +7608,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -7286,6 +7631,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7306,6 +7656,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L01_round_lily_pad.png"
@@ -7325,6 +7680,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L03_deep_notched_lily_pad.png"
@@ -7343,6 +7703,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7381,6 +7746,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0203_big_and_small_boulders.png"
@@ -7399,6 +7769,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7419,6 +7794,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0203_big_and_small_boulders.png"
@@ -7437,6 +7817,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7457,6 +7842,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R02_0103_two_angular_rocks.png"
@@ -7475,6 +7865,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7495,6 +7890,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0203_big_and_small_boulders.png"
@@ -7505,8 +7905,7 @@
                  "width":106.947,
                  "x":508.091666666667,
                  "y":-10084.96385
-                },
-            
+                }, 
                 {
                  "gid":47,
                  "height":93.5277,
@@ -7514,6 +7913,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7525,7 +7929,8 @@
                  "width":113.046,
                  "x":435.550666666667,
                  "y":-10037.86385
-                }, 
+                },
+            
                 {
                  "gid":48,
                  "height":88.648,
@@ -7533,6 +7938,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7553,6 +7963,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0103_two_stacked_stones.png"
@@ -7571,6 +7986,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7591,6 +8011,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0404_large_boulder_with_pebble.png"
@@ -7609,6 +8034,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7629,6 +8059,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0404_large_boulder_with_pebble.png"
@@ -7647,6 +8082,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7667,6 +8107,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0404_large_boulder_with_pebble.png"
@@ -7685,6 +8130,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7705,6 +8155,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0103_two_stacked_stones.png"
@@ -7723,6 +8178,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7743,6 +8203,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0103_two_stacked_stones.png"
@@ -7761,6 +8226,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7781,6 +8251,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0404_large_boulder_with_pebble.png"
@@ -7799,6 +8274,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7819,6 +8299,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0404_large_boulder_with_pebble.png"
@@ -7837,6 +8322,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7857,6 +8347,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0203_big_and_small_boulders.png"
@@ -7875,6 +8370,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7895,6 +8395,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0203_big_and_small_boulders.png"
@@ -7913,6 +8418,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7933,6 +8443,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R02_0103_two_angular_rocks.png"
@@ -7951,6 +8466,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -7971,6 +8491,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R02_0103_two_angular_rocks.png"
@@ -7989,6 +8514,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -8009,6 +8539,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0404_large_boulder_with_pebble.png"
@@ -8027,6 +8562,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -8047,6 +8587,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/02_Pairs\/R01_0404_large_boulder_with_pebble.png"
@@ -8064,6 +8609,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8083,7 +8633,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":1000.78025,
                  "y":-7467.36133333333
@@ -8094,6 +8644,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8113,7 +8668,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":808.113583333334,
                  "y":-8032.56466666667
@@ -8124,6 +8679,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8143,7 +8703,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":908.113583333334,
                  "y":-8023.38616666667
@@ -8154,6 +8714,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8173,7 +8738,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":800.471733333334,
                  "y":-8198.46933333333
@@ -8184,6 +8749,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8203,7 +8773,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":900.78025,
                  "y":-8188.3135
@@ -8214,6 +8784,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8233,7 +8808,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":799.263400000002,
                  "y":-8351.8685
@@ -8244,6 +8819,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8263,7 +8843,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":899.78025,
                  "y":-8341.2425
@@ -8274,6 +8854,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8293,7 +8878,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":947.721733333332,
                  "y":-8662.549
@@ -8304,6 +8889,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8323,7 +8913,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":1046.78025,
                  "y":-8652.7745
@@ -8334,6 +8924,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8353,7 +8948,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":948.638399999998,
                  "y":-8744.9865
@@ -8364,6 +8959,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8383,7 +8983,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":1046.0099,
                  "y":-8728.8785
@@ -8394,6 +8994,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8413,7 +9018,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":931.367900000001,
                  "y":-8896.9585
@@ -8424,6 +9029,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8443,7 +9053,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":1032.00923333333,
                  "y":-8886.46516666666
@@ -8454,6 +9064,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8473,7 +9088,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":935.1589,
                  "y":-9045.3585
@@ -8484,6 +9099,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8503,7 +9123,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":1035.1759,
                  "y":-9035.7285
@@ -8514,6 +9134,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8533,7 +9158,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":926.7634,
                  "y":-9351.924
@@ -8544,6 +9169,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8563,7 +9193,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":1028.0099,
                  "y":-9339.8785
@@ -8574,6 +9204,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8593,7 +9228,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":920.3679,
                  "y":-9514.9585
@@ -8604,6 +9239,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8623,7 +9263,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":1020.6759,
                  "y":-9504.7985
@@ -8634,6 +9274,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8653,7 +9298,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":919.1589,
                  "y":-9668.3585
@@ -8664,6 +9309,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8683,7 +9333,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":1020.1759,
                  "y":-9659.7285
@@ -8694,6 +9344,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8713,7 +9368,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":890.742900000001,
                  "y":-9782.6635
@@ -8724,6 +9379,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8743,7 +9403,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":990.28225,
                  "y":-9771.764
@@ -8754,6 +9414,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8773,7 +9438,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":917.096733333335,
                  "y":-9892.9709
@@ -8784,6 +9449,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8803,7 +9473,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":1016.78225,
                  "y":-9882.7865
@@ -8814,6 +9484,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8833,7 +9508,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":920.013566666667,
                  "y":-9978.90366666667
@@ -8844,6 +9519,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8863,7 +9543,7 @@
                  "opacity":1,
                  "rotation":135,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":1018.36425,
                  "y":-9969.46241666667
@@ -8874,6 +9554,11 @@
                  "name":"p4_path",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"color",
                          "type":"color",
@@ -8893,7 +9578,7 @@
                  "opacity":1,
                  "rotation":45,
                  "type":"WATER",
-                 "visible":true,
+                 "visible":false,
                  "width":18.8315,
                  "x":898.430233333333,
                  "y":-10290.3897
@@ -8904,6 +9589,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"colorParam",
                          "type":"color",
@@ -8922,6 +9612,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"colorParam",
                          "type":"color",
@@ -9167,8 +9862,7 @@
                  "width":376.548,
                  "x":260.726,
                  "y":-11786.184
-                },
-            
+                }, 
                 {
                  "height":482.960929112563,
                  "id":714,
@@ -9186,7 +9880,8 @@
                  "width":376.548,
                  "x":854.725999999999,
                  "y":-12015.184
-                }, 
+                },
+            
                 {
                  "height":501.345705423411,
                  "id":715,
@@ -9495,6 +10190,24 @@
                  "width":41.4292388107265,
                  "x":401.408038377527,
                  "y":-11839.953133314
+                }, 
+                {
+                 "height":2758.368,
+                 "id":771,
+                 "name":"p5_wall_v1",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff0d2946"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":872.557666666667,
+                 "x":1031.5545,
+                 "y":-13170.184
                 }, 
                 {
                  "gid":62,
@@ -9932,24 +10645,6 @@
                  "width":56.2525,
                  "x":993.250416666667,
                  "y":-12412.7466166667
-                }, 
-                {
-                 "height":2758.368,
-                 "id":771,
-                 "name":"p5_wall_v1",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"color",
-                         "type":"color",
-                         "value":"#ff0d2946"
-                        }],
-                 "rotation":0,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":872.557666666667,
-                 "x":1031.5545,
-                 "y":-13170.184
                 }, 
                 {
                  "height":841.036666666667,
@@ -10976,8 +11671,7 @@
                  "width":200.665,
                  "x":589.667333333333,
                  "y":-14978.3
-                },
-            
+                }, 
                 {
                  "height":40,
                  "id":839,
@@ -10989,7 +11683,8 @@
                  "width":200.665,
                  "x":467.001,
                  "y":-15107.0333333333
-                }, 
+                },
+            
                 {
                  "height":4.29289,
                  "id":840,
@@ -11191,25 +11886,6 @@
                  "y":-3647.04141677671
                 }, 
                 {
-                 "gid":76,
-                 "height":125.730879006153,
-                 "id":852,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R02_0101_rounded_large_stone.png"
-                        }],
-                 "rotation":45,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":125.404965548433,
-                 "x":185.303389363461,
-                 "y":-4225.01101250465
-                }, 
-                {
                  "gid":77,
                  "height":64.4817812007064,
                  "id":853,
@@ -11254,6 +11930,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"particleName",
                          "type":"string",
                          "value":"bubbles"
@@ -11264,6 +11945,1598 @@
                  "width":342.214,
                  "x":775.559666666667,
                  "y":-10305.88665
+                }, 
+                {
+                 "height":76.44,
+                 "id":863,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"colorParam",
+                         "type":"color",
+                         "value":"#ff7fa7e4"
+                        }],
+                 "rotation":45,
+                 "type":"CHANGE_BACKGROUND_COLOR",
+                 "visible":true,
+                 "width":354.881,
+                 "x":300.5595,
+                 "y":-15499.22
+                }, 
+                {
+                 "height":409.166532150866,
+                 "id":928,
+                 "name":"p2_wall",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff2a902f"
+                        }],
+                 "rotation":346.847317430651,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":243.693666666667,
+                 "x":-47.3753626646383,
+                 "y":-4054.97834037177
+                }, 
+                {
+                 "gid":76,
+                 "height":125.730879006153,
+                 "id":852,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R02_0101_rounded_large_stone.png"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":125.404965548433,
+                 "x":17.303389363461,
+                 "y":-4026.34434583798
+                }, 
+                {
+                 "gid":83,
+                 "height":128.333,
+                 "id":891,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/05_cloud_full_full_135_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":119.667,
+                 "x":464.833166666667,
+                 "y":-15851.8331666667
+                }, 
+                {
+                 "gid":82,
+                 "height":154.333333333332,
+                 "id":893,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/04_cloud_full_cut_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":154.333333333333,
+                 "x":529,
+                 "y":-15992.6666666667
+                }, 
+                {
+                 "gid":85,
+                 "height":116,
+                 "id":892,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/07_cloud_cut_full_45_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":118.333333333333,
+                 "x":536,
+                 "y":-15930
+                }, 
+                {
+                 "gid":82,
+                 "height":117.666666666664,
+                 "id":890,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/04_cloud_full_cut_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":118.000333333333,
+                 "x":483.333166666667,
+                 "y":-15773.3333333333
+                }, 
+                {
+                 "gid":83,
+                 "height":112.333000000001,
+                 "id":888,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/05_cloud_full_full_135_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":101.333666666667,
+                 "x":476.666333333333,
+                 "y":-15703.7
+                }, 
+                {
+                 "gid":82,
+                 "height":121.666666666664,
+                 "id":889,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/04_cloud_full_cut_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":106.000333333333,
+                 "x":498.333333333333,
+                 "y":-15618.6333333333
+                }, 
+                {
+                 "gid":83,
+                 "height":121.333333333332,
+                 "id":887,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/05_cloud_full_full_135_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":109,
+                 "x":470.333333333334,
+                 "y":-15540.3333333333
+                }, 
+                {
+                 "gid":82,
+                 "height":120.000000000002,
+                 "id":886,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/04_cloud_full_cut_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":126.666666666667,
+                 "x":490.666666666667,
+                 "y":-15457.3333333333
+                }, 
+                {
+                 "gid":83,
+                 "height":140.227272727274,
+                 "id":883,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/05_cloud_full_full_135_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":142.318181818182,
+                 "x":443.261363636363,
+                 "y":-15361.6571969697
+                }, 
+                {
+                 "gid":86,
+                 "height":112.500000000002,
+                 "id":896,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/08_cloud_cut_full_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":110.166666666667,
+                 "x":450.5,
+                 "y":-16118.5000000001
+                }, 
+                {
+                 "gid":82,
+                 "height":143.5,
+                 "id":901,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/04_cloud_full_cut_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":152.5,
+                 "x":372,
+                 "y":-16484.6666666667
+                }, 
+                {
+                 "gid":83,
+                 "height":125.5,
+                 "id":900,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/05_cloud_full_full_135_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":131,
+                 "x":366.166666666667,
+                 "y":-16410.3333333333
+                }, 
+                {
+                 "gid":82,
+                 "height":134,
+                 "id":899,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/04_cloud_full_cut_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":130.5,
+                 "x":391,
+                 "y":-16319
+                }, 
+                {
+                 "gid":83,
+                 "height":125.5,
+                 "id":898,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/05_cloud_full_full_135_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":123,
+                 "x":374.666666666667,
+                 "y":-16242.3333333333
+                }, 
+                {
+                 "gid":86,
+                 "height":107.833666666666,
+                 "id":897,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/08_cloud_cut_full_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":106.5,
+                 "x":399.5,
+                 "y":-16177.3335
+                }, 
+                {
+                 "gid":83,
+                 "height":150,
+                 "id":904,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/05_cloud_full_full_135_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":150,
+                 "x":305,
+                 "y":-16634.3333333333
+                }, 
+                {
+                 "gid":86,
+                 "height":108.667000000001,
+                 "id":903,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/08_cloud_cut_full_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":105,
+                 "x":332,
+                 "y":-16570.5001666667
+                }, 
+                {
+                 "gid":85,
+                 "height":129,
+                 "id":905,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/07_cloud_cut_full_45_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":127,
+                 "x":431.666666666667,
+                 "y":-16759.3333333333
+                }, 
+                {
+                 "gid":85,
+                 "height":129,
+                 "id":906,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/07_cloud_cut_full_45_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":127,
+                 "x":521.166666666667,
+                 "y":-16849.8333333333
+                }, 
+                {
+                 "gid":83,
+                 "height":150,
+                 "id":909,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/05_cloud_full_full_135_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":150,
+                 "x":603.666666666667,
+                 "y":-17097.6666666667
+                }, 
+                {
+                 "gid":82,
+                 "height":129.833333333336,
+                 "id":908,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/04_cloud_full_cut_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":125.5,
+                 "x":627.666666666667,
+                 "y":-17012.5
+                }, 
+                {
+                 "gid":85,
+                 "height":129,
+                 "id":907,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/07_cloud_cut_full_45_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":127,
+                 "x":598.5,
+                 "y":-16933.5
+                }, 
+                {
+                 "gid":82,
+                 "height":138,
+                 "id":911,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/04_cloud_full_cut_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":144,
+                 "x":690.666666666667,
+                 "y":-17253.6833333333
+                }, 
+                {
+                 "gid":85,
+                 "height":131,
+                 "id":910,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/07_cloud_cut_full_45_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":127.333333333333,
+                 "x":682.166666666667,
+                 "y":-17176.1666666667
+                }, 
+                {
+                 "gid":83,
+                 "height":150,
+                 "id":913,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/05_cloud_full_full_135_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":150,
+                 "x":613.833333333333,
+                 "y":-17407.0166666667
+                }, 
+                {
+                 "gid":86,
+                 "height":114.667,
+                 "id":912,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/08_cloud_cut_full_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":110,
+                 "x":642.666666666667,
+                 "y":-17334.9833333333
+                }, 
+                {
+                 "gid":82,
+                 "height":138,
+                 "id":914,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/04_cloud_full_cut_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":144,
+                 "x":700.833333333333,
+                 "y":-17563.0166666667
+                }, 
+                {
+                 "gid":85,
+                 "height":129,
+                 "id":915,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/07_cloud_cut_full_45_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":127,
+                 "x":691.999333333333,
+                 "y":-17487.1166666667
+                }, 
+                {
+                 "gid":79,
+                 "height":150,
+                 "id":917,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/01_cloud_cut_cut_135_A.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":150,
+                 "x":622.333333333333,
+                 "y":-17709.6666666667
+                }, 
+                {
+                 "gid":86,
+                 "height":85.6291212121287,
+                 "id":916,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p6\/Cloud_45_135_Cut_Ends\/08_cloud_cut_full_135_B.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":false,
+                 "width":94.4621212121211,
+                 "x":652.257575757576,
+                 "y":-17660.8696969697
+                }, 
+                {
+                 "height":76.44,
+                 "id":924,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"particleName",
+                         "type":"string",
+                         "value":"clouds"
+                        }],
+                 "rotation":45,
+                 "type":"START_PARTICLE",
+                 "visible":true,
+                 "width":354.881,
+                 "x":301.226166666667,
+                 "y":-15498.22
+                }, 
+                {
+                 "height":76.44,
+                 "id":925,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"particleName",
+                         "type":"string",
+                         "value":"bubbles"
+                        }],
+                 "rotation":45,
+                 "type":"STOP_PARTICLE",
+                 "visible":true,
+                 "width":354.881,
+                 "x":299.892833333333,
+                 "y":-15496.8866666667
+                }, 
+                {
+                 "height":76.44,
+                 "id":926,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"particleName",
+                         "type":"string",
+                         "value":"birds"
+                        }],
+                 "rotation":45,
+                 "type":"START_PARTICLE",
+                 "visible":true,
+                 "width":354.881,
+                 "x":301.226166666667,
+                 "y":-15495.5533333333
+                }, 
+                {
+                 "height":300,
+                 "id":956,
+                 "name":"p2_wall",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff2a902f"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":300,
+                 "x":312.8195,
+                 "y":-2612.78983333333
+                }, 
+                {
+                 "height":1311.90033333333,
+                 "id":930,
+                 "name":"p2_wall",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff2a902f"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":243.694,
+                 "x":39.4863333333333,
+                 "y":-3713.95016666667
+                }, 
+                {
+                 "height":502.91335923468,
+                 "id":932,
+                 "name":"p2_wall",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff2a902f"
+                        }],
+                 "rotation":327.743906387521,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":243.694,
+                 "x":50.240403881502,
+                 "y":-3250.94057202361
+                }, 
+                {
+                 "height":558.566666666667,
+                 "id":933,
+                 "name":"p2_wall",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff2a902f"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":379.694,
+                 "x":143.486333333333,
+                 "y":-2959.28333333333
+                }, 
+                {
+                 "gid":26,
+                 "height":64,
+                 "id":934,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":65,
+                 "x":363.5,
+                 "y":-2550.66666666667
+                }, 
+                {
+                 "height":368.246333333333,
+                 "id":955,
+                 "name":"p2_wall",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff2a902f"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":685.027333333333,
+                 "x":-371.180333333333,
+                 "y":-2556.78983333333
+                }, 
+                {
+                 "gid":76,
+                 "height":125.731,
+                 "id":945,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R02_0101_rounded_large_stone.png"
+                        }],
+                 "rotation":25.2007716789328,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":125.405,
+                 "x":299.9186647883,
+                 "y":-2666.13023733372
+                }, 
+                {
+                 "gid":26,
+                 "height":46.2901960784311,
+                 "id":935,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":334.942384581697,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":49.3607843137253,
+                 "x":342.778431372549,
+                 "y":-2606.58039215686
+                }, 
+                {
+                 "gid":73,
+                 "height":110.280733995939,
+                 "id":946,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R01_0101_round_boulder.png"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":120.657397829611,
+                 "x":223.079766666666,
+                 "y":-3159.17961666667
+                }, 
+                {
+                 "gid":26,
+                 "height":58.6666666666665,
+                 "id":947,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":13.0425527134265,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":58.3333333333334,
+                 "x":265.632630918861,
+                 "y":-3136.67223036768
+                }, 
+                {
+                 "gid":26,
+                 "height":64,
+                 "id":948,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":347.234434218941,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":65,
+                 "x":175.374121250014,
+                 "y":-3320.27635414136
+                }, 
+                {
+                 "gid":26,
+                 "height":65.0715721504089,
+                 "id":949,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":297.988956500017,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":66.788135055724,
+                 "x":40.8917892721165,
+                 "y":-3862.07601158502
+                }, 
+                {
+                 "gid":26,
+                 "height":58.8614707660468,
+                 "id":950,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":284.60941397523,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":62.9163554688832,
+                 "x":16.8194666952613,
+                 "y":-4055.05964827853
+                }, 
+                {
+                 "gid":26,
+                 "height":58.8615,
+                 "id":951,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":324.018161180823,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":62.9164,
+                 "x":54.4989903999542,
+                 "y":-4187.6635661149
+                }, 
+                {
+                 "gid":26,
+                 "height":64,
+                 "id":952,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":23.8675,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":65,
+                 "x":416.833333333333,
+                 "y":-4638.66666666667
+                }, 
+                {
+                 "gid":26,
+                 "height":64,
+                 "id":953,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":340.639249496459,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":65,
+                 "x":430.115004256856,
+                 "y":-4525.81526323489
+                }, 
+                {
+                 "gid":26,
+                 "height":52.495562534833,
+                 "id":954,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":294.575304641159,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":52.6674267464368,
+                 "x":399.086891001016,
+                 "y":-4578.58211840143
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333333333333,
+                 "id":957,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.666666666667,
+                 "x":137.666666666667,
+                 "y":-2279.33333333333
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":961,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":218.499833333333,
+                 "y":-2797.33316666667
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":962,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":46.4998333333333,
+                 "y":-3521.33316666667
+                }, 
+                {
+                 "gid":75,
+                 "height":87.5937,
+                 "id":963,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R01_0204_broad_flat_slab.png"
+                        }],
+                 "rotation":319.766431206231,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":124.701,
+                 "x":72.0628079512857,
+                 "y":-4610.30297532976
+                }, 
+                {
+                 "gid":26,
+                 "height":48,
+                 "id":964,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":274.766431206231,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":45,
+                 "x":119.149086431516,
+                 "y":-4621.20496469827
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":965,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-37.5001666666667,
+                 "y":-4299.99983333333
+                }, 
+                {
+                 "gid":90,
+                 "height":231.999666666666,
+                 "id":966,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":176.333666666667,
+                 "x":-106.8335,
+                 "y":-4814.6665
+                }, 
+                {
+                 "gid":26,
+                 "height":55.6350234307979,
+                 "id":968,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":343.3990678461,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":55.3494946164951,
+                 "x":376.676969510431,
+                 "y":-3747.28214870925
+                }, 
+                {
+                 "gid":26,
+                 "height":55.8610614081954,
+                 "id":969,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":17.5493422240849,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":55.3495,
+                 "x":354.764422816495,
+                 "y":-3980.95957329681
+                }, 
+                {
+                 "gid":77,
+                 "height":118.200259945909,
+                 "id":970,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R02_0304_large_hexagonal_boulder.png"
+                        }],
+                 "rotation":347.384344471591,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":125.928617965474,
+                 "x":331.583327261198,
+                 "y":-4328.50028067761
+                }, 
+                {
+                 "gid":90,
+                 "height":232,
+                 "id":971,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":176.334,
+                 "x":-113.500333333333,
+                 "y":-5145.33333333333
+                }, 
+                {
+                 "gid":26,
+                 "height":68.0273575504698,
+                 "id":972,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":267.718941456369,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":71.1378384192362,
+                 "x":118.677359583581,
+                 "y":-5065.90370428641
+                }, 
+                {
+                 "gid":26,
+                 "height":59.5097701544173,
+                 "id":973,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":301.781571242459,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":62.3833518932506,
+                 "x":113.629682901492,
+                 "y":-5320.33406717695
+                }, 
+                {
+                 "gid":26,
+                 "height":64.5453829045182,
+                 "id":974,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":289.303475891038,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":66.7138994622516,
+                 "x":56.3998859991573,
+                 "y":-4787.86957389326
+                }, 
+                {
+                 "height":695.133333333334,
+                 "id":975,
+                 "name":"p2_river",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff2174ea"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":692.667,
+                 "x":1118.6665,
+                 "y":-3567.9
+                }, 
+                {
+                 "height":664.465632736854,
+                 "id":976,
+                 "name":"p2_river",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff2174ea"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":2155.93142764943,
+                 "x":1391.39719297706,
+                 "y":-3533.13256520068
+                }, 
+                {
+                 "height":525.695,
+                 "id":977,
+                 "name":"p3_water",
+                 "opacity":1,
+                 "rotation":90,
+                 "type":"WATER",
+                 "visible":true,
+                 "width":18.8315,
+                 "x":1220.58425,
+                 "y":-5117.8475
+                }, 
+                {
+                 "gid":73,
+                 "height":99.6741322781413,
+                 "id":982,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R01_0101_round_boulder.png"
+                        }],
+                 "rotation":5.95377702831637,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":109.579391591021,
+                 "x":783.231833405593,
+                 "y":-3856.62579377598
+                }, 
+                {
+                 "gid":26,
+                 "height":64,
+                 "id":983,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":65,
+                 "x":699.5,
+                 "y":-3936
+                }, 
+                {
+                 "gid":26,
+                 "height":46.2902,
+                 "id":994,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p2\/flower_1.png"
+                        }],
+                 "rotation":10.8680346108682,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":49.3608,
+                 "x":253.939277729906,
+                 "y":-2258.48825605172
+                }, 
+                {
+                 "gid":104,
+                 "height":80.780548630502,
+                 "id":996,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/frog_brown.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":87.411787697185,
+                 "x":1063.39894302492,
+                 "y":-8361.32391152375
+                }, 
+                {
+                 "gid":105,
+                 "height":79.574868800196,
+                 "id":997,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/frog_green_spotted.png"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":81.986228460808,
+                 "x":1202.76948754401,
+                 "y":-8999.43072236527
+                }, 
+                {
+                 "gid":106,
+                 "height":75.957829309278,
+                 "id":998,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/frog_lime.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":77.163509139584,
+                 "x":665.748602208633,
+                 "y":-9393.61672267637
+                }, 
+                {
+                 "gid":107,
+                 "height":76.560669224431,
+                 "id":999,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/frog_orange.png"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":74.752149478972,
+                 "x":375.908272311689,
+                 "y":-7968.54569616533
+                }, 
+                {
+                 "gid":99,
+                 "height":232.710577710578,
+                 "id":1007,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/rocks\/03_Small_Clusters\/R01_0401_three_stones_side_by_side.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":271.603603603604,
+                 "x":923.396396396396,
+                 "y":-3657.28942228942
+                }, 
+                {
+                 "height":561.626,
+                 "id":1001,
+                 "name":"p2_river",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#962174ea"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":618.101,
+                 "x":1323.6685,
+                 "y":-4682.333
+                }, 
+                {
+                 "height":1848.67,
+                 "id":1002,
+                 "name":"p2_river",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#962174ea"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":628,
+                 "x":1188.6685,
+                 "y":-5140.003
+                }, 
+                {
+                 "gid":98,
+                 "height":317.326655326655,
+                 "id":1006,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/rocks\/03_Small_Clusters\/R01_0104_three_block_cairn.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":292.003276003276,
+                 "x":918.811818811819,
+                 "y":-3289.55244755245
+                }, 
+                {
+                 "height":1225.8,
+                 "id":1003,
+                 "name":"p2_river",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#962174ea"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":888.667,
+                 "x":926.0015,
+                 "y":-4283.483
+                }, 
+                {
+                 "height":695.133,
+                 "id":1004,
+                 "name":"p2_river",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#962174ea"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":692.667,
+                 "x":1121.3385,
+                 "y":-3563.233
+                }, 
+                {
+                 "height":664.466,
+                 "id":1005,
+                 "name":"p2_river",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#962174ea"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":2155.93,
+                 "x":1394.0685,
+                 "y":-3528.463
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -11959,7 +14232,7 @@
          "y":0
         }],
  "nextlayerid":6,
- "nextobjectid":857,
+ "nextobjectid":1008,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

@@ -7,10 +7,18 @@ public class DLParticle {
     private final ParticleEffect effect;
     private boolean isActive = false;
     private boolean followCamera = true;
+    public boolean isBehind = false;
 
     public DLParticle(ParticleEffect template) {
         this.effect = new ParticleEffect(template);
         this.effect.allowCompletion();
+
+        for (com.badlogic.gdx.graphics.g2d.ParticleEmitter emitter : effect.getEmitters()) {
+            if (emitter.isBehind()) {
+                this.isBehind = true;
+                break;
+            }
+        }
     }
 
     public void start() {

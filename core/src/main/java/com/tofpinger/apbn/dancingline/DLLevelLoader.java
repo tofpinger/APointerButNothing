@@ -102,6 +102,11 @@ public class DLLevelLoader {
                     // particle init
                     String particleName = "";
 
+                    // shadow init
+                    boolean castShadow = false;
+                    float shadowOffsetX = 32f;
+                    float shadowOffsetY = -40f;
+
                     if (obj.has("properties")) {
                         for (JsonValue prop : obj.get("properties")) {
                             String propName = prop.getString("name", "");
@@ -118,6 +123,12 @@ public class DLLevelLoader {
                                 hasRipples = prop.getBoolean("value", false);
                             } else if ("particle".equals(propName) || "particleName".equals(propName)) {
                                 particleName = prop.getString("value", "");
+                            } else if ("castShadow".equals(propName)) {
+                                castShadow = prop.getBoolean("value", false);
+                            } else if ("shadowOffsetX".equals(propName)) {
+                                shadowOffsetX = prop.getFloat("value", 32f);
+                            } else if ("shadowOffsetY".equals(propName)) {
+                                shadowOffsetY = prop.getFloat("value", -40f);
                             }
                         }
                     }
@@ -188,6 +199,9 @@ public class DLLevelLoader {
                     trig.floatParam = floatParam;
                     trig.hasRipples = hasRipples;
                     trig.particleName = particleName;
+                    trig.castShadow = castShadow;
+                    trig.shadowOffsetX = shadowOffsetX;
+                    trig.shadowOffsetY = shadowOffsetY;
 
                     result.triggers.add(trig);
                 }

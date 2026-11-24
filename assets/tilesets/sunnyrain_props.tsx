@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1558" tileheight="2668" tilecount="63" columns="0">
+<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1558" tileheight="2668" tilecount="95" columns="0">
  <grid orientation="orthogonal" width="1" height="1"/>
  <tile id="0">
   <image source="../textures/dancingline/p1/rock_path_1.png" width="1477" height="455"/>
@@ -189,5 +189,101 @@
  </tile>
  <tile id="76">
   <image source="../textures/dancingline/rocks/01_Single_Rocks/R02_0304_large_hexagonal_boulder.png" width="268" height="237"/>
+ </tile>
+ <tile id="77">
+  <image source="../textures/dancingline/cloud_p6.jpg" width="736" height="753"/>
+ </tile>
+ <tile id="78">
+  <image source="../textures/dancingline/p6/Cloud_45_135_Cut_Ends/01_cloud_cut_cut_135_A.png" width="1254" height="1254"/>
+ </tile>
+ <tile id="79">
+  <image source="../textures/dancingline/p6/Cloud_45_135_Cut_Ends/02_cloud_full_cut_45_A.png" width="1254" height="1254"/>
+ </tile>
+ <tile id="80">
+  <image source="../textures/dancingline/p6/Cloud_45_135_Cut_Ends/03_cloud_cut_cut_45_B.png" width="407" height="384"/>
+ </tile>
+ <tile id="81">
+  <image source="../textures/dancingline/p6/Cloud_45_135_Cut_Ends/04_cloud_full_cut_135_B.png" width="378" height="366"/>
+ </tile>
+ <tile id="82">
+  <image source="../textures/dancingline/p6/Cloud_45_135_Cut_Ends/05_cloud_full_full_135_A.png" width="390" height="369"/>
+ </tile>
+ <tile id="83">
+  <image source="../textures/dancingline/p6/Cloud_45_135_Cut_Ends/06_cloud_full_full_45_B.png" width="390" height="384"/>
+ </tile>
+ <tile id="84">
+  <image source="../textures/dancingline/p6/Cloud_45_135_Cut_Ends/07_cloud_cut_full_45_A.png" width="356" height="335"/>
+ </tile>
+ <tile id="85">
+  <image source="../textures/dancingline/p6/Cloud_45_135_Cut_Ends/08_cloud_cut_full_135_B.png" width="303" height="267"/>
+ </tile>
+ <tile id="86">
+  <image source="../textures/dancingline/p6/01_Clouds/cloud_puff_01.png" width="138" height="96"/>
+ </tile>
+ <tile id="87">
+  <image source="../textures/dancingline/p6/01_Clouds/dreamy_soft_cloud_cluster.png" width="1254" height="1254"/>
+ </tile>
+ <tile id="88">
+  <image source="../textures/dancingline/p6/01_Clouds/rain-clouds-png-27.png" width="320" height="207"/>
+ </tile>
+ <tile id="89">
+  <image source="../textures/dancingline/topdown_trees/01_New_Trees/pine_layered.png" width="899" height="1004"/>
+ </tile>
+ <tile id="90">
+  <image source="../textures/dancingline/topdown_trees/01_New_Trees/round_tree_branch_centre.png" width="931" height="941"/>
+ </tile>
+ <tile id="91">
+  <image source="../textures/dancingline/topdown_trees/01_New_Trees/round_tree_lime.png" width="893" height="837"/>
+ </tile>
+ <tile id="92">
+  <image source="../textures/dancingline/topdown_trees/01_New_Trees/tropical_palm_spreading.png" width="1022" height="913"/>
+ </tile>
+ <tile id="94">
+  <image source="../textures/dancingline/topdown_trees/01_New_Trees/pine_star_lime_green.png" width="947" height="981"/>
+ </tile>
+ <tile id="95">
+  <image source="../textures/dancingline/rocks/03_Small_Clusters/R01_0104_three_block_cairn.png" width="277" height="264"/>
+ </tile>
+ <tile id="96">
+  <image source="../textures/dancingline/rocks/03_Small_Clusters/R01_0401_three_stones_side_by_side.png" width="320" height="221"/>
+ </tile>
+ <tile id="97">
+  <image source="../textures/dancingline/rocks/03_Small_Clusters/R02_0104_three_stone_triangular_group.png" width="260" height="284"/>
+ </tile>
+ <tile id="98">
+  <image source="../textures/dancingline/rocks/03_Small_Clusters/R02_0301_big_stone_with_two_small.png" width="286" height="229"/>
+ </tile>
+ <tile id="99">
+  <image source="../textures/dancingline/p4/02_Aquatic_Plants/duckweed_cluster_01.png" width="199" height="119"/>
+ </tile>
+ <tile id="100">
+  <image source="../textures/dancingline/p4/02_Aquatic_Plants/duckweed_cluster_02.png" width="151" height="105"/>
+ </tile>
+ <tile id="101">
+  <image source="../textures/dancingline/p4/02_Aquatic_Plants/duckweed_cluster_03.png" width="121" height="88"/>
+ </tile>
+ <tile id="102">
+  <image source="../textures/dancingline/p4/02_Aquatic_Plants/floating_leaf_cluster_01.png" width="129" height="103"/>
+ </tile>
+ <tile id="103">
+  <image source="../textures/dancingline/p4/03_Frogs_Turtles_and_Birds/frog_brown.png" width="145" height="134"/>
+ </tile>
+ <tile id="104">
+  <image source="../textures/dancingline/p4/03_Frogs_Turtles_and_Birds/frog_green_spotted.png" width="136" height="132"/>
+ </tile>
+ <tile id="105">
+  <image source="../textures/dancingline/p4/03_Frogs_Turtles_and_Birds/frog_lime.png" width="128" height="126"/>
+ </tile>
+ <tile id="106">
+  <image source="../textures/dancingline/p4/03_Frogs_Turtles_and_Birds/frog_orange.png" width="124" height="127"/>
+ </tile>
+ <tile id="107">
+  <image source="../textures/dancingline/p4/03_Frogs_Turtles_and_Birds/turtle_brown_large.png" width="154" height="168"/>
+ </tile>
+ <tile id="108">
+  <image source="../textures/dancingline/p4/03_Frogs_Turtles_and_Birds/turtle_green_small.png" width="119" height="123"/>
+ </tile>
+ <tile id="109">
+  <image source="../textures/dancingline/p4/03_Frogs_Turtles_and_Birds/turtle_olive_large.png" width="169" height="180"/>
  </tile>
 </tileset>

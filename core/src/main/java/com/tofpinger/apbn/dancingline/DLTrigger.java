@@ -52,6 +52,12 @@ public class DLTrigger {
 
     public String particleName = "";
 
+    public boolean castShadow = false;
+    public float shadowOffsetX = 32f;
+    public float shadowOffsetY = -40f;
+
+    public static final Color SOLID_WATER_SHADOW = Color.valueOf("5CA979");
+
     public DLTrigger(Type type, Polygon bounds) {
         this.type = type;
         this.bounds = bounds;

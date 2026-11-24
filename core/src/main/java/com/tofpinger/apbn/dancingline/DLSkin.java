@@ -9,7 +9,7 @@ import com.badlogic.gdx.utils.Array;
 public class DLSkin {
     public enum Type {
         NORMAL(null, 16f),
-        POYNTING("textures/dancingline/skins/poynting_head.png", 34f);
+        POYNTING("textures/dancingline/skins/poynting_head.png", 24f);
 
         public final String headTexturePath;
         public final float headSize;

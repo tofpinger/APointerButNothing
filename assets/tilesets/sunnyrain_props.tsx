@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1558" tileheight="2668" tilecount="95" columns="0">
+<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1558" tileheight="2668" tilecount="98" columns="0">
  <grid orientation="orthogonal" width="1" height="1"/>
  <tile id="0">
   <image source="../textures/dancingline/p1/rock_path_1.png" width="1477" height="455"/>
@@ -285,5 +285,14 @@
  </tile>
  <tile id="109">
   <image source="../textures/dancingline/p4/03_Frogs_Turtles_and_Birds/turtle_olive_large.png" width="169" height="180"/>
+ </tile>
+ <tile id="110">
+  <image source="../textures/dancingline/p4/03_Frogs_Turtles_and_Birds/duck_brown.png" width="120" height="199"/>
+ </tile>
+ <tile id="111">
+  <image source="../textures/dancingline/p4/03_Frogs_Turtles_and_Birds/duck_mallard.png" width="121" height="205"/>
+ </tile>
+ <tile id="112">
+  <image source="../textures/dancingline/p4/03_Frogs_Turtles_and_Birds/duck_white.png" width="122" height="204"/>
  </tile>
 </tileset>

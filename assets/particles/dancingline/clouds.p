@@ -6,12 +6,12 @@ lowMin: 3000.0
 lowMax: 3000.0
 - Count - 
 min: 0
-max: 100
+max: 180
 - Emission - 
 lowMin: 0.0
 lowMax: 0.0
-highMin: 50.0
-highMax: 50.0
+highMin: 22.0
+highMax: 25.0
 relative: false
 scalingCount: 1
 scaling0: 1.0
@@ -21,7 +21,7 @@ timeline0: 0.0
 lowMin: 0.0
 lowMax: 0.0
 highMin: 6000.0
-highMax: 8000.0
+highMax: 7500.0
 relative: false
 scalingCount: 3
 scaling0: 1.0
@@ -44,8 +44,8 @@ shape: square
 - Spawn Width - 
 lowMin: 0.0
 lowMax: 0.0
-highMin: 1600.0
-highMax: 1600.0
+highMin: 1400.0
+highMax: 1400.0
 relative: false
 scalingCount: 1
 scaling0: 1.0
@@ -54,8 +54,8 @@ timeline0: 0.0
 - Spawn Height - 
 lowMin: 0.0
 lowMax: 0.0
-highMin: 1000.0
-highMax: 1000.0
+highMin: 850.0
+highMax: 850.0
 relative: false
 scalingCount: 1
 scaling0: 1.0
@@ -102,11 +102,11 @@ highMax: 255.0
 relative: false
 scalingCount: 3
 scaling0: 1.0
-scaling1: 0.0
-scaling2: 0.0
+scaling1: 1.0
+scaling2: 1.0
 timelineCount: 3
 timeline0: 0.0
-timeline1: 0.5
+timeline1: 0.48611027
 timeline2: 1.0
 - Rotation - 
 active: false
@@ -116,8 +116,8 @@ active: false
 active: false
 - Tint - 
 colorsCount: 3
-colors0: 1.0
-colors1: 1.0
+colors0: 0.9411765
+colors1: 0.972549
 colors2: 1.0
 timelineCount: 1
 timeline0: 0.0
@@ -129,13 +129,13 @@ highMax: 1.0
 relative: false
 scalingCount: 4
 scaling0: 0.0
-scaling1: 0.47457576
-scaling2: 0.44067743
+scaling1: 0.30508423
+scaling2: 0.18643965
 scaling3: 0.0
 timelineCount: 4
 timeline0: 0.0
-timeline1: 0.27083334
-timeline2: 0.7083333
+timeline1: 0.20138846
+timeline2: 0.6597222
 timeline3: 1.0
 - Options - 
 attached: false
@@ -144,9 +144,7 @@ aligned: false
 additive: false
 behind: true
 premultipliedAlpha: false
-spriteMode: random
+spriteMode: single
 - Image Paths -
-smoke_04.png
-smoke_07.png
-smoke_08.png
+cloud_soft.png
 

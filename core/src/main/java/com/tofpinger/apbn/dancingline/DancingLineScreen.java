@@ -32,10 +32,10 @@ public class DancingLineScreen extends ScreenAdapter {
 
     // ShapeDrawer decl
     ShapeDrawer drawer;
-    private Texture whitePixelTexture;
+    Texture whitePixelTexture;
 
     // Camera & Viewport decl
-    private OrthographicCamera camera;
+    OrthographicCamera camera;
     private Viewport viewport;
     private Stage stage;
 
@@ -84,7 +84,7 @@ float lineWidth = 16f;
     private Vector2 prevHeadPos = new Vector2();
     private Vector2 intersectPoint = new Vector2();
     private Array<DLTrigger> triggers;
-    private boolean debugTriggers = false;
+    boolean debugTriggers = false;
 
     // Finish point decl
     Vector2 finishPoint = new Vector2();
@@ -101,15 +101,22 @@ float lineWidth = 16f;
 
     // Ocean background decl
     private Animation<TextureRegion> oceanAnimation;
-    private float oceanStateTime = 0f;
+    float oceanStateTime = 0f;
     private float oceanScale = 2.0f;
     boolean isOceanActive = false;
 
     // Particle effect decl
-    ParticleEffect firefliesEffect;
-    boolean isParticleActive = false;
-
     final ObjectMap<String, DLParticle> particles;
+
+    // Fog decl
+    Texture fogRevealTex;
+    float currentBottomFogAlpha = 0f;
+    float targetBottomFogAlpha = 0f;
+    float currentTopFogAlpha = 0f;
+    float targetTopFogAlpha = 0f;
+    float currentFogRadius = 240f;
+    float targetFogRadius = 240f;
+    float fogTransitionSpeed = 1.5f;
 
     // Bgm & death sfx decl
     Music bgm;
@@ -269,6 +276,9 @@ float lineWidth = 16f;
         // (start fireflies from first)
         startParticle(this, "fireflies");
 
+        // Fog init
+        fogRevealTex = DLFog.createFogRevealTexture(this, 512);
+
         // Bgm & death sfx init
         bgm = game.assets.get(musicPath, Music.class);
         bgm.setLooping(false);
@@ -338,6 +348,8 @@ float lineWidth = 16f;
     public void render(float delta) {
         updateAmbientColor(delta);
 
+        DLFog.updateFog(this, delta);
+
         DLSkin.update(this, delta);
 
         oceanStateTime += delta;
@@ -400,6 +412,9 @@ float lineWidth = 16f;
             if (p.isBehind) p.draw(game.batch);
         }
 
+        // Draw BOTTOM fog
+        DLFog.drawBottomFog(this);
+
         // Draw road (path)
         for (int i = 0; i < loadWaypoints.size - 1; ++i) {
             Vector2 p1 = loadWaypoints.get(i);
@@ -414,92 +429,72 @@ float lineWidth = 16f;
         }
 
         // Draw triggers (obstacles and finish)
-        // LƯỢT 1: Vẽ toàn bộ bóng đổ xuống đáy hồ trước (nằm dưới tấm nước và không đè lên mặt cầu)
-        for (DLTrigger trig : triggers) {
-            if (!trig.castShadow || trig.type == DLTrigger.Type.FINISH) continue;
-
-            if (trig.texturePath != null) {
-                Texture tex = game.assets.get(trig.texturePath, Texture.class);
-                float bobY = trig.hasRipples ? MathUtils.sin(oceanStateTime * 2.5f + trig.ripplePhase) * 3f : 0f;
-
-                game.batch.setColor(0.06f, 0.25f, 0.14f, 0.25f);
-                game.batch.draw(
-                    tex,
-                    trig.x + trig.shadowOffsetX, trig.y + trig.shadowOffsetY + bobY,
-                    0f, 0f,
-                    trig.width, trig.height,
-                    1f, 1f,
-                    trig.rotation,
-                    0, 0, tex.getWidth(), tex.getHeight(),
-                    false, false
-                );
-            } else if (trig.bounds != null) {
-                if (trig.type != DLTrigger.Type.OBSTACLE && trig.type != DLTrigger.Type.DECORATION && !debugTriggers) {
-                    continue;
-                }
-
-                drawer.setColor(DLTrigger.SOLID_WATER_SHADOW);
-                Polygon p = trig.bounds;
-
-                if (trig.width > 0 && trig.height > 0) { // Hình chữ nhật (cầu)
-                    drawer.filledRectangle(
-                        p.getX() + trig.shadowOffsetX, p.getY() + trig.shadowOffsetY,
-                        trig.width, trig.height,
-                        p.getRotation() * MathUtils.degreesToRadians
-                    );
-                } else { // Đa giác / Tam giác
-                    p.translate(trig.shadowOffsetX, trig.shadowOffsetY);
-                    float[] verts = p.getTransformedVertices();
-                    if (verts.length == 6) {
-                        drawer.filledTriangle(verts[0], verts[1], verts[2], verts[3], verts[4], verts[5]);
-                    } else if (verts.length > 6) {
-                        drawer.filledPolygon(verts);
+        int i = 0;
+        while (i < triggers.size) {
+            if (triggers.get(i).castShadow && triggers.get(i).type != DLTrigger.Type.FINISH) {
+                int groupEnd = i;
+                while (groupEnd < triggers.size) {
+                    DLTrigger next = triggers.get(groupEnd);
+                    boolean isDrawn = next.texturePath != null
+                        || next.type == DLTrigger.Type.OBSTACLE
+                        || next.type == DLTrigger.Type.DECORATION;
+                    if (isDrawn && (!next.castShadow || next.type == DLTrigger.Type.FINISH)) {
+                        break;
                     }
-                    p.translate(-trig.shadowOffsetX, -trig.shadowOffsetY);
-                }
-            }
-        }
-        game.batch.setColor(Color.WHITE);
-
-// LƯỢT 2: Vẽ các vật thể chính theo đúng thứ tự layer trên Tiled
-        for (DLTrigger trig : triggers) {
-            if (trig.type == DLTrigger.Type.FINISH) {
-                continue;
-            }
-
-            if (trig.texturePath != null) {
-                Texture tex = game.assets.get(trig.texturePath, Texture.class);
-
-                float bobY = 0f;
-                if (trig.hasRipples) {
-                    bobY = MathUtils.sin(oceanStateTime * 2.5f + trig.ripplePhase) * 3f;
+                    groupEnd++;
                 }
 
+                // 1. Vẽ bóng của nhóm liền kề (tránh bóng đoạn cầu sau đè lên mặt cầu đoạn trước)
+                for (int j = i; j < groupEnd; j++) {
+                    DLTrigger trig = triggers.get(j);
+                    if (trig.texturePath != null) {
+                        Texture tex = game.assets.get(trig.texturePath, Texture.class);
+                        float bobY = trig.hasRipples ? MathUtils.sin(oceanStateTime * 2.5f + trig.ripplePhase) * 3f : 0f;
+
+                        game.batch.setColor(0.04f, 0.12f, 0.16f, 0.28f);
+                        game.batch.draw(
+                            tex,
+                            trig.x + trig.shadowOffsetX, trig.y + trig.shadowOffsetY + bobY,
+                            0f, 0f,
+                            trig.width, trig.height,
+                            1f, 1f,
+                            trig.rotation,
+                            0, 0, tex.getWidth(), tex.getHeight(),
+                            false, false
+                        );
+                    } else if (trig.bounds != null) {
+                        if (trig.type != DLTrigger.Type.OBSTACLE && trig.type != DLTrigger.Type.DECORATION && !debugTriggers) {
+                            continue;
+                        }
+                        drawer.setColor(DLTrigger.SOLID_WATER_SHADOW);
+                        Polygon p = trig.bounds;
+                        if (trig.width > 0 && trig.height > 0) {
+                            drawer.filledRectangle(
+                                p.getX() + trig.shadowOffsetX, p.getY() + trig.shadowOffsetY,
+                                trig.width, trig.height,
+                                p.getRotation() * MathUtils.degreesToRadians
+                            );
+                        } else {
+                            p.translate(trig.shadowOffsetX, trig.shadowOffsetY);
+                            float[] verts = p.getTransformedVertices();
+                            if (verts.length == 6) {
+                                drawer.filledTriangle(verts[0], verts[1], verts[2], verts[3], verts[4], verts[5]);
+                            }
+                            p.translate(-trig.shadowOffsetX, -trig.shadowOffsetY);
+                        }
+                    }
+                }
                 game.batch.setColor(Color.WHITE);
-                game.batch.draw(tex, trig.x, trig.y + bobY, 0f, 0f, trig.width, trig.height,
-                    1f, 1f, trig.rotation, 0, 0, tex.getWidth(), tex.getHeight(),
-                    false, false);
 
-            } else if (trig.bounds != null) {
-                if (trig.type != DLTrigger.Type.OBSTACLE && trig.type != DLTrigger.Type.DECORATION && !debugTriggers) {
-                    continue;
+                // 2. Vẽ vật thể chính của nhóm
+                for (int j = i; j < groupEnd; j++) {
+                    DLTrigger.drawSingleTrigger(this, triggers.get(j));
                 }
 
-                drawer.setColor(trig.displayColor != null ? trig.displayColor : Color.CLEAR_WHITE);
-                Polygon p = trig.bounds;
-
-                if (trig.width > 0 && trig.height > 0) { // box
-                    drawer.filledRectangle(p.getX(), p.getY(),
-                        trig.width, trig.height,
-                        p.getRotation() * MathUtils.degreesToRadians);
-                } else { // polygon/triangle
-                    float[] verts = p.getTransformedVertices();
-                    if (verts.length == 6) {
-                        drawer.filledTriangle(verts[0], verts[1], verts[2], verts[3], verts[4], verts[5]);
-                    } else if (verts.length > 6) {
-                        drawer.filledPolygon(verts);
-                    }
-                }
+                i = groupEnd;
+            } else {
+                DLTrigger.drawSingleTrigger(this, triggers.get(i));
+                i++;
             }
         }
 
@@ -510,6 +505,9 @@ float lineWidth = 16f;
         for (DLParticle p : particles.values()) {
             if (!p.isBehind) p.draw(game.batch);
         }
+
+        // Draw TOP fog
+        DLFog.drawTopRevealFog(this);
 
         // Draw ambient overlay
         drawAmbientOverlay();
@@ -546,7 +544,10 @@ float lineWidth = 16f;
             p.dispose();
         }
 
+        if (fogRevealTex != null) fogRevealTex.dispose();
+
         if (whitePixelTexture != null) whitePixelTexture.dispose();
+
         stage.dispose();
     }
 

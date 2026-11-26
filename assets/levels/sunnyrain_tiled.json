@@ -1776,7 +1776,7 @@
                 }, 
                 {
                  "gid":9,
-                 "height":232.607764390897,
+                 "height":138.629775188083,
                  "id":125,
                  "name":"",
                  "opacity":1,
@@ -1789,13 +1789,13 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.018741633199,
-                 "x":-381.597054886211,
-                 "y":-26.4658634538152
+                 "width":148.410403498898,
+                 "x":-250.582544381362,
+                 "y":6.91507595389783
                 }, 
                 {
                  "gid":9,
-                 "height":232.607764390897,
+                 "height":138.629775188083,
                  "id":129,
                  "name":"",
                  "opacity":1,
@@ -1808,13 +1808,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.018741633199,
-                 "x":-223.585676037483,
-                 "y":-360.392235609103
+                 "width":148.410403498898,
+                 "x":-192.169638641725,
+                 "y":-211.170037585259
                 }, 
                 {
                  "gid":11,
-                 "height":234.034805890228,
+                 "height":139.480264606415,
                  "id":130,
                  "name":"",
                  "opacity":1,
@@ -1827,13 +1827,13 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.872824631861,
-                 "x":-251.5,
-                 "y":-162.218206157965
+                 "width":150.111382335562,
+                 "x":-173.047189881334,
+                 "y":-73.9907218366953
                 }, 
                 {
                  "gid":9,
-                 "height":232.608,
+                 "height":138.629915606598,
                  "id":138,
                  "name":"",
                  "opacity":1,
@@ -1846,13 +1846,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.019,
-                 "x":-646.143,
-                 "y":-311.64395
+                 "width":148.410557480566,
+                 "x":-408.246863945574,
+                 "y":-163.045604980329
                 }, 
                 {
                  "gid":11,
-                 "height":266.561911934581,
+                 "height":158.865797201405,
                  "id":139,
                  "name":"",
                  "opacity":1,
@@ -1865,13 +1865,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":275.914630560343,
-                 "x":-529.898,
-                 "y":-192.17795
+                 "width":164.439838480216,
+                 "x":-338.967069012945,
+                 "y":-91.846155701466
                 }, 
                 {
                  "gid":10,
-                 "height":255.44,
+                 "height":152.237350574999,
                  "id":140,
                  "name":"",
                  "opacity":1,
@@ -1884,13 +1884,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":283.268,
-                 "x":-420.357,
-                 "y":-364.70395
+                 "width":168.822305914026,
+                 "x":-313.017466439401,
+                 "y":-192.284425913658
                 }, 
                 {
                  "gid":9,
-                 "height":232.608,
+                 "height":138.629915606598,
                  "id":141,
                  "name":"",
                  "opacity":1,
@@ -1903,14 +1903,14 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.019,
-                 "x":-508.132,
-                 "y":-506.903283333333
+                 "width":148.410557480566,
+                 "x":-325.994949640038,
+                 "y":-279.416430151435
                 },
             
                 {
                  "gid":11,
-                 "height":234.035,
+                 "height":139.480380292123,
                  "id":142,
                  "name":"",
                  "opacity":1,
@@ -1923,13 +1923,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.873,
-                 "x":-636.046,
-                 "y":-417.39595
+                 "width":150.111486851616,
+                 "x":-402.229245214147,
+                 "y":-226.071772761442
                 }, 
                 {
                  "gid":10,
-                 "height":275.238989873223,
+                 "height":164.037169563258,
                  "id":143,
                  "name":"",
                  "opacity":1,
@@ -1942,13 +1942,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":320.0375526217,
-                 "x":-722.911,
-                 "y":-183.87005
+                 "width":190.736255463649,
+                 "x":-453.999122514872,
+                 "y":-86.8948063245398
                 }, 
                 {
                  "gid":11,
-                 "height":234.035,
+                 "height":139.480380292123,
                  "id":144,
                  "name":"",
                  "opacity":1,
@@ -1961,13 +1961,13 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.873,
-                 "x":-251.9365,
-                 "y":-414.350833333333
+                 "width":150.111486851616,
+                 "x":-207.874225337316,
+                 "y":-219.48909464476
                 }, 
                 {
                  "gid":9,
-                 "height":232.608,
+                 "height":138.629915606598,
                  "id":181,
                  "name":"",
                  "opacity":1,
@@ -1980,13 +1980,13 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.019,
-                 "x":-580.858,
-                 "y":65.24807
+                 "width":148.410557480566,
+                 "x":-369.338253578017,
+                 "y":61.5748247787515
                 }, 
                 {
                  "gid":9,
-                 "height":232.608,
+                 "height":138.629915606598,
                  "id":182,
                  "name":"",
                  "opacity":1,
@@ -1999,13 +1999,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.019,
-                 "x":193.153,
-                 "y":17.3219300000001
+                 "width":148.410557480566,
+                 "x":91.9574869321059,
+                 "y":33.0117627019957
                 }, 
                 {
                  "gid":11,
-                 "height":234.035,
+                 "height":139.480380292123,
                  "id":183,
                  "name":"",
                  "opacity":1,
@@ -2018,13 +2018,13 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.873,
-                 "x":77.239,
-                 "y":399.49593
+                 "width":150.111486851616,
+                 "x":22.8749616637436,
+                 "y":260.780151437706
                 }, 
                 {
                  "gid":9,
-                 "height":232.608,
+                 "height":138.629915606598,
                  "id":184,
                  "name":"",
                  "opacity":1,
@@ -2037,13 +2037,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.019,
-                 "x":-449.404,
-                 "y":188.06993
+                 "width":148.410557480566,
+                 "x":-290.994185763712,
+                 "y":134.774302382469
                 }, 
                 {
                  "gid":11,
-                 "height":234.035,
+                 "height":139.480380292123,
                  "id":185,
                  "name":"",
                  "opacity":1,
@@ -2056,13 +2056,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.873,
-                 "x":-468.159,
-                 "y":44.5359300000001
+                 "width":150.111486851616,
+                 "x":-302.171806770736,
+                 "y":49.2307857937121
                 }, 
                 {
                  "gid":10,
-                 "height":255.44,
+                 "height":152.237350574999,
                  "id":186,
                  "name":"",
                  "opacity":1,
@@ -2075,13 +2075,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":283.268,
-                 "x":400.382,
-                 "y":77.0099300000001
+                 "width":168.822305914026,
+                 "x":215.462004322908,
+                 "y":68.5846682027809
                 }, 
                 {
                  "gid":9,
-                 "height":232.608,
+                 "height":138.629915606598,
                  "id":187,
                  "name":"",
                  "opacity":1,
@@ -2094,13 +2094,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.019,
-                 "x":-73.3929999999999,
-                 "y":186.14393
+                 "width":148.410557480566,
+                 "x":-66.8988270608621,
+                 "y":133.626443248396
                 }, 
                 {
                  "gid":11,
-                 "height":234.035,
+                 "height":139.480380292123,
                  "id":188,
                  "name":"",
                  "opacity":1,
@@ -2113,13 +2113,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.873,
-                 "x":-239.307,
-                 "y":172.31793
+                 "width":150.111486851616,
+                 "x":-165.780395269837,
+                 "y":125.386411894458
                 }, 
                 {
                  "gid":10,
-                 "height":255.44,
+                 "height":152.237350574999,
                  "id":189,
                  "name":"",
                  "opacity":1,
@@ -2132,13 +2132,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":283.268,
-                 "x":-354.172,
-                 "y":75.8439300000001
+                 "width":168.822305914026,
+                 "x":-234.237736617305,
+                 "y":67.8897545214058
                 }, 
                 {
                  "gid":11,
-                 "height":234.035,
+                 "height":139.480380292123,
                  "id":190,
                  "name":"",
                  "opacity":1,
@@ -2151,13 +2151,13 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.873,
-                 "x":274.802,
-                 "y":188.69693
+                 "width":150.111486851616,
+                 "x":140.618728073267,
+                 "y":135.147982380944
                 }, 
                 {
                  "gid":10,
-                 "height":255.44,
+                 "height":152.237350574999,
                  "id":191,
                  "name":"",
                  "opacity":1,
@@ -2170,13 +2170,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":283.268,
-                 "x":108.366,
-                 "y":132.28
+                 "width":168.822305914026,
+                 "x":41.4260578559922,
+                 "y":101.524571987994
                 }, 
                 {
                  "gid":11,
-                 "height":234.035,
+                 "height":139.480380292123,
                  "id":192,
                  "name":"",
                  "opacity":1,
@@ -2189,13 +2189,13 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.873,
-                 "x":360.0635,
-                 "y":50.9825
+                 "width":150.111486851616,
+                 "x":191.432950066887,
+                 "y":53.0728181187053
                 }, 
                 {
                  "gid":9,
-                 "height":232.608,
+                 "height":138.629915606598,
                  "id":193,
                  "name":"",
                  "opacity":1,
@@ -2208,13 +2208,13 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.019,
-                 "x":510.994,
-                 "y":10.2949500000001
+                 "width":148.410557480566,
+                 "x":281.384639077848,
+                 "y":28.8238171267393
                 }, 
                 {
                  "gid":11,
-                 "height":234.035,
+                 "height":139.480380292123,
                  "id":194,
                  "name":"",
                  "opacity":1,
@@ -2227,13 +2227,13 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.873,
-                 "x":411.08,
-                 "y":434.46895
+                 "width":150.111486851616,
+                 "x":234.949386444351,
+                 "y":254.2082824272
                 }, 
                 {
                  "gid":10,
-                 "height":255.44,
+                 "height":152.237350574999,
                  "id":195,
                  "name":"",
                  "opacity":1,
@@ -2246,13 +2246,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":283.268,
-                 "x":-153.777,
-                 "y":319.98305
+                 "width":168.822305914026,
+                 "x":-114.806152415625,
+                 "y":213.391996928671
                 }, 
                 {
                  "gid":9,
-                 "height":232.608,
+                 "height":138.629915606598,
                  "id":196,
                  "name":"",
                  "opacity":1,
@@ -2265,13 +2265,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.019,
-                 "x":246.448,
-                 "y":201.11695
+                 "width":148.410557480566,
+                 "x":123.720286802504,
+                 "y":142.550076567009
                 }, 
                 {
                  "gid":11,
-                 "height":234.035,
+                 "height":139.480380292123,
                  "id":197,
                  "name":"",
                  "opacity":1,
@@ -2284,13 +2284,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.873,
-                 "x":566.643,
-                 "y":35.6700500000001
+                 "width":150.111486851616,
+                 "x":314.55037788989,
+                 "y":43.9468910171858
                 }, 
                 {
                  "gid":10,
-                 "height":255.44,
+                 "height":152.237350574999,
                  "id":198,
                  "name":"",
                  "opacity":1,
@@ -2303,9 +2303,9 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":283.268,
-                 "x":162.207,
-                 "y":339.25305
+                 "width":168.822305914026,
+                 "x":73.5142632753023,
+                 "y":224.876548077983
                 }, 
                 {
                  "gid":13,
@@ -2456,8 +2456,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":50.2003495962882,
-                 "x":454.061832923329,
-                 "y":-1103.21472324546
+                 "x":474.061832923329,
+                 "y":-1221.88138991213
                 }, 
                 {
                  "gid":17,
@@ -2594,7 +2594,7 @@
                 }, 
                 {
                  "gid":9,
-                 "height":232.608,
+                 "height":138.629915606598,
                  "id":229,
                  "name":"",
                  "opacity":1,
@@ -2607,13 +2607,13 @@
                  "rotation":170.52676113003,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.019,
-                 "x":16.8710549704269,
-                 "y":327.742626985349
+                 "width":148.410557480566,
+                 "x":-13.1031780597116,
+                 "y":218.016556284419
                 }, 
                 {
                  "gid":10,
-                 "height":255.44,
+                 "height":152.237350574999,
                  "id":230,
                  "name":"",
                  "opacity":1,
@@ -2626,13 +2626,13 @@
                  "rotation":215.52676113003,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":283.268,
-                 "x":-321.157891744534,
-                 "y":136.056470676098
+                 "width":168.822305914026,
+                 "x":-190.722725673802,
+                 "y":90.6636973309444
                 }, 
                 {
                  "gid":9,
-                 "height":232.608,
+                 "height":138.629915606598,
                  "id":231,
                  "name":"",
                  "opacity":1,
@@ -2645,13 +2645,13 @@
                  "rotation":170.52676113003,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.019,
-                 "x":299.556477751557,
-                 "y":309.40967165889
+                 "width":148.410557480566,
+                 "x":155.371922983088,
+                 "y":207.090465824389
                 }, 
                 {
                  "gid":9,
-                 "height":232.608,
+                 "height":138.629915606598,
                  "id":232,
                  "name":"",
                  "opacity":1,
@@ -2664,13 +2664,13 @@
                  "rotation":215.52676113003,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":249.019,
-                 "x":-153.738548843998,
-                 "y":395.18733308841
+                 "width":148.410557480566,
+                 "x":-89.7520401925349,
+                 "y":241.524846103318
                 }, 
                 {
                  "gid":11,
-                 "height":234.035,
+                 "height":139.480380292123,
                  "id":233,
                  "name":"",
                  "opacity":1,
@@ -2683,13 +2683,13 @@
                  "rotation":215.52676113003,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.873,
-                 "x":-267.615482650878,
-                 "y":273.677170918844
+                 "width":150.111486851616,
+                 "x":-182.651709071778,
+                 "y":185.794579345828
                 }, 
                 {
                  "gid":11,
-                 "height":234.035,
+                 "height":139.480380292123,
                  "id":234,
                  "name":"",
                  "opacity":1,
@@ -2702,13 +2702,13 @@
                  "rotation":215.52676113003,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.873,
-                 "x":-436.377795162785,
-                 "y":-8.6962646157445
+                 "width":150.111486851616,
+                 "x":-283.230817017765,
+                 "y":17.5054167301602
                 }, 
                 {
                  "gid":10,
-                 "height":255.44,
+                 "height":152.237350574999,
                  "id":236,
                  "name":"",
                  "opacity":1,
@@ -2721,13 +2721,13 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":283.268,
-                 "x":-399.634,
-                 "y":338.28
+                 "width":168.822305914026,
+                 "x":-242.260830938635,
+                 "y":192.113662527454
                 }, 
                 {
                  "gid":11,
-                 "height":234.035,
+                 "height":139.480380292123,
                  "id":237,
                  "name":"",
                  "opacity":1,
@@ -2740,9 +2740,9 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":251.873,
-                 "x":-81.9365,
-                 "y":614.9825
+                 "width":150.111486851616,
+                 "x":-71.9905895281246,
+                 "y":389.20602248881
                 }, 
                 {
                  "gid":19,
@@ -3660,9 +3660,9 @@
                  "rotation":0,
                  "type":"FINISH",
                  "visible":true,
-                 "width":50.3333333333333,
-                 "x":713.333333333333,
-                 "y":-17840
+                 "width":118.666666666667,
+                 "x":629.666666666666,
+                 "y":-18398.3333333334
                 }, 
                 {
                  "height":377.688383542068,
@@ -4811,7 +4811,109 @@
                  "y":-7167.887
                 }, 
                 {
-                 "height":3108,
+                 "gid":108,
+                 "height":168,
+                 "id":1011,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"setOffsetX",
+                         "type":"float",
+                         "value":0
+                        }, 
+                        {
+                         "name":"setOffsetY",
+                         "type":"float",
+                         "value":-10
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/turtle_brown_large.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":154,
+                 "x":546,
+                 "y":-7985
+                }, 
+                {
+                 "gid":109,
+                 "height":123,
+                 "id":1012,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"setOffsetX",
+                         "type":"float",
+                         "value":0
+                        }, 
+                        {
+                         "name":"setOffsetY",
+                         "type":"float",
+                         "value":-10
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/turtle_green_small.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119,
+                 "x":1039.33333333333,
+                 "y":-8547
+                }, 
+                {
+                 "gid":110,
+                 "height":180,
+                 "id":1013,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"setOffsetX",
+                         "type":"float",
+                         "value":0
+                        }, 
+                        {
+                         "name":"setOffsetY",
+                         "type":"float",
+                         "value":-10
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/turtle_olive_large.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":169,
+                 "x":966,
+                 "y":-9109.66666666667
+                }, 
+                {
+                 "height":3234.66666666667,
                  "id":995,
                  "name":"",
                  "opacity":1,
@@ -5108,8 +5210,8 @@
                  "type":"CHANGE_ROAD_COLOR",
                  "visible":true,
                  "width":354.880666666666,
-                 "x":237.559666666667,
-                 "y":-15373.2199833333
+                 "x":-450.440333333333,
+                 "y":-15951.2199833333
                 }, 
                 {
                  "gid":33,
@@ -5661,7 +5763,8 @@
                  "width":18.8315,
                  "x":515.250916666667,
                  "y":-6004.70466666667
-                }, 
+                },
+            
                 {
                  "height":97.576,
                  "id":482,
@@ -5697,8 +5800,7 @@
                  "width":18.8315,
                  "x":802.250916666667,
                  "y":-6622.038
-                },
-            
+                }, 
                 {
                  "height":551.076,
                  "id":488,
@@ -6019,8 +6121,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":136.438657661033,
-                 "x":400.960506075924,
-                 "y":-7858.88011994907
+                 "x":398.293839409257,
+                 "y":-7856.2134532824
                 }, 
                 {
                  "gid":43,
@@ -6043,8 +6145,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":184.013760106815,
-                 "x":246.355492456381,
-                 "y":-7858.06338608213
+                 "x":243.688825789714,
+                 "y":-7855.39671941546
                 }, 
                 {
                  "height":67.6049181731687,
@@ -6205,7 +6307,7 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":136.439,
-                 "x":1161.37433333333,
+                 "x":1156.041,
                  "y":-7756.6725
                 }, 
                 {
@@ -6229,7 +6331,7 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":243.014,
-                 "x":977.768333333333,
+                 "x":972.435,
                  "y":-7698.8525
                 }, 
                 {
@@ -7857,7 +7959,8 @@
                  "width":114.266420664206,
                  "x":983.492742927428,
                  "y":-10210.6666666667
-                }, 
+                },
+            
                 {
                  "gid":49,
                  "height":74.4154981549814,
@@ -7929,8 +8032,7 @@
                  "width":113.046,
                  "x":435.550666666667,
                  "y":-10037.86385
-                },
-            
+                }, 
                 {
                  "gid":48,
                  "height":88.648,
@@ -8647,7 +8749,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -8682,7 +8784,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -8717,7 +8819,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -8752,7 +8854,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -8787,7 +8889,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -8822,7 +8924,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -8857,7 +8959,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -8892,7 +8994,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -8927,7 +9029,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -8962,7 +9064,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -8997,7 +9099,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9032,7 +9134,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9067,7 +9169,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9102,7 +9204,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9137,7 +9239,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9172,7 +9274,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9207,7 +9309,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9242,7 +9344,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9277,7 +9379,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9312,7 +9414,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9347,7 +9449,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9382,7 +9484,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9417,7 +9519,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9452,7 +9554,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9487,7 +9589,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9522,7 +9624,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9557,7 +9659,7 @@
                         {
                          "name":"castShadow",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"color",
@@ -9826,7 +9928,8 @@
                  "width":370.891,
                  "x":252.5545,
                  "y":-11639.184
-                }, 
+                },
+            
                 {
                  "height":344.368,
                  "id":712,
@@ -9880,8 +9983,7 @@
                  "width":376.548,
                  "x":854.725999999999,
                  "y":-12015.184
-                },
-            
+                }, 
                 {
                  "height":501.345705423411,
                  "id":715,
@@ -11641,7 +11743,8 @@
                  "width":118.689,
                  "x":529.988833333333,
                  "y":-14973.4797783333
-                }, 
+                },
+            
                 {
                  "height":4.29289,
                  "id":837,
@@ -11683,8 +11786,7 @@
                  "width":200.665,
                  "x":467.001,
                  "y":-15107.0333333333
-                },
-            
+                }, 
                 {
                  "height":4.29289,
                  "id":840,
@@ -12015,10 +12117,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":119.667,
-                 "x":464.833166666667,
-                 "y":-15851.8331666667
+                 "x":2219.37862121212,
+                 "y":-16433.6513484849
                 }, 
                 {
                  "gid":82,
@@ -12034,10 +12136,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":154.333333333333,
-                 "x":529,
-                 "y":-15992.6666666667
+                 "x":2283.54545454545,
+                 "y":-16574.4848484849
                 }, 
                 {
                  "gid":85,
@@ -12053,10 +12155,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":118.333333333333,
-                 "x":536,
-                 "y":-15930
+                 "x":2290.54545454545,
+                 "y":-16511.8181818182
                 }, 
                 {
                  "gid":82,
@@ -12072,10 +12174,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":118.000333333333,
-                 "x":483.333166666667,
-                 "y":-15773.3333333333
+                 "x":2237.87862121212,
+                 "y":-16355.1515151515
                 }, 
                 {
                  "gid":83,
@@ -12091,10 +12193,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":101.333666666667,
-                 "x":476.666333333333,
-                 "y":-15703.7
+                 "x":2231.21178787879,
+                 "y":-16285.5181818182
                 }, 
                 {
                  "gid":82,
@@ -12110,10 +12212,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":106.000333333333,
-                 "x":498.333333333333,
-                 "y":-15618.6333333333
+                 "x":2252.87878787879,
+                 "y":-16200.4515151515
                 }, 
                 {
                  "gid":83,
@@ -12129,10 +12231,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":109,
-                 "x":470.333333333334,
-                 "y":-15540.3333333333
+                 "x":2224.87878787879,
+                 "y":-16122.1515151515
                 }, 
                 {
                  "gid":82,
@@ -12148,10 +12250,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":126.666666666667,
-                 "x":490.666666666667,
-                 "y":-15457.3333333333
+                 "x":2245.21212121212,
+                 "y":-16039.1515151515
                 }, 
                 {
                  "gid":83,
@@ -12167,10 +12269,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":142.318181818182,
-                 "x":443.261363636363,
-                 "y":-15361.6571969697
+                 "x":2197.80681818182,
+                 "y":-15943.4753787879
                 }, 
                 {
                  "gid":86,
@@ -12186,10 +12288,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":110.166666666667,
-                 "x":450.5,
-                 "y":-16118.5000000001
+                 "x":2205.04545454545,
+                 "y":-16700.3181818183
                 }, 
                 {
                  "gid":82,
@@ -12205,10 +12307,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":152.5,
-                 "x":372,
-                 "y":-16484.6666666667
+                 "x":2126.54545454545,
+                 "y":-17066.4848484849
                 }, 
                 {
                  "gid":83,
@@ -12224,10 +12326,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":131,
-                 "x":366.166666666667,
-                 "y":-16410.3333333333
+                 "x":2120.71212121212,
+                 "y":-16992.1515151515
                 }, 
                 {
                  "gid":82,
@@ -12243,10 +12345,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":130.5,
-                 "x":391,
-                 "y":-16319
+                 "x":2145.54545454545,
+                 "y":-16900.8181818182
                 }, 
                 {
                  "gid":83,
@@ -12262,10 +12364,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":123,
-                 "x":374.666666666667,
-                 "y":-16242.3333333333
+                 "x":2129.21212121212,
+                 "y":-16824.1515151515
                 }, 
                 {
                  "gid":86,
@@ -12281,10 +12383,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":106.5,
-                 "x":399.5,
-                 "y":-16177.3335
+                 "x":2154.04545454545,
+                 "y":-16759.1516818182
                 }, 
                 {
                  "gid":83,
@@ -12300,10 +12402,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":150,
-                 "x":305,
-                 "y":-16634.3333333333
+                 "x":2059.54545454545,
+                 "y":-17216.1515151515
                 }, 
                 {
                  "gid":86,
@@ -12319,10 +12421,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":105,
-                 "x":332,
-                 "y":-16570.5001666667
+                 "x":2086.54545454545,
+                 "y":-17152.3183484849
                 }, 
                 {
                  "gid":85,
@@ -12338,10 +12440,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":127,
-                 "x":431.666666666667,
-                 "y":-16759.3333333333
+                 "x":2186.21212121212,
+                 "y":-17341.1515151515
                 }, 
                 {
                  "gid":85,
@@ -12357,10 +12459,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":127,
-                 "x":521.166666666667,
-                 "y":-16849.8333333333
+                 "x":2275.71212121212,
+                 "y":-17431.6515151515
                 }, 
                 {
                  "gid":83,
@@ -12376,10 +12478,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":150,
-                 "x":603.666666666667,
-                 "y":-17097.6666666667
+                 "x":2358.21212121212,
+                 "y":-17679.4848484849
                 }, 
                 {
                  "gid":82,
@@ -12395,10 +12497,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":125.5,
-                 "x":627.666666666667,
-                 "y":-17012.5
+                 "x":2382.21212121212,
+                 "y":-17594.3181818182
                 }, 
                 {
                  "gid":85,
@@ -12414,10 +12516,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":127,
-                 "x":598.5,
-                 "y":-16933.5
+                 "x":2353.04545454545,
+                 "y":-17515.3181818182
                 }, 
                 {
                  "gid":82,
@@ -12433,10 +12535,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":144,
-                 "x":690.666666666667,
-                 "y":-17253.6833333333
+                 "x":2445.21212121212,
+                 "y":-17835.5015151515
                 }, 
                 {
                  "gid":85,
@@ -12452,10 +12554,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":127.333333333333,
-                 "x":682.166666666667,
-                 "y":-17176.1666666667
+                 "x":2436.71212121212,
+                 "y":-17757.9848484849
                 }, 
                 {
                  "gid":83,
@@ -12471,10 +12573,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":150,
-                 "x":613.833333333333,
-                 "y":-17407.0166666667
+                 "x":2368.37878787879,
+                 "y":-17988.8348484849
                 }, 
                 {
                  "gid":86,
@@ -12490,10 +12592,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":110,
-                 "x":642.666666666667,
-                 "y":-17334.9833333333
+                 "x":2397.21212121212,
+                 "y":-17916.8015151515
                 }, 
                 {
                  "gid":82,
@@ -12509,10 +12611,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":144,
-                 "x":700.833333333333,
-                 "y":-17563.0166666667
+                 "x":2455.37878787879,
+                 "y":-18144.8348484849
                 }, 
                 {
                  "gid":85,
@@ -12528,10 +12630,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":127,
-                 "x":691.999333333333,
-                 "y":-17487.1166666667
+                 "x":2446.54478787879,
+                 "y":-18068.9348484849
                 }, 
                 {
                  "gid":79,
@@ -12547,10 +12649,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":150,
-                 "x":622.333333333333,
-                 "y":-17709.6666666667
+                 "x":2376.87878787879,
+                 "y":-18291.4848484849
                 }, 
                 {
                  "gid":86,
@@ -12566,10 +12668,10 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":false,
+                 "visible":true,
                  "width":94.4621212121211,
-                 "x":652.257575757576,
-                 "y":-17660.8696969697
+                 "x":2406.80303030303,
+                 "y":-18242.6878787879
                 }, 
                 {
                  "height":76.44,
@@ -12622,8 +12724,8 @@
                  "type":"START_PARTICLE",
                  "visible":true,
                  "width":354.881,
-                 "x":301.226166666667,
-                 "y":-15495.5533333333
+                 "x":283.892833333334,
+                 "y":-15363.5533333333
                 }, 
                 {
                  "height":300,
@@ -13411,132 +13513,4141 @@
                  "y":-7968.54569616533
                 }, 
                 {
-                 "gid":99,
-                 "height":232.710577710578,
-                 "id":1007,
+                 "gid":112,
+                 "height":205,
+                 "id":1008,
                  "name":"",
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
-                         "value":"textures\/dancingline\/rocks\/03_Small_Clusters\/R01_0401_three_stones_side_by_side.png"
+                         "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/duck_mallard.png"
                         }],
-                 "rotation":0,
+                 "rotation":28.2278065392353,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":271.603603603604,
-                 "x":923.396396396396,
-                 "y":-3657.28942228942
+                 "width":121,
+                 "x":933.138976692246,
+                 "y":-4166.04753239661
                 }, 
                 {
-                 "height":561.626,
-                 "id":1001,
-                 "name":"p2_river",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"color",
-                         "type":"color",
-                         "value":"#962174ea"
-                        }],
-                 "rotation":45,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":618.101,
-                 "x":1323.6685,
-                 "y":-4682.333
-                }, 
-                {
-                 "height":1848.67,
-                 "id":1002,
-                 "name":"p2_river",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"color",
-                         "type":"color",
-                         "value":"#962174ea"
-                        }],
-                 "rotation":0,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":628,
-                 "x":1188.6685,
-                 "y":-5140.003
-                }, 
-                {
-                 "gid":98,
-                 "height":317.326655326655,
-                 "id":1006,
+                 "gid":111,
+                 "height":199,
+                 "id":1009,
                  "name":"",
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
-                         "value":"textures\/dancingline\/rocks\/03_Small_Clusters\/R01_0104_three_block_cairn.png"
+                         "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/duck_brown.png"
+                        }],
+                 "rotation":340.878052839694,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":120,
+                 "x":1018.3290261725,
+                 "y":-2995.16860461865
+                }, 
+                {
+                 "gid":113,
+                 "height":204,
+                 "id":1010,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/duck_white.png"
                         }],
                  "rotation":0,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":292.003276003276,
-                 "x":918.811818811819,
-                 "y":-3289.55244755245
+                 "width":122,
+                 "x":976.333333333333,
+                 "y":-3610
                 }, 
                 {
-                 "height":1225.8,
-                 "id":1003,
-                 "name":"p2_river",
+                 "height":10,
+                 "id":1248,
+                 "name":"p6_path_red",
                  "opacity":1,
                  "properties":[
                         {
                          "name":"color",
                          "type":"color",
-                         "value":"#962174ea"
+                         "value":"#fff46d6d"
                         }],
-                 "rotation":0,
-                 "type":"OBSTACLE",
+                 "rotation":135,
+                 "type":"DECORATION",
                  "visible":true,
-                 "width":888.667,
-                 "x":926.0015,
-                 "y":-4283.483
+                 "width":242.382285030548,
+                 "x":626.209271212119,
+                 "y":-15499.6114071212
                 }, 
                 {
-                 "height":695.133,
-                 "id":1004,
-                 "name":"p2_river",
+                 "height":10,
+                 "id":1250,
+                 "name":"p6_path_red",
                  "opacity":1,
                  "properties":[
                         {
                          "name":"color",
                          "type":"color",
-                         "value":"#962174ea"
-                        }],
-                 "rotation":0,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":692.667,
-                 "x":1121.3385,
-                 "y":-3563.233
-                }, 
-                {
-                 "height":664.466,
-                 "id":1005,
-                 "name":"p2_river",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"color",
-                         "type":"color",
-                         "value":"#962174ea"
+                         "value":"#fff46d6d"
                         }],
                  "rotation":45,
-                 "type":"OBSTACLE",
+                 "type":"DECORATION",
                  "visible":true,
-                 "width":2155.93,
-                 "x":1394.0685,
-                 "y":-3528.463
+                 "width":119.957373521572,
+                 "x":540.658909090909,
+                 "y":-15584.5833333333
+                }, 
+                {
+                 "height":10,
+                 "id":1251,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.286494508441,
+                 "x":625.297636363639,
+                 "y":-15654.5151515151
+                },
+            
+                {
+                 "height":10,
+                 "id":1252,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":121.08194260643,
+                 "x":538.763924242429,
+                 "y":-15741.1212121212
+                }, 
+                {
+                 "height":10,
+                 "id":1253,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":114.57195479209,
+                 "x":619.614575757579,
+                 "y":-15808
+                }, 
+                {
+                 "height":10,
+                 "id":1254,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.239435130692,
+                 "x":532.937212121209,
+                 "y":-15894.9242424242
+                }, 
+                {
+                 "height":10,
+                 "id":1255,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":223.466444302728,
+                 "x":691.304909090909,
+                 "y":-16038.6666666666
+                }, 
+                {
+                 "height":10,
+                 "id":1256,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":342.856315730204,
+                 "x":448.138075757579,
+                 "y":-16281.8333333333
+                }, 
+                {
+                 "height":10,
+                 "id":1257,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":123.234058069539,
+                 "x":536.179909090909,
+                 "y":-16354.5416666666
+                }, 
+                {
+                 "height":10,
+                 "id":1258,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.433428861126,
+                 "x":446.355878787879,
+                 "y":-16444.6401515151
+                }, 
+                {
+                 "height":10,
+                 "id":1259,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.239203820043,
+                 "x":536.015575757579,
+                 "y":-16519.4583333333
+                }, 
+                {
+                 "height":10,
+                 "id":1260,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":220.242499637416,
+                 "x":379.541075757573,
+                 "y":-16676.0833333333
+                }, 
+                {
+                 "height":10,
+                 "id":1261,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":548.735301758963,
+                 "x":768.251712121209,
+                 "y":-17049.5378787878
+                }, 
+                {
+                 "height":10,
+                 "id":1262,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":124.311180019026,
+                 "x":679.788090909089,
+                 "y":-17137.7272727272
+                }, 
+                {
+                 "height":10,
+                 "id":1263,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":239.729336621475,
+                 "x":850.723409090909,
+                 "y":-17292.5
+                }, 
+                {
+                 "height":10,
+                 "id":1264,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":219.181159809194,
+                 "x":695.352075757579,
+                 "y":-17448.4166666666
+                }, 
+                {
+                 "height":10,
+                 "id":1265,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":237.136275135646,
+                 "x":863.696106060609,
+                 "y":-17601.5909090909
+                }, 
+                {
+                 "height":10,
+                 "id":1266,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":222.893310601227,
+                 "x":705.526924242429,
+                 "y":-17759.8371212121
+                }, 
+                {
+                 "height":10,
+                 "id":1267,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.584701447777,
+                 "x":792.447151515149,
+                 "y":-17832.0606060606
+                }, 
+                {
+                 "height":10,
+                 "id":1268,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0296764934204,
+                 "x":746.727742424249,
+                 "y":-17877.6666666666
+                }, 
+                {
+                 "height":10,
+                 "id":1269,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0805868902181,
+                 "x":795.798409090909,
+                 "y":-17912.5
+                }, 
+                {
+                 "height":10,
+                 "id":1270,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":749.515109090909,
+                 "y":-17958.8833333333
+                }, 
+                {
+                 "height":10,
+                 "id":1271,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":798.586109090909,
+                 "y":-17993.7833333333
+                }, 
+                {
+                 "height":10,
+                 "id":1272,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":752.515109090909,
+                 "y":-18039.5
+                }, 
+                {
+                 "height":10,
+                 "id":1273,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":801.586109090909,
+                 "y":-18074.5
+                }, 
+                {
+                 "height":10,
+                 "id":1274,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":113.998579203851,
+                 "x":720.242725757579,
+                 "y":-18155.6666666666
+                }, 
+                {
+                 "height":10,
+                 "id":1276,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":769.442109090909,
+                 "y":-18189.9916666666
+                }, 
+                {
+                 "height":10,
+                 "id":1277,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":723.159109090909,
+                 "y":-18236.2916666666
+                }, 
+                {
+                 "height":10,
+                 "id":1278,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":772.230109090909,
+                 "y":-18271.2916666666
+                }, 
+                {
+                 "height":10,
+                 "id":1279,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":726.159109090909,
+                 "y":-18316.9916666666
+                }, 
+                {
+                 "height":10,
+                 "id":1280,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":775.230109090909,
+                 "y":-18351.9916666666
+                }, 
+                {
+                 "height":10,
+                 "id":1281,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":729.492725757579,
+                 "y":-18397.5833333333
+                }, 
+                {
+                 "height":10,
+                 "id":1282,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":242.382,
+                 "x":612.127341897229,
+                 "y":-15499.5377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1283,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.957,
+                 "x":526.577341897229,
+                 "y":-15584.5377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1284,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.286,
+                 "x":611.217341897229,
+                 "y":-15654.4377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1285,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":121.082,
+                 "x":524.677341897229,
+                 "y":-15741.0377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1286,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":114.572,
+                 "x":605.527341897229,
+                 "y":-15807.9377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1287,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.239,
+                 "x":518.857341897229,
+                 "y":-15894.8377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1288,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":223.466,
+                 "x":677.217341897229,
+                 "y":-16038.5377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1289,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":342.856,
+                 "x":434.057341897229,
+                 "y":-16281.7377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1290,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":123.234,
+                 "x":522.097341897229,
+                 "y":-16354.4377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1291,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.433,
+                 "x":432.267341897234,
+                 "y":-16444.5377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1292,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.239,
+                 "x":521.927341897229,
+                 "y":-16519.3377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1293,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":220.242,
+                 "x":365.457341897233,
+                 "y":-16676.0377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1294,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":548.735,
+                 "x":754.167341897229,
+                 "y":-17049.4377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1295,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":124.311,
+                 "x":665.707341897229,
+                 "y":-17137.6377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1296,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":239.729,
+                 "x":836.637341897229,
+                 "y":-17292.4377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1297,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":219.181,
+                 "x":681.267341897229,
+                 "y":-17448.3377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1298,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":237.136,
+                 "x":849.617341897229,
+                 "y":-17601.5377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1299,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":222.893,
+                 "x":691.447341897229,
+                 "y":-17759.7377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1300,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.585,
+                 "x":778.367341897229,
+                 "y":-17831.9377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1301,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":732.647341897229,
+                 "y":-17877.5377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1302,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":781.717341897229,
+                 "y":-17912.4377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1303,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":735.427341897229,
+                 "y":-17958.7377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1304,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":784.507341897229,
+                 "y":-17993.7377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1305,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":738.427341897229,
+                 "y":-18039.4377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1306,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":787.507341897229,
+                 "y":-18074.4377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1307,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":113.999,
+                 "x":706.157341897229,
+                 "y":-18155.5377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1308,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":755.357341897229,
+                 "y":-18189.9377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1309,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":709.077341897229,
+                 "y":-18236.2377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1310,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":758.147341897229,
+                 "y":-18271.2377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1311,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":712.077341897229,
+                 "y":-18316.9377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1312,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":761.147341897229,
+                 "y":-18351.9377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1313,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":715.407341897229,
+                 "y":-18397.5377964427
+                }, 
+                {
+                 "height":10,
+                 "id":1314,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":242.382,
+                 "x":597.964322134389,
+                 "y":-15499.4528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1315,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.957,
+                 "x":512.414322134389,
+                 "y":-15584.4528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1316,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.286,
+                 "x":597.054322134389,
+                 "y":-15654.3528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1317,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":121.082,
+                 "x":510.514322134389,
+                 "y":-15740.9528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1318,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":114.572,
+                 "x":591.364322134389,
+                 "y":-15807.8528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1319,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.239,
+                 "x":504.694322134389,
+                 "y":-15894.7528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1320,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":223.466,
+                 "x":663.054322134389,
+                 "y":-16038.4528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1321,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":342.856,
+                 "x":419.894322134387,
+                 "y":-16281.6528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1322,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":123.234,
+                 "x":507.934322134389,
+                 "y":-16354.3528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1323,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.433,
+                 "x":418.100322134387,
+                 "y":-16444.4528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1324,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.239,
+                 "x":507.764322134389,
+                 "y":-16519.2528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1325,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":220.242,
+                 "x":351.290322134387,
+                 "y":-16675.9528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1326,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":548.735,
+                 "x":740.004322134389,
+                 "y":-17049.3528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1327,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":124.311,
+                 "x":651.544322134389,
+                 "y":-17137.5528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1328,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":239.729,
+                 "x":822.474322134389,
+                 "y":-17292.3528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1329,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":219.181,
+                 "x":667.104322134389,
+                 "y":-17448.2528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1330,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":237.136,
+                 "x":835.454322134389,
+                 "y":-17601.4528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1331,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":222.893,
+                 "x":677.284322134389,
+                 "y":-17759.6528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1332,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.585,
+                 "x":764.204322134389,
+                 "y":-17831.8528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1333,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":718.484322134389,
+                 "y":-17877.4528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1334,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":767.554322134389,
+                 "y":-17912.3528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1335,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":721.264322134389,
+                 "y":-17958.6528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1336,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":770.344322134389,
+                 "y":-17993.6528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1337,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":724.264322134389,
+                 "y":-18039.3528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1338,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":773.344322134389,
+                 "y":-18074.3528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1339,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":113.999,
+                 "x":691.994322134389,
+                 "y":-18155.4528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1340,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":741.194322134389,
+                 "y":-18189.8528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1341,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":694.914322134389,
+                 "y":-18236.1528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1342,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":743.984322134389,
+                 "y":-18271.1528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1343,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":697.914322134389,
+                 "y":-18316.8528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1344,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":746.984322134389,
+                 "y":-18351.8528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1345,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":701.244322134389,
+                 "y":-18397.4528985507
+                }, 
+                {
+                 "height":10,
+                 "id":1346,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":242.382,
+                 "x":583.966939393939,
+                 "y":-15499.4034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1347,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.957,
+                 "x":498.416939393939,
+                 "y":-15584.4034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1348,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.286,
+                 "x":583.056939393939,
+                 "y":-15654.3034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1349,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":121.082,
+                 "x":496.516939393939,
+                 "y":-15740.9034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1350,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":114.572,
+                 "x":577.366939393939,
+                 "y":-15807.8034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1351,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.239,
+                 "x":490.696939393939,
+                 "y":-15894.7034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1352,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":223.466,
+                 "x":649.056939393939,
+                 "y":-16038.4034090909
+                },
+            
+                {
+                 "height":10,
+                 "id":1353,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":342.856,
+                 "x":405.899939393939,
+                 "y":-16281.6034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1354,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":123.234,
+                 "x":493.936939393939,
+                 "y":-16354.3034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1355,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.433,
+                 "x":404.105939393939,
+                 "y":-16444.4034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1356,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.239,
+                 "x":493.766939393939,
+                 "y":-16519.2034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1357,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":220.242,
+                 "x":337.295939393939,
+                 "y":-16675.9034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1358,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":548.735,
+                 "x":726.006939393939,
+                 "y":-17049.3034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1359,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":124.311,
+                 "x":637.546939393939,
+                 "y":-17137.5034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1360,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":239.729,
+                 "x":808.476939393939,
+                 "y":-17292.3034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1361,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":219.181,
+                 "x":653.106939393939,
+                 "y":-17448.2034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1362,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":237.136,
+                 "x":821.456939393939,
+                 "y":-17601.4034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1363,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":222.893,
+                 "x":663.286939393939,
+                 "y":-17759.6034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1364,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.585,
+                 "x":750.206939393939,
+                 "y":-17831.8034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1365,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":704.486939393939,
+                 "y":-17877.4034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1366,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":753.556939393939,
+                 "y":-17912.3034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1367,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":707.266939393939,
+                 "y":-17958.6034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1368,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":756.346939393939,
+                 "y":-17993.6034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1369,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":710.266939393939,
+                 "y":-18039.3034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1370,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":759.346939393939,
+                 "y":-18074.3034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1371,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":113.999,
+                 "x":677.996939393939,
+                 "y":-18155.4034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1372,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":727.196939393939,
+                 "y":-18189.8034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1373,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":680.916939393939,
+                 "y":-18236.1034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1374,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":729.986939393939,
+                 "y":-18271.1034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1375,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":683.916939393939,
+                 "y":-18316.8034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1376,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":732.986939393939,
+                 "y":-18351.8034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1377,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":687.246939393939,
+                 "y":-18397.4034090909
+                }, 
+                {
+                 "height":10,
+                 "id":1378,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":242.382,
+                 "x":569.915909090909,
+                 "y":-15499.3958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1379,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.957,
+                 "x":484.365909090909,
+                 "y":-15584.3958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1380,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.286,
+                 "x":569.005909090909,
+                 "y":-15654.2958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1381,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":121.082,
+                 "x":482.465909090909,
+                 "y":-15740.8958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1382,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":114.572,
+                 "x":563.315909090909,
+                 "y":-15807.7958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1383,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.239,
+                 "x":476.645909090909,
+                 "y":-15894.6958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1384,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":223.466,
+                 "x":635.005909090909,
+                 "y":-16038.3958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1385,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":342.856,
+                 "x":391.844909090908,
+                 "y":-16281.5958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1386,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":123.234,
+                 "x":479.885909090909,
+                 "y":-16354.2958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1387,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.433,
+                 "x":390.050909090909,
+                 "y":-16444.3958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1388,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.239,
+                 "x":479.715909090909,
+                 "y":-16519.1958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1389,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":220.242,
+                 "x":323.240909090909,
+                 "y":-16675.8958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1390,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":548.735,
+                 "x":711.955909090909,
+                 "y":-17049.2958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1391,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":124.311,
+                 "x":623.495909090909,
+                 "y":-17137.4958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1392,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":239.729,
+                 "x":794.425909090909,
+                 "y":-17292.2958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1393,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":219.181,
+                 "x":639.055909090909,
+                 "y":-17448.1958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1394,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":237.136,
+                 "x":807.405909090909,
+                 "y":-17601.3958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1395,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":222.893,
+                 "x":649.235909090909,
+                 "y":-17759.5958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1396,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.585,
+                 "x":736.155909090909,
+                 "y":-17831.7958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1397,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":690.435909090909,
+                 "y":-17877.3958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1398,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":739.505909090909,
+                 "y":-17912.2958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1399,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":693.215909090909,
+                 "y":-17958.5958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1400,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":742.295909090909,
+                 "y":-17993.5958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1401,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":696.215909090909,
+                 "y":-18039.2958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1402,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":745.295909090909,
+                 "y":-18074.2958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1403,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":113.999,
+                 "x":663.945909090909,
+                 "y":-18155.3958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1404,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":713.145909090909,
+                 "y":-18189.7958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1405,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":666.865909090909,
+                 "y":-18236.0958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1406,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":715.935909090909,
+                 "y":-18271.0958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1407,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":669.865909090909,
+                 "y":-18316.7958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1408,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":718.935909090909,
+                 "y":-18351.7958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1409,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":673.195909090909,
+                 "y":-18397.3958333333
+                }, 
+                {
+                 "height":10,
+                 "id":1410,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":242.382,
+                 "x":555.908939393939,
+                 "y":-15499.3106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1411,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.957,
+                 "x":470.358939393939,
+                 "y":-15584.3106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1412,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.286,
+                 "x":554.988939393939,
+                 "y":-15654.2106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1413,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":121.082,
+                 "x":468.458939393939,
+                 "y":-15740.8106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1414,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":114.572,
+                 "x":549.298939393939,
+                 "y":-15807.7106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1415,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.239,
+                 "x":462.638939393939,
+                 "y":-15894.6106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1416,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":223.466,
+                 "x":620.988939393939,
+                 "y":-16038.3106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1417,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":342.856,
+                 "x":377.832939393939,
+                 "y":-16281.5106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1418,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":123.234,
+                 "x":465.878939393939,
+                 "y":-16354.2106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1419,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.433,
+                 "x":376.038939393939,
+                 "y":-16444.3106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1420,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.239,
+                 "x":465.708939393939,
+                 "y":-16519.1106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1421,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":220.242,
+                 "x":309.228939393939,
+                 "y":-16675.8106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1422,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":548.735,
+                 "x":697.948939393939,
+                 "y":-17049.2106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1423,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":124.311,
+                 "x":609.478939393939,
+                 "y":-17137.4106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1424,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":239.729,
+                 "x":780.418939393939,
+                 "y":-17292.2106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1425,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":219.181,
+                 "x":625.038939393939,
+                 "y":-17448.1106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1426,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":237.136,
+                 "x":793.398939393939,
+                 "y":-17601.3106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1427,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":222.893,
+                 "x":635.218939393939,
+                 "y":-17759.5106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1428,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.585,
+                 "x":722.148939393939,
+                 "y":-17831.7106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1429,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":676.428939393939,
+                 "y":-17877.3106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1430,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":725.488939393939,
+                 "y":-17912.2106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1431,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":679.208939393939,
+                 "y":-17958.5106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1432,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":728.278939393939,
+                 "y":-17993.5106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1433,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":682.208939393939,
+                 "y":-18039.2106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1434,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":731.278939393939,
+                 "y":-18074.2106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1435,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":113.999,
+                 "x":649.938939393939,
+                 "y":-18155.3106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1436,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":699.138939393939,
+                 "y":-18189.7106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1437,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":652.858939393939,
+                 "y":-18236.0106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1438,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":701.928939393939,
+                 "y":-18271.0106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1439,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":655.858939393939,
+                 "y":-18316.7106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1440,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":704.928939393939,
+                 "y":-18351.7106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1441,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":659.188939393939,
+                 "y":-18397.3106060606
+                }, 
+                {
+                 "height":10,
+                 "id":1442,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":242.382,
+                 "x":541.938348484849,
+                 "y":-15499.2727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1443,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.957,
+                 "x":456.388348484849,
+                 "y":-15584.2727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1444,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":119.286,
+                 "x":541.018348484849,
+                 "y":-15654.1727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1445,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":121.082,
+                 "x":454.488348484849,
+                 "y":-15740.7727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1446,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":114.572,
+                 "x":535.328348484849,
+                 "y":-15807.6727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1447,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.239,
+                 "x":448.668348484849,
+                 "y":-15894.5727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1448,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":223.466,
+                 "x":607.018348484849,
+                 "y":-16038.2727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1449,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":342.856,
+                 "x":363.860348484849,
+                 "y":-16281.4727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1450,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":123.234,
+                 "x":451.908348484849,
+                 "y":-16354.1727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1451,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.433,
+                 "x":362.066348484849,
+                 "y":-16444.2727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1452,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":126.239,
+                 "x":451.738348484849,
+                 "y":-16519.0727272727
+                },
+            
+                {
+                 "height":10,
+                 "id":1453,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":220.242,
+                 "x":295.256348484849,
+                 "y":-16675.7727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1454,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":548.735,
+                 "x":683.978348484849,
+                 "y":-17049.1727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1455,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":124.311,
+                 "x":595.508348484849,
+                 "y":-17137.3727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1456,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":239.729,
+                 "x":766.448348484849,
+                 "y":-17292.1727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1457,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":219.181,
+                 "x":611.068348484849,
+                 "y":-17448.0727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1458,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":237.136,
+                 "x":779.428348484849,
+                 "y":-17601.2727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1459,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":222.893,
+                 "x":621.248348484849,
+                 "y":-17759.4727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1460,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":122.585,
+                 "x":708.178348484849,
+                 "y":-17831.6727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1461,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":662.458348484849,
+                 "y":-17877.2727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1462,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":711.518348484849,
+                 "y":-17912.1727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1463,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":665.238348484849,
+                 "y":-17958.4727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1464,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":714.308348484849,
+                 "y":-17993.4727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1465,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":668.238348484849,
+                 "y":-18039.1727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1466,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":717.308348484849,
+                 "y":-18074.1727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1467,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":113.999,
+                 "x":635.968348484849,
+                 "y":-18155.2727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1468,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":685.168348484849,
+                 "y":-18189.6727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1469,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":638.888348484849,
+                 "y":-18235.9727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1470,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":687.958348484849,
+                 "y":-18270.9727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1471,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":641.888348484849,
+                 "y":-18316.6727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1472,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":135,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":690.958348484849,
+                 "y":-18351.6727272727
+                }, 
+                {
+                 "height":10,
+                 "id":1473,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":645.218348484849,
+                 "y":-18397.2727272727
+                }, 
+                {
+                 "height":76.44,
+                 "id":1474,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffffffff"
+                        }],
+                 "rotation":45,
+                 "type":"CHANGE_LINE_COLOR",
+                 "visible":true,
+                 "width":354.881,
+                 "x":291.226166666667,
+                 "y":-15506.8866666667
+                }, 
+                {
+                 "height":76.44,
+                 "id":1475,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"START_FOG",
+                 "visible":true,
+                 "width":354.881,
+                 "x":274.5595,
+                 "y":-15522.8866666667
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -14232,7 +18343,7 @@
          "y":0
         }],
  "nextlayerid":6,
- "nextobjectid":1008,
+ "nextobjectid":1476,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

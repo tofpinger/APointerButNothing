@@ -107,6 +107,11 @@ public class DLLevelLoader {
                     float shadowOffsetX = 32f;
                     float shadowOffsetY = -40f;
 
+                    // fog init
+                    float bottomAlpha = 0.50f;
+                    float topAlpha = 0.92f;
+                    float fogRadius = 240f;
+
                     if (obj.has("properties")) {
                         for (JsonValue prop : obj.get("properties")) {
                             String propName = prop.getString("name", "");
@@ -129,6 +134,12 @@ public class DLLevelLoader {
                                 shadowOffsetX = prop.getFloat("value", 32f);
                             } else if ("shadowOffsetY".equals(propName)) {
                                 shadowOffsetY = prop.getFloat("value", -40f);
+                            } else if ("bottomAlpha".equals(propName)) {
+                                bottomAlpha = prop.getFloat("value", 0.50f);
+                            } else if ("topAlpha".equals(propName)) {
+                                topAlpha = prop.getFloat("value", 0.92f);
+                            } else if ("fogRadius".equals(propName)) {
+                                fogRadius = prop.getFloat("value", 240f);
                             }
                         }
                     }
@@ -202,6 +213,9 @@ public class DLLevelLoader {
                     trig.castShadow = castShadow;
                     trig.shadowOffsetX = shadowOffsetX;
                     trig.shadowOffsetY = shadowOffsetY;
+                    trig.bottomAlpha = bottomAlpha;
+                    trig.topAlpha = topAlpha;
+                    trig.fogRadius = fogRadius;
 
                     result.triggers.add(trig);
                 }

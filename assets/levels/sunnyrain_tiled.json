@@ -1505,7 +1505,7 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":81.8481,
-                 "x":766.672483333333,
+                 "x":769.33915,
                  "y":-2624.05061666667
                 }, 
                 {
@@ -1775,6 +1775,235 @@
                  "y":-3099.54395
                 }, 
                 {
+                 "gid":10,
+                 "height":164.037,
+                 "id":1504,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_3.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":190.736,
+                 "x":-93.3250000000001,
+                 "y":-428.138066666667
+                }, 
+                {
+                 "gid":9,
+                 "height":138.63,
+                 "id":1505,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_2.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":148.411,
+                 "x":-8.66400000000005,
+                 "y":-279.668566666667
+                }, 
+                {
+                 "gid":9,
+                 "height":138.63,
+                 "id":1506,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_2.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":148.411,
+                 "x":-143.1695,
+                 "y":-438.503766666667
+                }, 
+                {
+                 "gid":11,
+                 "height":139.48,
+                 "id":1507,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_4.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":150.111,
+                 "x":-212.252,
+                 "y":-210.735566666667
+                }, 
+                {
+                 "gid":9,
+                 "height":138.63,
+                 "id":1508,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_2.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":148.411,
+                 "x":-256.692466666667,
+                 "y":-332.556233333333
+                }, 
+                {
+                 "gid":11,
+                 "height":139.48,
+                 "id":1509,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_4.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":150.111,
+                 "x":-94.5080000000001,
+                 "y":-336.367566666667
+                }, 
+                {
+                 "gid":10,
+                 "height":152.237,
+                 "id":1510,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_3.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":168.822,
+                 "x":-193.7009,
+                 "y":-369.990566666667
+                },
+            
+                {
+                 "gid":11,
+                 "height":139.48,
+                 "id":1511,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_4.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":150.111,
+                 "x":-8.17800000000003,
+                 "y":-273.307566666667
+                }, 
+                {
+                 "gid":10,
+                 "height":152.237,
+                 "id":1512,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_3.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":168.822,
+                 "x":-341.933,
+                 "y":-254.123566666667
+                }, 
+                {
+                 "gid":9,
+                 "height":138.63,
+                 "id":1513,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_2.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":148.411,
+                 "x":-68.7403333333334,
+                 "y":-314.2989
+                }, 
+                {
+                 "gid":10,
+                 "height":152.237,
+                 "id":1514,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_3.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":168.822,
+                 "x":-138.946033333333,
+                 "y":-257.305233333333
+                }, 
+                {
+                 "gid":9,
+                 "height":138.63,
+                 "id":1515,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_2.png"
+                        }],
+                 "rotation":170.527,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":148.411,
+                 "x":-79.755,
+                 "y":-264.425566666667
+                }, 
+                {
                  "gid":9,
                  "height":138.629775188083,
                  "id":125,
@@ -1790,8 +2019,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":148.410403498898,
-                 "x":-250.582544381362,
-                 "y":6.91507595389783
+                 "x":-223.915877714695,
+                 "y":28.2484092872311
                 }, 
                 {
                  "gid":9,
@@ -1809,8 +2038,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":148.410403498898,
-                 "x":-192.169638641725,
-                 "y":-211.170037585259
+                 "x":-174.836305308392,
+                 "y":-204.503370918592
                 }, 
                 {
                  "gid":11,
@@ -1828,8 +2057,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":150.111382335562,
-                 "x":-173.047189881334,
-                 "y":-73.9907218366953
+                 "x":-174.380523214667,
+                 "y":-69.9907218366953
                 }, 
                 {
                  "gid":9,
@@ -1847,8 +2076,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":148.410557480566,
-                 "x":-408.246863945574,
-                 "y":-163.045604980329
+                 "x":-394.913530612241,
+                 "y":-149.712271646996
                 }, 
                 {
                  "gid":11,
@@ -1866,8 +2095,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":164.439838480216,
-                 "x":-338.967069012945,
-                 "y":-91.846155701466
+                 "x":-325.633735679612,
+                 "y":-78.5128223681327
                 }, 
                 {
                  "gid":10,
@@ -1885,8 +2114,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":168.822305914026,
-                 "x":-313.017466439401,
-                 "y":-192.284425913658
+                 "x":-299.684133106068,
+                 "y":-178.951092580325
                 }, 
                 {
                  "gid":9,
@@ -1904,10 +2133,9 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":148.410557480566,
-                 "x":-325.994949640038,
-                 "y":-279.416430151435
-                },
-            
+                 "x":-303.328282973371,
+                 "y":-284.749763484768
+                }, 
                 {
                  "gid":11,
                  "height":139.480380292123,
@@ -1924,8 +2152,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":150.111486851616,
-                 "x":-402.229245214147,
-                 "y":-226.071772761442
+                 "x":-378.229245214147,
+                 "y":-198.071772761442
                 }, 
                 {
                  "gid":10,
@@ -1943,8 +2171,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":190.736255463649,
-                 "x":-453.999122514872,
-                 "y":-86.8948063245398
+                 "x":-440.665789181539,
+                 "y":-73.5614729912065
                 }, 
                 {
                  "gid":11,
@@ -1962,8 +2190,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":150.111486851616,
-                 "x":-207.874225337316,
-                 "y":-219.48909464476
+                 "x":-194.540892003983,
+                 "y":-206.155761311427
                 }, 
                 {
                  "gid":9,
@@ -1983,6 +2211,215 @@
                  "width":148.410557480566,
                  "x":-369.338253578017,
                  "y":61.5748247787515
+                }, 
+                {
+                 "gid":9,
+                 "height":138.63,
+                 "id":1493,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_2.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":148.41,
+                 "x":345.217833333333,
+                 "y":137.187346666667
+                }, 
+                {
+                 "gid":9,
+                 "height":138.63,
+                 "id":1494,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_2.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":148.41,
+                 "x":403.630833333333,
+                 "y":-80.8977333333334
+                }, 
+                {
+                 "gid":11,
+                 "height":139.48,
+                 "id":1495,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_4.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":150.111,
+                 "x":422.753833333333,
+                 "y":56.2815666666666
+                }, 
+                {
+                 "gid":9,
+                 "height":138.63,
+                 "id":1496,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_2.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":148.411,
+                 "x":187.553833333333,
+                 "y":-32.7737333333334
+                }, 
+                {
+                 "gid":11,
+                 "height":158.866,
+                 "id":1497,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_4.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":164.44,
+                 "x":256.833833333333,
+                 "y":38.4260666666666
+                }, 
+                {
+                 "gid":10,
+                 "height":152.237,
+                 "id":1498,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_3.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":168.822,
+                 "x":282.783833333333,
+                 "y":-62.0117333333334
+                }, 
+                {
+                 "gid":9,
+                 "height":138.63,
+                 "id":1499,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_2.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":148.411,
+                 "x":269.805833333333,
+                 "y":-149.143733333333
+                }, 
+                {
+                 "gid":11,
+                 "height":139.48,
+                 "id":1500,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_4.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":150.111,
+                 "x":193.571833333333,
+                 "y":-95.7997333333334
+                }, 
+                {
+                 "gid":10,
+                 "height":164.037,
+                 "id":1501,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_3.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":190.736,
+                 "x":141.801833333333,
+                 "y":43.3774666666666
+                }, 
+                {
+                 "gid":11,
+                 "height":139.48,
+                 "id":1502,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_4.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":150.111,
+                 "x":387.926833333333,
+                 "y":-89.2167333333334
+                }, 
+                {
+                 "gid":9,
+                 "height":138.63,
+                 "id":1503,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/green_bush_2.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":148.411,
+                 "x":226.462833333333,
+                 "y":191.847066666667
                 }, 
                 {
                  "gid":9,
@@ -2057,8 +2494,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":150.111486851616,
-                 "x":-302.171806770736,
-                 "y":49.2307857937121
+                 "x":-311.505140104069,
+                 "y":37.2307857937121
                 }, 
                 {
                  "gid":10,
@@ -2076,8 +2513,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":168.822305914026,
-                 "x":215.462004322908,
-                 "y":68.5846682027809
+                 "x":246.128670989575,
+                 "y":87.2513348694476
                 }, 
                 {
                  "gid":9,
@@ -2133,8 +2570,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":168.822305914026,
-                 "x":-234.237736617305,
-                 "y":67.8897545214058
+                 "x":-240.904403283972,
+                 "y":51.8897545214058
                 }, 
                 {
                  "gid":11,
@@ -2173,25 +2610,6 @@
                  "width":168.822305914026,
                  "x":41.4260578559922,
                  "y":101.524571987994
-                }, 
-                {
-                 "gid":11,
-                 "height":139.480380292123,
-                 "id":192,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/green_bush_4.png"
-                        }],
-                 "rotation":0,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":150.111486851616,
-                 "x":191.432950066887,
-                 "y":53.0728181187053
                 }, 
                 {
                  "gid":9,
@@ -2270,25 +2688,6 @@
                  "y":142.550076567009
                 }, 
                 {
-                 "gid":11,
-                 "height":139.480380292123,
-                 "id":197,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/green_bush_4.png"
-                        }],
-                 "rotation":45,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":150.111486851616,
-                 "x":314.55037788989,
-                 "y":43.9468910171858
-                }, 
-                {
                  "gid":10,
                  "height":152.237350574999,
                  "id":198,
@@ -2306,158 +2705,6 @@
                  "width":168.822305914026,
                  "x":73.5142632753023,
                  "y":224.876548077983
-                }, 
-                {
-                 "gid":13,
-                 "height":64.6142953679215,
-                 "id":202,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_1.png"
-                        }],
-                 "rotation":235.676736021299,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":55.3570549738638,
-                 "x":383.773516307139,
-                 "y":-517.368966502135
-                }, 
-                {
-                 "gid":14,
-                 "height":57.0345414882233,
-                 "id":203,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_2.png"
-                        }],
-                 "rotation":241.22215239023,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":50.2003371704621,
-                 "x":374.678190556711,
-                 "y":-435.589689424075
-                }, 
-                {
-                 "gid":15,
-                 "height":56.9724123580614,
-                 "id":204,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_3.png"
-                        }],
-                 "rotation":310.676736021299,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":49.3926584783631,
-                 "x":383.886892002098,
-                 "y":-445.71704930074
-                }, 
-                {
-                 "gid":14,
-                 "height":57.0346431540724,
-                 "id":205,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_2.png"
-                        }],
-                 "rotation":30.5254276942244,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":50.2003495962882,
-                 "x":259.717009781989,
-                 "y":-466.239863452154
-                }, 
-                {
-                 "gid":13,
-                 "height":64.6144648110038,
-                 "id":216,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_1.png"
-                        }],
-                 "rotation":325,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":55.3569420118087,
-                 "x":402.569867270428,
-                 "y":-990.04002348762
-                }, 
-                {
-                 "gid":14,
-                 "height":57.0346431540724,
-                 "id":217,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_2.png"
-                        }],
-                 "rotation":140,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":50.2003495962882,
-                 "x":431.59613266407,
-                 "y":-1158.00878712494
-                }, 
-                {
-                 "gid":15,
-                 "height":56.9726495783768,
-                 "id":218,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_3.png"
-                        }],
-                 "rotation":70,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":49.3926618672248,
-                 "x":353.748175311413,
-                 "y":-1101.92620871533
-                }, 
-                {
-                 "gid":14,
-                 "height":57.0346431540724,
-                 "id":219,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_2.png"
-                        }],
-                 "rotation":145,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":50.2003495962882,
-                 "x":474.061832923329,
-                 "y":-1221.88138991213
                 }, 
                 {
                  "gid":17,
@@ -2494,8 +2741,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":96.0029684680449,
-                 "x":798.576699096216,
-                 "y":-894.817444344456
+                 "x":755.243365762883,
+                 "y":-934.817444344456
                 }, 
                 {
                  "gid":16,
@@ -2512,9 +2759,9 @@
                  "rotation":308.326805467156,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":153.395070241358,
-                 "x":941.898640712192,
-                 "y":-621.036878670613
+                 "width":135.762239076178,
+                 "x":918.166905817326,
+                 "y":-687.53626025684
                 }, 
                 {
                  "gid":16,
@@ -2532,8 +2779,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":96.002691854079,
-                 "x":742.203621410431,
-                 "y":-605.931085790604
+                 "x":730.870288077098,
+                 "y":-675.264419123937
                 }, 
                 {
                  "gid":16,
@@ -2551,27 +2798,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":125.637693469798,
-                 "x":649.274518933726,
-                 "y":-767.30924017398
-                }, 
-                {
-                 "gid":2147483666,
-                 "height":143,
-                 "id":226,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/rubber_duck.png"
-                        }],
-                 "rotation":0,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":138,
-                 "x":600,
-                 "y":-908
+                 "x":607.274518933726,
+                 "y":-824.642573507313
                 }, 
                 {
                  "gid":2147483666,
@@ -2589,8 +2817,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":138,
-                 "x":981,
-                 "y":-881.5
+                 "x":993,
+                 "y":-845.5
                 }, 
                 {
                  "gid":9,
@@ -2703,8 +2931,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":150.111486851616,
-                 "x":-283.230817017765,
-                 "y":17.5054167301602
+                 "x":-252.564150351098,
+                 "y":24.1720833968269
                 }, 
                 {
                  "gid":10,
@@ -2760,312 +2988,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":255.509309054379,
-                 "x":123.350089298185,
-                 "y":-734.021698751865
-                }, 
-                {
-                 "gid":13,
-                 "height":64.6144648110038,
-                 "id":239,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_1.png"
-                        }],
-                 "rotation":224.143192545915,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":55.3569420118087,
-                 "x":416.552100841028,
-                 "y":-712.982434977983
-                }, 
-                {
-                 "gid":15,
-                 "height":56.9726495783768,
-                 "id":241,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_3.png"
-                        }],
-                 "rotation":197.657781908185,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":49.3926618672248,
-                 "x":366.563223380224,
-                 "y":-766.489823415674
-                }, 
-                {
-                 "gid":20,
-                 "height":101.336367089256,
-                 "id":244,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":135,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":93.6500755882405,
-                 "x":331.166833333333,
-                 "y":-1435.6665
-                }, 
-                {
-                 "gid":20,
-                 "height":101.336367089256,
-                 "id":265,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":135,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":93.6500755882405,
-                 "x":331.166833333333,
-                 "y":-1435.6665
-                }, 
-                {
-                 "gid":20,
-                 "height":88.1301624705592,
-                 "id":246,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":84.7098064409472,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":82.6790954605589,
-                 "x":305.749385825037,
-                 "y":-1496.15133505687
-                }, 
-                {
-                 "gid":20,
-                 "height":73.569918651015,
-                 "id":267,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":95.5494736748722,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":70.6976575054979,
-                 "x":342.910816850962,
-                 "y":-1589.79112981396
-                }, 
-                {
-                 "gid":20,
-                 "height":64.4646173676015,
-                 "id":247,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":7.08882130118856,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":56.8948201466086,
-                 "x":381.475025711766,
-                 "y":-1323.82249232676
-                }, 
-                {
-                 "gid":20,
-                 "height":64.4646173676015,
-                 "id":263,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":7.08882130118856,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":56.8948201466086,
-                 "x":381.475025711766,
-                 "y":-1323.82249232676
-                }, 
-                {
-                 "gid":20,
-                 "height":88.1302,
-                 "id":248,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":84.7098,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":82.6791,
-                 "x":429.327116666667,
-                 "y":-1446.73176666667
-                }, 
-                {
-                 "gid":20,
-                 "height":88.1302,
-                 "id":266,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":84.7098,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":82.6791,
-                 "x":429.327116666667,
-                 "y":-1446.73176666667
-                }, 
-                {
-                 "gid":20,
-                 "height":64.4646,
-                 "id":249,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":319.968150155466,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":56.8948,
-                 "x":373.377375214096,
-                 "y":-1239.06331793339
-                }, 
-                {
-                 "gid":20,
-                 "height":64.4646,
-                 "id":262,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":319.968150155466,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":56.8948,
-                 "x":373.377375214096,
-                 "y":-1239.06331793339
-                }, 
-                {
-                 "gid":20,
-                 "height":88.1302,
-                 "id":250,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":123.971732534633,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":82.6791,
-                 "x":488.90546761884,
-                 "y":-1387.20409006881
-                }, 
-                {
-                 "gid":20,
-                 "height":88.1302,
-                 "id":264,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":123.971732534633,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":82.6791,
-                 "x":488.90546761884,
-                 "y":-1387.20409006881
-                }, 
-                {
-                 "gid":20,
-                 "height":98.7760485416172,
-                 "id":251,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":66.9679587353745,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":96.4227578483008,
-                 "x":366.702419876485,
-                 "y":-1523.34319212805
-                }, 
-                {
-                 "gid":20,
-                 "height":98.7760485416172,
-                 "id":268,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":66.9679587353745,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":96.4227578483008,
-                 "x":366.702419876485,
-                 "y":-1523.34319212805
+                 "x":129.350089298185,
+                 "y":-730.021698751865
                 }, 
                 {
                  "gid":19,
@@ -3079,16 +3003,16 @@
                          "type":"string",
                          "value":"textures\/dancingline\/p1\/broken_wood.png"
                         }],
-                 "rotation":262.180652943505,
+                 "rotation":276.096531956428,
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":255.509,
-                 "x":563.488715761465,
-                 "y":-220.849835943667
+                 "x":554.650982146966,
+                 "y":-227.815072807428
                 }, 
                 {
                  "gid":19,
-                 "height":61.1157,
+                 "height":61.2182437410094,
                  "id":261,
                  "name":"",
                  "opacity":1,
@@ -3098,183 +3022,12 @@
                          "type":"string",
                          "value":"textures\/dancingline\/p1\/broken_wood.png"
                         }],
-                 "rotation":98.4513749926477,
+                 "rotation":15.8277713236238,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":255.509,
-                 "x":463.806830342362,
-                 "y":-1038.33785956809
-                }, 
-                {
-                 "gid":20,
-                 "height":101.336,
-                 "id":269,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":322.704887248461,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":93.6501,
-                 "x":68.9832317861391,
-                 "y":-1371.02424869114
-                }, 
-                {
-                 "gid":20,
-                 "height":64.4646,
-                 "id":271,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":194.793707248461,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":56.8948,
-                 "x":22.1252335221234,
-                 "y":-1477.94260369401
-                }, 
-                {
-                 "gid":20,
-                 "height":88.1302,
-                 "id":272,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":272.414687248461,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":82.6791,
-                 "x":-53.7733789910715,
-                 "y":-1365.22448226932
-                }, 
-                {
-                 "gid":20,
-                 "height":64.4646,
-                 "id":273,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":147.672887248461,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":56.8948,
-                 "x":8.18062331170038,
-                 "y":-1566.18499937678
-                }, 
-                {
-                 "gid":20,
-                 "height":88.1302,
-                 "id":274,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":311.676887248461,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":82.6791,
-                 "x":-94.1655986478501,
-                 "y":-1448.2046965972
-                }, 
-                {
-                 "gid":20,
-                 "height":98.776,
-                 "id":275,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_1.png"
-                        }],
-                 "rotation":254.672887248461,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":96.4228,
-                 "x":7.34840383886673,
-                 "y":-1572.90995668957
-                }, 
-                {
-                 "gid":21,
-                 "height":166.38691791083,
-                 "id":285,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_2.png"
-                        }],
-                 "rotation":45,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":144.496249193783,
-                 "x":-109.666666666667,
-                 "y":-1327.66666666667
-                }, 
-                {
-                 "gid":21,
-                 "height":153.187673417851,
-                 "id":286,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_2.png"
-                        }],
-                 "rotation":45,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":144.496,
-                 "x":154.418666666667,
-                 "y":-1255.1935
-                }, 
-                {
-                 "gid":21,
-                 "height":153.188,
-                 "id":287,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/random_plant_2.png"
-                        }],
-                 "rotation":135,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":144.496,
-                 "x":267.752,
-                 "y":-1668.594
+                 "width":205.389248556271,
+                 "x":344.773852500611,
+                 "y":-835.707236541611
                 }, 
                 {
                  "gid":22,
@@ -3313,25 +3066,6 @@
                  "width":57.8942340771256,
                  "x":115.10179101729,
                  "y":-1031.76848344503
-                }, 
-                {
-                 "gid":22,
-                 "height":88.0398497636909,
-                 "id":290,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/mushroom.png"
-                        }],
-                 "rotation":95.0856049438374,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":88.5583353450288,
-                 "x":35.6072201978114,
-                 "y":-1157.04497187053
                 }, 
                 {
                  "gid":22,
@@ -3406,8 +3140,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":100.927882175032,
-                 "x":26.803539793534,
-                 "y":-1021.75574138451
+                 "x":24.803539793534,
+                 "y":-1014.75574138451
                 }, 
                 {
                  "gid":22,
@@ -3429,44 +3163,6 @@
                  "y":-847.91215
                 }, 
                 {
-                 "gid":22,
-                 "height":54.9986207406064,
-                 "id":299,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/mushroom.png"
-                        }],
-                 "rotation":143.722,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":56.4928362413184,
-                 "x":16.4290968469429,
-                 "y":-1166.84932056725
-                }, 
-                {
-                 "gid":22,
-                 "height":58.0828897526279,
-                 "id":300,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/mushroom.png"
-                        }],
-                 "rotation":143.722,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":62.1160929604949,
-                 "x":30.6041235195831,
-                 "y":-1223.33572111682
-                }, 
-                {
                  "gid":23,
                  "height":114.255190270642,
                  "id":302,
@@ -3478,12 +3174,12 @@
                          "type":"string",
                          "value":"textures\/dancingline\/p1\/big_rock_1.png"
                         }],
-                 "rotation":181.461823509861,
+                 "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":113.998126658577,
-                 "x":-96.7446462308613,
-                 "y":-1156.17952094203
+                 "x":-51.0779795641946,
+                 "y":-1064.51285427536
                 }, 
                 {
                  "gid":23,
@@ -3497,12 +3193,31 @@
                          "type":"string",
                          "value":"textures\/dancingline\/p1\/big_rock_1.png"
                         }],
-                 "rotation":322.482761482823,
+                 "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":114.813068933428,
-                 "x":-86.0765789880041,
-                 "y":-758.047755775593
+                 "x":670.923421011996,
+                 "y":-456.047755775593
+                }, 
+                {
+                 "gid":121,
+                 "height":498.309,
+                 "id":1553,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_02.png"
+                        }],
+                 "rotation":345.617840577207,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":790.002,
+                 "x":-734.199187505923,
+                 "y":-464.61407018481
                 }, 
                 {
                  "gid":23,
@@ -3516,16 +3231,16 @@
                          "type":"string",
                          "value":"textures\/dancingline\/p1\/big_rock_1.png"
                         }],
-                 "rotation":106.73615112284,
+                 "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":82.3767563347992,
-                 "x":-156.845057539207,
-                 "y":-1009.45675877766
+                 "x":9.15494246079299,
+                 "y":-1039.12342544433
                 }, 
                 {
                  "gid":23,
-                 "height":123.824,
+                 "height":131.824,
                  "id":316,
                  "name":"",
                  "opacity":1,
@@ -3535,12 +3250,12 @@
                          "type":"string",
                          "value":"textures\/dancingline\/p1\/big_rock_1.png"
                         }],
-                 "rotation":82.3048041890892,
+                 "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":129.403,
-                 "x":-330.81556549724,
-                 "y":-1027.13087790814
+                 "width":128.403,
+                 "x":765.18443450276,
+                 "y":-444.13087790814
                 }, 
                 {
                  "gid":23,
@@ -3554,16 +3269,16 @@
                          "type":"string",
                          "value":"textures\/dancingline\/p1\/big_rock_1.png"
                         }],
-                 "rotation":69.8135004899537,
+                 "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":107.143867573433,
-                 "x":-292.487953155623,
-                 "y":-856.404442413625
+                 "x":719.512046844377,
+                 "y":-387.737775746958
                 }, 
                 {
                  "gid":24,
-                 "height":202.823018646547,
+                 "height":168.364578839499,
                  "id":319,
                  "name":"",
                  "opacity":1,
@@ -3576,9 +3291,9 @@
                  "rotation":335.105127800514,
                  "type":"",
                  "visible":true,
-                 "width":222.117391161777,
-                 "x":921.893138219811,
-                 "y":-2576.01507818095
+                 "width":176.372272011598,
+                 "x":907.387698303964,
+                 "y":-2607.27169806832
                 }, 
                 {
                  "height":67.7732700080146,
@@ -3789,8 +3504,7 @@
                  "width":397.973,
                  "x":215.0135,
                  "y":-4182.844
-                },
-            
+                }, 
                 {
                  "height":377.688,
                  "id":351,
@@ -3913,7 +3627,7 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":328.006938426724,
+                 "width":353.46278254944,
                  "x":766.846833333335,
                  "y":-3143.01066666667
                 }, 
@@ -4060,7 +3774,8 @@
                  "width":426.530346470559,
                  "x":629.783599999998,
                  "y":-5173.53
-                }, 
+                },
+            
                 {
                  "gid":26,
                  "height":64,
@@ -4249,386 +3964,6 @@
                  "width":618.100505063389,
                  "x":1321,
                  "y":-4687
-                }, 
-                {
-                 "gid":13,
-                 "height":64.6143,
-                 "id":378,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_1.png"
-                        }],
-                 "rotation":235.677,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":55.3571,
-                 "x":478.34995,
-                 "y":-606.81075
-                }, 
-                {
-                 "gid":14,
-                 "height":57.0345,
-                 "id":379,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_2.png"
-                        }],
-                 "rotation":34.82,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":50.2003,
-                 "x":378.619283333333,
-                 "y":-515.557083333333
-                }, 
-                {
-                 "gid":15,
-                 "height":56.9724,
-                 "id":380,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_3.png"
-                        }],
-                 "rotation":310.677,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":49.3927,
-                 "x":458.463283333333,
-                 "y":-526.492083333333
-                }, 
-                {
-                 "gid":14,
-                 "height":57.0346,
-                 "id":381,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_2.png"
-                        }],
-                 "rotation":30.5254,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":50.2003,
-                 "x":355.626283333333,
-                 "y":-557.01475
-                }, 
-                {
-                 "gid":13,
-                 "height":64.6143,
-                 "id":390,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_1.png"
-                        }],
-                 "rotation":235.677,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":55.3571,
-                 "x":472.350116666667,
-                 "y":-460.811083333333
-                }, 
-                {
-                 "gid":14,
-                 "height":57.0345,
-                 "id":391,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_2.png"
-                        }],
-                 "rotation":215.417124416235,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":50.2003,
-                 "x":447.157373986134,
-                 "y":-388.66323434933
-                }, 
-                {
-                 "gid":15,
-                 "height":56.9724,
-                 "id":392,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_3.png"
-                        }],
-                 "rotation":310.677,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":49.3927,
-                 "x":448.463116666667,
-                 "y":-376.492083333333
-                }, 
-                {
-                 "gid":14,
-                 "height":57.0346,
-                 "id":393,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_2.png"
-                        }],
-                 "rotation":30.5254,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":50.2003,
-                 "x":345.626116666667,
-                 "y":-407.015083333333
-                }, 
-                {
-                 "gid":14,
-                 "height":57.0346,
-                 "id":394,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_2.png"
-                        }],
-                 "rotation":61.4782784240079,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":50.2003,
-                 "x":439.297621036586,
-                 "y":-514.103796026745
-                }, 
-                {
-                 "gid":13,
-                 "height":64.6143,
-                 "id":395,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_1.png"
-                        }],
-                 "rotation":53.5321972449612,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":55.3571,
-                 "x":366.267338705062,
-                 "y":-670.005865727989
-                }, 
-                {
-                 "gid":13,
-                 "height":64.6145,
-                 "id":396,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_1.png"
-                        }],
-                 "rotation":303.004527153245,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":55.3569,
-                 "x":351.224182484295,
-                 "y":-1085.35266610493
-                }, 
-                {
-                 "gid":14,
-                 "height":57.0346,
-                 "id":397,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_2.png"
-                        }],
-                 "rotation":140,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":50.2003,
-                 "x":364.09085,
-                 "y":-1251.79225
-                }, 
-                {
-                 "gid":15,
-                 "height":56.9726,
-                 "id":398,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_3.png"
-                        }],
-                 "rotation":70,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":49.3927,
-                 "x":286.24285,
-                 "y":-1195.71225
-                }, 
-                {
-                 "gid":14,
-                 "height":57.0346,
-                 "id":399,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_2.png"
-                        }],
-                 "rotation":317.567462206716,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":50.2003,
-                 "x":383.068376376875,
-                 "y":-1121.25194746926
-                }, 
-                {
-                 "gid":13,
-                 "height":64.6145,
-                 "id":403,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_1.png"
-                        }],
-                 "rotation":41.2803200683048,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":55.3569,
-                 "x":439.391905592742,
-                 "y":-647.12314144414
-                }, 
-                {
-                 "gid":15,
-                 "height":56.9726,
-                 "id":404,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_3.png"
-                        }],
-                 "rotation":14.7953200683048,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":49.3927,
-                 "x":472.657509190628,
-                 "y":-578.845151681446
-                }, 
-                {
-                 "gid":13,
-                 "height":64.6143,
-                 "id":405,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_1.png"
-                        }],
-                 "rotation":52.8143200683048,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":55.3571,
-                 "x":375.70192155287,
-                 "y":-752.075309819996
-                }, 
-                {
-                 "gid":15,
-                 "height":56.9724,
-                 "id":406,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_3.png"
-                        }],
-                 "rotation":163.28855774842,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":49.3927,
-                 "x":393.044196561109,
-                 "y":-817.363339654195
-                }, 
-                {
-                 "gid":13,
-                 "height":64.6143,
-                 "id":408,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_1.png"
-                        }],
-                 "rotation":230.669520068305,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":55.3571,
-                 "x":498.801163428561,
-                 "y":-702.556865529133
-                }, 
-                {
-                 "gid":14,
-                 "height":57.0345,
-                 "id":409,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/shards_2.png"
-                        }],
-                 "rotation":43.7044076018014,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":50.2003,
-                 "x":481.881387291052,
-                 "y":-542.027181716768
                 }, 
                 {
                  "height":275.431204248212,
@@ -4929,6 +4264,30 @@
                  "width":2484,
                  "x":-469.333333333333,
                  "y":-10563.3333333333
+                }, 
+                {
+                 "gid":40,
+                 "height":128.619,
+                 "id":559,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L01_round_lily_pad.png"
+                        }],
+                 "rotation":210.61036541813,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":129.105,
+                 "x":754.915343917475,
+                 "y":-9007.77274574143
                 }, 
                 {
                  "height":251.86116292849,
@@ -5763,8 +5122,7 @@
                  "width":18.8315,
                  "x":515.250916666667,
                  "y":-6004.70466666667
-                },
-            
+                }, 
                 {
                  "height":97.576,
                  "id":482,
@@ -6381,7 +5739,8 @@
                  "width":76.8505456037744,
                  "x":1059.53757521555,
                  "y":-7886.98789623286
-                }, 
+                },
+            
                 {
                  "gid":40,
                  "height":164.451,
@@ -6911,30 +6270,6 @@
                  "y":-9025.50566666667
                 }, 
                 {
-                 "gid":40,
-                 "height":128.619,
-                 "id":559,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"castShadow",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L01_round_lily_pad.png"
-                        }],
-                 "rotation":210.61036541813,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":129.105,
-                 "x":754.915343917475,
-                 "y":-9007.77274574143
-                }, 
-                {
                  "gid":42,
                  "height":141.171,
                  "id":560,
@@ -6983,6 +6318,30 @@
                  "y":-8941.42233333333
                 }, 
                 {
+                 "gid":40,
+                 "height":128.619,
+                 "id":564,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L01_round_lily_pad.png"
+                        }],
+                 "rotation":189.664226908179,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":129.105,
+                 "x":673.444316413369,
+                 "y":-9205.92872954931
+                }, 
+                {
                  "gid":42,
                  "height":134.745,
                  "id":562,
@@ -7029,30 +6388,6 @@
                  "width":256.347,
                  "x":532.514166666667,
                  "y":-8977.19566666667
-                }, 
-                {
-                 "gid":40,
-                 "height":128.619,
-                 "id":564,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"castShadow",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p4\/01_Lily_Pads_And_Lotus\/01_Lily_Pads\/L01_round_lily_pad.png"
-                        }],
-                 "rotation":189.664226908179,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":129.105,
-                 "x":673.444316413369,
-                 "y":-9205.92872954931
                 }, 
                 {
                  "gid":42,
@@ -7959,8 +7294,7 @@
                  "width":114.266420664206,
                  "x":983.492742927428,
                  "y":-10210.6666666667
-                },
-            
+                }, 
                 {
                  "gid":49,
                  "height":74.4154981549814,
@@ -8774,7 +8108,8 @@
                  "width":18.8315,
                  "x":808.113583333334,
                  "y":-8032.56466666667
-                }, 
+                },
+            
                 {
                  "height":156.754767634412,
                  "id":645,
@@ -9928,8 +9263,7 @@
                  "width":370.891,
                  "x":252.5545,
                  "y":-11639.184
-                },
-            
+                }, 
                 {
                  "height":344.368,
                  "id":712,
@@ -10576,7 +9910,8 @@
                  "width":55.8725,
                  "x":625.15375,
                  "y":-12103.57995
-                }, 
+                },
+            
                 {
                  "gid":61,
                  "height":37.2483,
@@ -10888,30 +10223,6 @@
                 }, 
                 {
                  "gid":72,
-                 "height":1086.42,
-                 "id":785,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"hasRipples",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/stylized_top_down_manta_ray.png"
-                        }],
-                 "rotation":315,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":1195.31,
-                 "x":294.345,
-                 "y":-12883.21
-                }, 
-                {
-                 "gid":72,
                  "height":1086.41569285879,
                  "id":784,
                  "name":"",
@@ -10933,6 +10244,30 @@
                  "width":1195.31013716152,
                  "x":446.000000000002,
                  "y":-12262.3333333333
+                }, 
+                {
+                 "gid":72,
+                 "height":1086.42,
+                 "id":785,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/stylized_top_down_manta_ray.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":1195.31,
+                 "x":294.345,
+                 "y":-12883.21
                 }, 
                 {
                  "gid":72,
@@ -11743,8 +11078,7 @@
                  "width":118.689,
                  "x":529.988833333333,
                  "y":-14973.4797783333
-                },
-            
+                }, 
                 {
                  "height":4.29289,
                  "id":837,
@@ -12387,7 +11721,8 @@
                  "width":106.5,
                  "x":2154.04545454545,
                  "y":-16759.1516818182
-                }, 
+                },
+            
                 {
                  "gid":83,
                  "height":150,
@@ -13553,12 +12888,12 @@
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/duck_brown.png"
                         }],
-                 "rotation":340.878052839694,
+                 "rotation":0,
                  "type":"DECORATION",
                  "visible":true,
                  "width":120,
-                 "x":1018.3290261725,
-                 "y":-2995.16860461865
+                 "x":935.3290261725,
+                 "y":-3068.16860461865
                 }, 
                 {
                  "gid":113,
@@ -13581,8 +12916,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":122,
-                 "x":976.333333333333,
-                 "y":-3610
+                 "x":1216.33333333333,
+                 "y":-4579
                 }, 
                 {
                  "height":10,
@@ -13598,7 +12933,7 @@
                  "rotation":135,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":242.382285030548,
+                 "width":157.529471288163,
                  "x":626.209271212119,
                  "y":-15499.6114071212
                 }, 
@@ -13637,8 +12972,7 @@
                  "width":119.286494508441,
                  "x":625.297636363639,
                  "y":-15654.5151515151
-                },
-            
+                }, 
                 {
                  "height":10,
                  "id":1252,
@@ -14175,7 +13509,7 @@
                  "rotation":135,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":242.382,
+                 "width":147.535410416842,
                  "x":612.127341897229,
                  "y":-15499.5377964427
                 }, 
@@ -14268,7 +13602,8 @@
                  "width":122.239,
                  "x":518.857341897229,
                  "y":-15894.8377964427
-                }, 
+                },
+            
                 {
                  "height":10,
                  "id":1288,
@@ -14751,7 +14086,7 @@
                  "rotation":135,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":242.382,
+                 "width":137.475923642876,
                  "x":597.964322134389,
                  "y":-15499.4528985507
                 }, 
@@ -15327,7 +14662,7 @@
                  "rotation":135,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":242.382,
+                 "width":127.525002758537,
                  "x":583.966939393939,
                  "y":-15499.4034090909
                 }, 
@@ -15438,8 +14773,7 @@
                  "width":223.466,
                  "x":649.056939393939,
                  "y":-16038.4034090909
-                },
-            
+                }, 
                 {
                  "height":10,
                  "id":1353,
@@ -15904,7 +15238,7 @@
                  "rotation":135,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":242.382,
+                 "width":117.576938871301,
                  "x":569.915909090909,
                  "y":-15499.3958333333
                 }, 
@@ -16069,7 +15403,8 @@
                  "width":126.433,
                  "x":390.050909090909,
                  "y":-16444.3958333333
-                }, 
+                },
+            
                 {
                  "height":10,
                  "id":1388,
@@ -16480,7 +15815,7 @@
                  "rotation":135,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":242.382,
+                 "width":107.619254939153,
                  "x":555.908939393939,
                  "y":-15499.3106060606
                 }, 
@@ -17056,7 +16391,7 @@
                  "rotation":135,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":242.382,
+                 "width":97.7023278561942,
                  "x":541.938348484849,
                  "y":-15499.2727272727
                 }, 
@@ -17239,8 +16574,7 @@
                  "width":126.239,
                  "x":451.738348484849,
                  "y":-16519.0727272727
-                },
-            
+                }, 
                 {
                  "height":10,
                  "id":1453,
@@ -17648,6 +16982,1286 @@
                  "width":354.881,
                  "x":274.5595,
                  "y":-15522.8866666667
+                }, 
+                {
+                 "height":14.25,
+                 "id":1476,
+                 "name":"p6_path_red",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fff46d6d"
+                        }],
+                 "rotation":90,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":352.196366666664,
+                 "x":736.785528787877,
+                 "y":-18742.4568181818
+                }, 
+                {
+                 "height":14.1818181818198,
+                 "id":1477,
+                 "name":"p6_path_orange",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffba758"
+                        }],
+                 "rotation":90,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":352.0297,
+                 "x":722.631346969697,
+                 "y":-18742.1901515151
+                }, 
+                {
+                 "height":14.1818181818198,
+                 "id":1478,
+                 "name":"p6_path_yellow",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#fffde068"
+                        }],
+                 "rotation":90,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":352.0297,
+                 "x":708.468346969697,
+                 "y":-18742.1901515151
+                }, 
+                {
+                 "height":14.25,
+                 "id":1479,
+                 "name":"p6_path_green",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6ed69a"
+                        }],
+                 "rotation":90,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":351.5297,
+                 "x":694.539528787878,
+                 "y":-18741.5901515151
+                }, 
+                {
+                 "height":14.363636363636,
+                 "id":1480,
+                 "name":"p6_path_blue",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff5da9f6"
+                        }],
+                 "rotation":90,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":351.5297,
+                 "x":680.420346969698,
+                 "y":-18741.5901515151
+                }, 
+                {
+                 "height":14.25,
+                 "id":1481,
+                 "name":"p6_path_indigo",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff6c72cb"
+                        }],
+                 "rotation":90,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":351.5297,
+                 "x":666.481528787877,
+                 "y":-18741.4901515151
+                }, 
+                {
+                 "height":14.136363636364,
+                 "id":1482,
+                 "name":"p6_path_violet",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ffa879e0"
+                        }],
+                 "rotation":90,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":351.0297,
+                 "x":652.578710606059,
+                 "y":-18740.9901515151
+                }, 
+                {
+                 "gid":121,
+                 "height":498.309,
+                 "id":1551,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_02.png"
+                        }],
+                 "rotation":357.06940605095,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":790.002,
+                 "x":-687.210450668257,
+                 "y":-357.050263142725
+                }, 
+                {
+                 "gid":122,
+                 "height":459.146,
+                 "id":1550,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_03.png"
+                        }],
+                 "rotation":101.726297749164,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":827.814,
+                 "x":-970.650389575961,
+                 "y":-815.210306224254
+                }, 
+                {
+                 "gid":121,
+                 "height":498.308804110776,
+                 "id":1520,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_02.png"
+                        }],
+                 "rotation":267.750717775751,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":790.001762614645,
+                 "x":-352.653831204441,
+                 "y":384.400961931623
+                }, 
+                {
+                 "gid":120,
+                 "height":506.411386291439,
+                 "id":1519,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_01.png"
+                        }],
+                 "rotation":311.105456737929,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":812.95907879319,
+                 "x":-519.260943093917,
+                 "y":34.9576699021313
+                }, 
+                {
+                 "gid":121,
+                 "height":498.309,
+                 "id":1552,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_02.png"
+                        }],
+                 "rotation":160.925192023589,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":790.002,
+                 "x":451.757247168692,
+                 "y":174.03147431386
+                },
+            
+                {
+                 "gid":122,
+                 "height":459.146323570905,
+                 "id":1521,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_03.png"
+                        }],
+                 "rotation":32.1652825409492,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":827.813812791072,
+                 "x":-826.739000954082,
+                 "y":393.982756784359
+                }, 
+                {
+                 "gid":120,
+                 "height":506.411,
+                 "id":1554,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_01.png"
+                        }],
+                 "rotation":311.105,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":812.959,
+                 "x":474.187166666666,
+                 "y":753.461166666667
+                }, 
+                {
+                 "gid":126,
+                 "height":465.430478851763,
+                 "id":1555,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/01_Round_Trees\/tree_01.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":460.425850046905,
+                 "x":-752.511935964172,
+                 "y":-965.519022280241
+                }, 
+                {
+                 "gid":127,
+                 "height":444.160806431118,
+                 "id":1556,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/01_Round_Trees\/tree_02.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":460.425850046905,
+                 "x":-695.179999127943,
+                 "y":-1624.50372358469
+                }, 
+                {
+                 "gid":128,
+                 "height":451.667749638404,
+                 "id":1557,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/01_Round_Trees\/tree_03.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":490.453622876051,
+                 "x":-434.286040990979,
+                 "y":-1806.99891702827
+                }, 
+                {
+                 "gid":129,
+                 "height":425.393448412902,
+                 "id":1558,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/01_Round_Trees\/tree_04.png"
+                        }],
+                 "rotation":315,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":439.15617762626,
+                 "x":4.14354802531773,
+                 "y":-1607.83146177862
+                }, 
+                {
+                 "gid":149,
+                 "height":458.02322021526,
+                 "id":1582,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/02_Varied_Green_Trees\/tree_10.png"
+                        }],
+                 "rotation":225,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":432.299389874997,
+                 "x":451.873340085445,
+                 "y":-2048.5811617996
+                }, 
+                {
+                 "gid":130,
+                 "height":460.425850046905,
+                 "id":1559,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/01_Round_Trees\/tree_05.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":472.937422059049,
+                 "x":-532.969347969633,
+                 "y":-1148.52059634748
+                }, 
+                {
+                 "gid":131,
+                 "height":414.133033601972,
+                 "id":1560,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/01_Round_Trees\/tree_06.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":451.667749638404,
+                 "x":-529.164612618796,
+                 "y":-933.492954233695
+                }, 
+                {
+                 "gid":132,
+                 "height":456.672378443262,
+                 "id":1561,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/01_Round_Trees\/tree_07.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":482.946679668765,
+                 "x":-768.065368320818,
+                 "y":-1295.38485377942
+                }, 
+                {
+                 "gid":133,
+                 "height":455.421221242048,
+                 "id":1562,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/01_Round_Trees\/tree_08.png"
+                        }],
+                 "rotation":315,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":467.932793254192,
+                 "x":-177.283037745001,
+                 "y":-1385.88367546232
+                }, 
+                {
+                 "gid":136,
+                 "height":102.467010160574,
+                 "id":1565,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/set1_07.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":104.289353227665,
+                 "x":425,
+                 "y":-625.97167107784
+                }, 
+                {
+                 "gid":136,
+                 "height":71.8003333333334,
+                 "id":1606,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/set1_07.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":64.289,
+                 "x":440.188833333333,
+                 "y":-501.2335
+                }, 
+                {
+                 "gid":136,
+                 "height":86.467,
+                 "id":1605,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/set1_07.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":80.289,
+                 "x":537.522166666667,
+                 "y":-549.2335
+                }, 
+                {
+                 "gid":134,
+                 "height":166.117637710243,
+                 "id":1563,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/large_04.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":189.523203160947,
+                 "x":404.534408423061,
+                 "y":-514.350025227211
+                }, 
+                {
+                 "gid":138,
+                 "height":75.185801843336,
+                 "id":1567,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/set2_12.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":82.154695062959,
+                 "x":416.384605665677,
+                 "y":-831.980864823331
+                }, 
+                {
+                 "height":193.890379866455,
+                 "id":1573,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":217.751611331979,
+                 "x":304.666666666667,
+                 "y":-1391.33333333333
+                }, 
+                {
+                 "gid":135,
+                 "height":215.840549319518,
+                 "id":1564,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/large_05.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":221.574071789811,
+                 "x":204.395625179886,
+                 "y":-1144.82611734715
+                }, 
+                {
+                 "height":145.485474434373,
+                 "id":1574,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":163.390340033182,
+                 "x":51.0323317324276,
+                 "y":-1531.83716666667
+                }, 
+                {
+                 "gid":135,
+                 "height":161.956420070089,
+                 "id":1575,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/large_05.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":166.258179959368,
+                 "x":-24.2060715220415,
+                 "y":-1346.87574808875
+                }, 
+                {
+                 "gid":144,
+                 "height":440.135675590923,
+                 "id":1577,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/02_Varied_Green_Trees\/tree_01.png"
+                        }],
+                 "rotation":315,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":480.269627772467,
+                 "x":695.135976976757,
+                 "y":-1124.92311437816
+                }, 
+                {
+                 "gid":145,
+                 "height":448.162466027232,
+                 "id":1578,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/02_Varied_Green_Trees\/tree_02.png"
+                        }],
+                 "rotation":315,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":494.985410239032,
+                 "x":506.839098812106,
+                 "y":-1254.91305012196
+                }, 
+                {
+                 "gid":147,
+                 "height":395.988328191226,
+                 "id":1580,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/02_Varied_Green_Trees\/tree_05.png"
+                        }],
+                 "rotation":315,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":389.299336160969,
+                 "x":1122.15853948111,
+                 "y":-1621.41371000824
+                }, 
+                {
+                 "gid":146,
+                 "height":444.149070809078,
+                 "id":1579,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/02_Varied_Green_Trees\/tree_04.png"
+                        }],
+                 "rotation":315,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":496.323208645084,
+                 "x":1000.15618855165,
+                 "y":-1399.29391286929
+                }, 
+                {
+                 "gid":150,
+                 "height":413.379707469895,
+                 "id":1583,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/02_Varied_Green_Trees\/tree_11.png"
+                        }],
+                 "rotation":315,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":391.974932973072,
+                 "x":709.805301265982,
+                 "y":-1517.45915673564
+                }, 
+                {
+                 "gid":148,
+                 "height":400.00172340938,
+                 "id":1581,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/02_Varied_Green_Trees\/tree_07.png"
+                        }],
+                 "rotation":315,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":414.717505875946,
+                 "x":881.406371127604,
+                 "y":-1707.10524466045
+                }, 
+                {
+                 "gid":151,
+                 "height":414.717505875946,
+                 "id":1584,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/02_Varied_Green_Trees\/tree_14.png"
+                        }],
+                 "rotation":315,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":430.771086748563,
+                 "x":899.268619178538,
+                 "y":-1274.81676109569
+                }, 
+                {
+                 "height":116,
+                 "id":1585,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":26.0428884080738,
+                 "type":"WATER",
+                 "visible":true,
+                 "width":16,
+                 "x":616.276815787331,
+                 "y":-1132.62335844478
+                }, 
+                {
+                 "height":116,
+                 "id":1586,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":9.22130811349673,
+                 "type":"WATER",
+                 "visible":true,
+                 "width":16,
+                 "x":565.934313177637,
+                 "y":-1031.34565898884
+                }, 
+                {
+                 "height":116,
+                 "id":1587,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":349.339495901071,
+                 "type":"WATER",
+                 "visible":true,
+                 "width":16,
+                 "x":549.010911837453,
+                 "y":-916.98660102684
+                }, 
+                {
+                 "height":116,
+                 "id":1588,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":331.605893321233,
+                 "type":"WATER",
+                 "visible":true,
+                 "width":16,
+                 "x":572.973243742943,
+                 "y":-802.699307431807
+                }, 
+                {
+                 "height":116,
+                 "id":1589,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":309.571237871554,
+                 "type":"WATER",
+                 "visible":true,
+                 "width":16,
+                 "x":630.792667936669,
+                 "y":-703.296724570253
+                }, 
+                {
+                 "height":116,
+                 "id":1590,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":285.278826213172,
+                 "type":"WATER",
+                 "visible":true,
+                 "width":16,
+                 "x":719.746631249845,
+                 "y":-627.785441598073
+                }, 
+                {
+                 "height":116,
+                 "id":1591,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":47.4195436983887,
+                 "type":"WATER",
+                 "visible":true,
+                 "width":16,
+                 "x":699.830547345649,
+                 "y":-1204.94808640136
+                }, 
+                {
+                 "gid":152,
+                 "height":83.4587408290481,
+                 "id":1592,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/mushroom_02.png"
+                        }],
+                 "rotation":40.2639036172418,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":89.8857431173778,
+                 "x":455.784569835126,
+                 "y":-1189.72438043028
+                }, 
+                {
+                 "gid":153,
+                 "height":56.5602989823973,
+                 "id":1593,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/mushroom_03.png"
+                        }],
+                 "rotation":330.18134358341,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":55.6731248493163,
+                 "x":-35.2687562807968,
+                 "y":-1301.0830188079
+                }, 
+                {
+                 "gid":152,
+                 "height":58.7222,
+                 "id":1594,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/mushroom_02.png"
+                        }],
+                 "rotation":355.263903617242,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":58.149,
+                 "x":418.556196999922,
+                 "y":-1139.58402233401
+                }, 
+                {
+                 "gid":152,
+                 "height":43.7222,
+                 "id":1595,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/mushroom_02.png"
+                        }],
+                 "rotation":355.263903617242,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":43.149,
+                 "x":446.141652315764,
+                 "y":-1198.22855783312
+                }, 
+                {
+                 "gid":152,
+                 "height":40.7222,
+                 "id":1596,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/mushroom_02.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":40.149,
+                 "x":427.759,
+                 "y":-1002.2776
+                }, 
+                {
+                 "gid":152,
+                 "height":91.7222,
+                 "id":1597,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/mushroom_02.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":88.1489999999999,
+                 "x":478.092,
+                 "y":-1060.4446
+                }, 
+                {
+                 "gid":152,
+                 "height":71.7222,
+                 "id":1598,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/mushroom_02.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":72.1489999999999,
+                 "x":408.9255,
+                 "y":-1038.3611
+                }, 
+                {
+                 "gid":153,
+                 "height":39.130681395989,
+                 "id":1599,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/mushroom_03.png"
+                        }],
+                 "rotation":330.18134358341,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":37.4857053498071,
+                 "x":-49.2479609698909,
+                 "y":-1262.5905137807
+                }, 
+                {
+                 "gid":152,
+                 "height":40.7222,
+                 "id":1600,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/mushroom_02.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":40.149,
+                 "x":444.9255,
+                 "y":-1105.3611
+                }, 
+                {
+                 "gid":153,
+                 "height":66.8938022931732,
+                 "id":1601,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/mushroom_03.png"
+                        }],
+                 "rotation":15.1813435834096,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":64.9349314719845,
+                 "x":-32.8083627159187,
+                 "y":-1268.41949287039
+                }, 
+                {
+                 "gid":153,
+                 "height":44.3879930041541,
+                 "id":1604,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/mushroom_03.png"
+                        }],
+                 "rotation":15.1813435834096,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":44.5725400566271,
+                 "x":-43.3385926509218,
+                 "y":-1230.02380567771
+                }, 
+                {
+                 "gid":152,
+                 "height":75.7222,
+                 "id":1607,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/mushroom_02.png"
+                        }],
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":75.1489999999999,
+                 "x":463.9255,
+                 "y":-996.3611
+                }, 
+                {
+                 "gid":93,
+                 "height":342.786099217386,
+                 "id":1608,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/tropical_palm_spreading.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":360.24362688473,
+                 "x":909,
+                 "y":-673.666666666667
+                }, 
+                {
+                 "gid":122,
+                 "height":459.146,
+                 "id":1611,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_03.png"
+                        }],
+                 "rotation":299.461793938372,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":827.814,
+                 "x":891.359969596138,
+                 "y":372.76524345382
+                }, 
+                {
+                 "gid":120,
+                 "height":506.411,
+                 "id":1615,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_01.png"
+                        }],
+                 "rotation":44.0033231768004,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":812.959,
+                 "x":768.349199484059,
+                 "y":-2468.63292591404
+                }, 
+                {
+                 "gid":124,
+                 "height":347,
+                 "id":1613,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_05.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":596,
+                 "x":779.818181818182,
+                 "y":-2195.69696969697
+                }, 
+                {
+                 "gid":123,
+                 "height":388,
+                 "id":1612,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_04.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":609,
+                 "x":644.666666666667,
+                 "y":-2374.66666666667
+                }, 
+                {
+                 "gid":125,
+                 "height":382,
+                 "id":1614,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/tree_canopies\/03_Wide_Trees\/tree_06.png"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":607,
+                 "x":462.319956610222,
+                 "y":-2201.7847801626
+                }, 
+                {
+                 "gid":154,
+                 "height":63.6962144762808,
+                 "id":1619,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/branch_1.png"
+                        }],
+                 "rotation":268.892972541653,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":90.4383099369128,
+                 "x":277.049133448932,
+                 "y":-1510.73792624348
+                }, 
+                {
+                 "gid":155,
+                 "height":90,
+                 "id":1620,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/branch_2.png"
+                        }],
+                 "rotation":23.6273260200346,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":98.3333333333334,
+                 "x":541.419520827671,
+                 "y":-356.977587066029
+                }, 
+                {
+                 "gid":136,
+                 "height":102.467,
+                 "id":1621,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/set1_07.png"
+                        }],
+                 "rotation":46.7014631030026,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":104.289,
+                 "x":468.162883517661,
+                 "y":-2182.5731285474
+                }, 
+                {
+                 "gid":136,
+                 "height":71.8003,
+                 "id":1622,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/set1_07.png"
+                        }],
+                 "rotation":46.7014631030026,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":64.289,
+                 "x":301.015818144469,
+                 "y":-451.182217901336
+                }, 
+                {
+                 "gid":136,
+                 "height":86.467,
+                 "id":1623,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/set1_07.png"
+                        }],
+                 "rotation":46.7014631030026,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":80.289,
+                 "x":403.981275275017,
+                 "y":-439.887142447125
+                }, 
+                {
+                 "gid":134,
+                 "height":166.118,
+                 "id":1624,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/large_04.png"
+                        }],
+                 "rotation":46.7014631030026,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":189.523,
+                 "x":300.056566557279,
+                 "y":-512.584409149259
+                }, 
+                {
+                 "gid":136,
+                 "height":78.9232077038928,
+                 "id":1625,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/set1_07.png"
+                        }],
+                 "rotation":46.7015,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":72.2833021670067,
+                 "x":344.345801967045,
+                 "y":-415.073694140013
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -18343,7 +18957,7 @@
          "y":0
         }],
  "nextlayerid":6,
- "nextobjectid":1476,
+ "nextobjectid":1628,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

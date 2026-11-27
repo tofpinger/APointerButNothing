@@ -92,7 +92,7 @@ public class DLLevelLoader {
 
                     // color set
                     String texturePath = null;
-                    Color displayColor = Color.CORAL;
+                    Color displayColor = Color.CLEAR;
                     Color colorParam = null;
                     float floatParam = 0f;
 
@@ -145,7 +145,7 @@ public class DLLevelLoader {
                     }
 
                     // if no colorParam, take displayColor as colorParam
-                    if (colorParam == null && !displayColor.equals(Color.CORAL)) {
+                    if (colorParam == null && !displayColor.equals(Color.CLEAR)) {
                         colorParam = displayColor;
                     }
 

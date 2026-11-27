@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1558" tileheight="2668" tilecount="98" columns="0">
+<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1477" tileheight="2668" tilecount="134" columns="0">
  <grid orientation="orthogonal" width="1" height="1"/>
  <tile id="0">
   <image source="../textures/dancingline/p1/rock_path_1.png" width="1477" height="455"/>
@@ -11,34 +11,34 @@
   <image source="../textures/dancingline/p1/rock_path_3.png" width="1477" height="440"/>
  </tile>
  <tile id="8">
-  <image source="../textures/dancingline/p1/green_bush_2.png" width="777" height="664"/>
+  <image source="../textures/dancingline/p1/green_bush_2.png" width="542" height="517"/>
  </tile>
  <tile id="9">
-  <image source="../textures/dancingline/p1/green_bush_3.png" width="777" height="664"/>
+  <image source="../textures/dancingline/p1/green_bush_3.png" width="551" height="521"/>
  </tile>
  <tile id="10">
-  <image source="../textures/dancingline/p1/green_bush_4.png" width="777" height="664"/>
+  <image source="../textures/dancingline/p1/green_bush_4.png" width="574" height="534"/>
  </tile>
  <tile id="12">
-  <image source="../textures/dancingline/p1/shards_1.png" width="891" height="1040"/>
+  <image source="../textures/dancingline/p1/shards_1.png" width="160" height="155"/>
  </tile>
  <tile id="13">
-  <image source="../textures/dancingline/p1/shards_2.png" width="808" height="918"/>
+  <image source="../textures/dancingline/p1/shards_2.png" width="167" height="165"/>
  </tile>
  <tile id="14">
-  <image source="../textures/dancingline/p1/shards_3.png" width="795" height="917"/>
+  <image source="../textures/dancingline/p1/shards_3.png" width="166" height="159"/>
  </tile>
  <tile id="15">
-  <image source="../textures/dancingline/p1/lotus_leaf.png" width="454" height="418"/>
+  <image source="../textures/dancingline/p1/lotus_leaf.png" width="182" height="184"/>
  </tile>
  <tile id="16">
-  <image source="../textures/dancingline/p1/pond.png" width="741" height="682"/>
+  <image source="../textures/dancingline/p1/pond.png" width="382" height="381"/>
  </tile>
  <tile id="17">
-  <image source="../textures/dancingline/p1/rubber_duck.png" width="736" height="815"/>
+  <image source="../textures/dancingline/p1/rubber_duck.png" width="408" height="506"/>
  </tile>
  <tile id="18">
-  <image source="../textures/dancingline/p1/broken_wood.png" width="1558" height="338"/>
+  <image source="../textures/dancingline/p1/broken_wood.png" width="210" height="95"/>
  </tile>
  <tile id="19">
   <image source="../textures/dancingline/p1/random_plant_1.png" width="99" height="83"/>
@@ -47,13 +47,13 @@
   <image source="../textures/dancingline/p1/random_plant_2.png" width="911" height="1030"/>
  </tile>
  <tile id="21">
-  <image source="../textures/dancingline/p1/mushroom.png" width="404" height="404"/>
+  <image source="../textures/dancingline/p1/mushroom.png" width="494" height="482"/>
  </tile>
  <tile id="22">
-  <image source="../textures/dancingline/p1/big_rock_1.png" width="528" height="396"/>
+  <image source="../textures/dancingline/p1/big_rock_1.png" width="227" height="231"/>
  </tile>
  <tile id="23">
-  <image source="../textures/dancingline/p1/broken_sign.png" width="843" height="654"/>
+  <image source="../textures/dancingline/p1/broken_sign.png" width="221" height="218"/>
  </tile>
  <tile id="24">
   <image source="../textures/dancingline/p1/tree_1.png" width="949" height="1091"/>
@@ -294,5 +294,113 @@
  </tile>
  <tile id="112">
   <image source="../textures/dancingline/p4/03_Frogs_Turtles_and_Birds/duck_white.png" width="122" height="204"/>
+ </tile>
+ <tile id="119">
+  <image source="../textures/dancingline/p1/tree_canopies/03_Wide_Trees/tree_01.png" width="602" height="375"/>
+ </tile>
+ <tile id="120">
+  <image source="../textures/dancingline/p1/tree_canopies/03_Wide_Trees/tree_02.png" width="585" height="369"/>
+ </tile>
+ <tile id="121">
+  <image source="../textures/dancingline/p1/tree_canopies/03_Wide_Trees/tree_03.png" width="613" height="340"/>
+ </tile>
+ <tile id="122">
+  <image source="../textures/dancingline/p1/tree_canopies/03_Wide_Trees/tree_04.png" width="609" height="388"/>
+ </tile>
+ <tile id="123">
+  <image source="../textures/dancingline/p1/tree_canopies/03_Wide_Trees/tree_05.png" width="596" height="347"/>
+ </tile>
+ <tile id="124">
+  <image source="../textures/dancingline/p1/tree_canopies/03_Wide_Trees/tree_06.png" width="607" height="382"/>
+ </tile>
+ <tile id="125">
+  <image source="../textures/dancingline/p1/tree_canopies/01_Round_Trees/tree_01.png" width="368" height="372"/>
+ </tile>
+ <tile id="126">
+  <image source="../textures/dancingline/p1/tree_canopies/01_Round_Trees/tree_02.png" width="368" height="355"/>
+ </tile>
+ <tile id="127">
+  <image source="../textures/dancingline/p1/tree_canopies/01_Round_Trees/tree_03.png" width="392" height="361"/>
+ </tile>
+ <tile id="128">
+  <image source="../textures/dancingline/p1/tree_canopies/01_Round_Trees/tree_04.png" width="351" height="340"/>
+ </tile>
+ <tile id="129">
+  <image source="../textures/dancingline/p1/tree_canopies/01_Round_Trees/tree_05.png" width="378" height="368"/>
+ </tile>
+ <tile id="130">
+  <image source="../textures/dancingline/p1/tree_canopies/01_Round_Trees/tree_06.png" width="361" height="331"/>
+ </tile>
+ <tile id="131">
+  <image source="../textures/dancingline/p1/tree_canopies/01_Round_Trees/tree_07.png" width="386" height="365"/>
+ </tile>
+ <tile id="132">
+  <image source="../textures/dancingline/p1/tree_canopies/01_Round_Trees/tree_08.png" width="374" height="364"/>
+ </tile>
+ <tile id="133">
+  <image source="../textures/dancingline/p1/foliage/large_04.png" width="603" height="515"/>
+ </tile>
+ <tile id="134">
+  <image source="../textures/dancingline/p1/foliage/large_05.png" width="567" height="494"/>
+ </tile>
+ <tile id="135">
+  <image source="../textures/dancingline/p1/foliage/set1_07.png" width="204" height="192"/>
+ </tile>
+ <tile id="136">
+  <image source="../textures/dancingline/p1/foliage/set1_08.png" width="214" height="187"/>
+ </tile>
+ <tile id="137">
+  <image source="../textures/dancingline/p1/foliage/set2_12.png" width="174" height="182"/>
+ </tile>
+ <tile id="138">
+  <image source="../textures/dancingline/p1/foliage/set2_14.png" width="180" height="181"/>
+ </tile>
+ <tile id="139">
+  <image source="../textures/dancingline/p1/foliage/set3_17.png" width="180" height="166"/>
+ </tile>
+ <tile id="140">
+  <image source="../textures/dancingline/p1/foliage/set4_21.png" width="224" height="194"/>
+ </tile>
+ <tile id="141">
+  <image source="../textures/dancingline/p1/foliage/set5_24.png" width="215" height="201"/>
+ </tile>
+ <tile id="142">
+  <image source="../textures/dancingline/topdown_trees/01_New_Trees/pine_star_deep_green.png" width="1094" height="1119"/>
+ </tile>
+ <tile id="143">
+  <image source="../textures/dancingline/p1/tree_canopies/02_Varied_Green_Trees/tree_01.png" width="359" height="329"/>
+ </tile>
+ <tile id="144">
+  <image source="../textures/dancingline/p1/tree_canopies/02_Varied_Green_Trees/tree_02.png" width="370" height="335"/>
+ </tile>
+ <tile id="145">
+  <image source="../textures/dancingline/p1/tree_canopies/02_Varied_Green_Trees/tree_04.png" width="371" height="332"/>
+ </tile>
+ <tile id="146">
+  <image source="../textures/dancingline/p1/tree_canopies/02_Varied_Green_Trees/tree_05.png" width="291" height="296"/>
+ </tile>
+ <tile id="147">
+  <image source="../textures/dancingline/p1/tree_canopies/02_Varied_Green_Trees/tree_07.png" width="310" height="299"/>
+ </tile>
+ <tile id="148">
+  <image source="../textures/dancingline/p1/tree_canopies/02_Varied_Green_Trees/tree_10.png" width="302" height="317"/>
+ </tile>
+ <tile id="149">
+  <image source="../textures/dancingline/p1/tree_canopies/02_Varied_Green_Trees/tree_11.png" width="293" height="309"/>
+ </tile>
+ <tile id="150">
+  <image source="../textures/dancingline/p1/tree_canopies/02_Varied_Green_Trees/tree_14.png" width="322" height="310"/>
+ </tile>
+ <tile id="151">
+  <image source="../textures/dancingline/p1/mushroom_02.png" width="512" height="481"/>
+ </tile>
+ <tile id="152">
+  <image source="../textures/dancingline/p1/mushroom_03.png" width="446" height="442"/>
+ </tile>
+ <tile id="153">
+  <image source="../textures/dancingline/p1/branch_1.png" width="292" height="178"/>
+ </tile>
+ <tile id="154">
+  <image source="../textures/dancingline/p1/branch_2.png" width="205" height="166"/>
  </tile>
 </tileset>

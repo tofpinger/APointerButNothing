@@ -242,6 +242,7 @@ float lineWidth = 16f;
 
         // Background init
         bgColor = new Color(13/255f, 31/255f, 61/255f, 1f);
+//        bgColor = new Color(163/255f, 30/255f, 135/255f, 1f);
 
         // Ambient overlay init
         setEnvironmentColorInstant(NIGHT_COLOR);
@@ -382,7 +383,7 @@ float lineWidth = 16f;
             }
             if (state == GameState.VICTORY) {
                 camera.position.set(finishPoint, 0);
-                if (headPos.dst(finishPoint) >= 300f) speed = 0f;
+                if (headPos.dst(finishPoint) >= 1000f) speed = 0f;
                 // Score?
             }
         }

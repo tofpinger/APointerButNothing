@@ -11,16 +11,12 @@ import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.ParticleEffect;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.graphics.g3d.particles.ParticleChannels;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.*;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.*;
 import com.badlogic.gdx.utils.viewport.FillViewport;
-import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.tofpinger.apbn.APointerButNothing;
 import space.earlygrey.shapedrawer.ShapeDrawer;
@@ -36,8 +32,8 @@ public class DancingLineScreen extends ScreenAdapter {
 
     // Camera & Viewport decl
     OrthographicCamera camera;
-    private Viewport viewport;
-    private Stage stage;
+    Viewport viewport;
+    Stage stage;
 
     // GameState decl
     public enum GameState {
@@ -61,13 +57,14 @@ float lineWidth = 16f;
     float speed = 200f;
 //    float speed = 100f;     // for quick test
     float angle = 45f;
-    private boolean turnLeft = true;
-    private boolean isPlaying = false;
+    boolean turnLeft = true;
+    boolean isPlaying = false;
     Array<Array<Vector2>> lineSegments = new Array<>();
     Array<Vector2> currentSegment;
     boolean isJumping = false;
     boolean isDrowning = false;
-    float drownTimer = 0f;
+    boolean isFalling = false;
+    float dieTimer = 0f;
 
     // Road decl
     Color roadColor = Color.WHITE;
@@ -83,7 +80,7 @@ float lineWidth = 16f;
     // Triggers decl
     private Vector2 prevHeadPos = new Vector2();
     private Vector2 intersectPoint = new Vector2();
-    private Array<DLTrigger> triggers;
+    Array<DLTrigger> triggers;
     boolean debugTriggers = false;
 
     // Finish point decl
@@ -125,6 +122,8 @@ float lineWidth = 16f;
     private String deathSoundPath = "audio/die_sound.wav";
     Sound waterSplashSound;
     private String waterSplashSoundPath = "audio/water_splash_sound.wav";
+    Sound skyFallSound;
+    private String skyFallSoundPath = "audio/sky_fall_sound.wav";
 
     // Recorder decl
     private boolean isRecorderOn = false;
@@ -286,6 +285,7 @@ float lineWidth = 16f;
         bgm.setVolume(1.0f);
         deathSound = game.assets.get(deathSoundPath, Sound.class);
         waterSplashSound = game.assets.get(waterSplashSoundPath, Sound.class);
+        skyFallSound = game.assets.get(skyFallSoundPath, Sound.class);
 
         // camera set
         camera.position.set(headPos.x, headPos.y, 0);
@@ -351,7 +351,9 @@ float lineWidth = 16f;
 
         DLFog.updateFog(this, delta);
 
-        DLSkin.update(this, delta);
+        if (state == GameState.PLAYING) DLTrigger.updateMovingTriggers(this, delta);
+
+        DLSkin.updateSkin(this, delta);
 
         oceanStateTime += delta;
 
@@ -371,13 +373,14 @@ float lineWidth = 16f;
             if (state == GameState.PLAYING) {
                 camera.position.set(headPos.x, headPos.y, 0); // stick camera to headPos
 
-                if (isDrowning) {
-                    drownTimer -= delta;
-                    if (drownTimer <= 0f) {
+                if (isDrowning || isFalling) {
+                    dieTimer -= delta;
+                    if (dieTimer <= 0f) {
                         state = GameState.GAME_OVER;
                         speed = 0f;
                         if (bgm != null) bgm.stop();
-                        if (waterSplashSound != null) waterSplashSound.play(1f);
+                        if (isDrowning && waterSplashSound != null) waterSplashSound.play(1f);
+                        else if (isFalling && skyFallSound != null) skyFallSound.play(1f);
                     }
                 } else checkCollisions();
             }
@@ -451,12 +454,14 @@ float lineWidth = 16f;
                     if (trig.texturePath != null) {
                         Texture tex = game.assets.get(trig.texturePath, Texture.class);
                         float bobY = trig.hasRipples ? MathUtils.sin(oceanStateTime * 2.5f + trig.ripplePhase) * 3f : 0f;
+                        float originX = trig.useCenterOrigin ? trig.width / 2f : 0f;
+                        float originY = trig.useCenterOrigin ? trig.height / 2f : 0f;
 
                         game.batch.setColor(0.04f, 0.12f, 0.16f, 0.28f);
                         game.batch.draw(
                             tex,
                             trig.x + trig.shadowOffsetX, trig.y + trig.shadowOffsetY + bobY,
-                            0f, 0f,
+                            originX, originY,
                             trig.width, trig.height,
                             1f, 1f,
                             trig.rotation,
@@ -559,6 +564,7 @@ float lineWidth = 16f;
         game.assets.load(musicPath, Music.class);
         game.assets.load(deathSoundPath, Sound.class);
         game.assets.load(waterSplashSoundPath, Sound.class);
+        game.assets.load(skyFallSoundPath, Sound.class);
 
         // Load skin textures
         for (DLSkin.Type skinType : DLSkin.Type.values()) {

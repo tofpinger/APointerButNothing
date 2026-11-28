@@ -6,7 +6,6 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Polygon;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ObjectMap;
 
 public class DLTrigger {
 
@@ -21,6 +20,8 @@ public class DLTrigger {
 
         START_PARTICLE,
         STOP_PARTICLE,
+        START_ANIMATION,
+        STOP_ANIMATION,
         START_JUMP,
         STOP_JUMP,
         START_OCEAN,
@@ -34,6 +35,7 @@ public class DLTrigger {
 
         START_POS,
         WATER,
+        SKY,
         U_TURN
     }
 
@@ -65,6 +67,19 @@ public class DLTrigger {
     public float bottomAlpha = 0.50f;
     public float topAlpha = 0.92f;
     public float fogRadius = 240f;
+
+    // For animation
+    public String animName = "";
+    public boolean isAnimating = false;
+    public float startRotation;
+    // (move)
+    public float moveSpeed = 0f;
+    public float moveDistance = 0f;
+    public float startX, startY;
+    public float targetRotation;
+    public boolean isTurning = false;
+    public boolean turnClockwise = true; // true: turn right, false: turn left
+    public boolean useCenterOrigin = false;
 
     public static final Color SOLID_WATER_SHADOW = Color.valueOf("5CA979");
 
@@ -176,6 +191,16 @@ public class DLTrigger {
                 trig.triggered = true;
                 break;
 
+            case START_ANIMATION:
+                DLTrigger.startAnimation(screen, trig.animName);
+                trig.triggered = true;
+                break;
+
+            case STOP_ANIMATION:
+                DLTrigger.stopAnimation(screen, trig.animName);
+                trig.triggered = true;
+                break;
+
             case START_JUMP:
                 DLTrigger.startJump(screen);
                 trig.triggered = true;
@@ -214,6 +239,11 @@ public class DLTrigger {
                 trig.triggered = true;
                 break;
 
+            case SKY:
+                DLTrigger.triggerSky(screen, trig.floatParam);
+                trig.triggered = true;
+                break;
+
             case U_TURN:
                 screen.angle += 180f;
                 screen.addWaypoint(new Vector2(screen.headPos));
@@ -236,6 +266,28 @@ public class DLTrigger {
         String key = (particleName == null || particleName.isEmpty()) ? "fireflies" : particleName;
         DLParticle p = screen.particles.get(key);
         if (p != null) p.stop();
+    }
+
+    public static void startAnimation(DancingLineScreen screen, String animName) {
+        if (animName == null || animName.isEmpty()) return;
+
+        for (int i = 0, n = screen.triggers.size; i < n; i++) {
+            DLTrigger trig = screen.triggers.get(i);
+            if (trig.moveSpeed > 0f && animName.equals(trig.animName)) {
+                trig.isAnimating = true;
+            }
+        }
+    }
+
+    public static void stopAnimation(DancingLineScreen screen, String animName) {
+        if (animName == null || animName.isEmpty()) return;
+
+        for (int i = 0, n = screen.triggers.size; i < n; i++) {
+            DLTrigger trig = screen.triggers.get(i);
+            if (trig.moveSpeed > 0f && animName.equals(trig.animName)) {
+                trig.isAnimating = false;
+            }
+        }
     }
 
     public static void startJump(DancingLineScreen screen) {
@@ -264,7 +316,16 @@ public class DLTrigger {
         if (screen.isDrowning) return;
         startJump(screen);
         screen.isDrowning = true;
-        screen.drownTimer = delaySeconds > 0 ? delaySeconds : 0.1f;
+        screen.dieTimer = delaySeconds > 0 ? delaySeconds : 0.1f;
+
+        DLSkin.onPivotEvent(screen);
+    }
+
+    public static void triggerSky(DancingLineScreen screen, float delaySeconds) {
+        if (screen.isFalling) return;
+        startJump(screen);
+        screen.isFalling = true;
+        screen.dieTimer = delaySeconds > 0 ? delaySeconds : 0.1f;
 
         DLSkin.onPivotEvent(screen);
     }
@@ -277,9 +338,11 @@ public class DLTrigger {
         if (trig.texturePath != null) {
             Texture tex = screen.game.assets.get(trig.texturePath, Texture.class);
             float bobY = trig.hasRipples ? MathUtils.sin(screen.oceanStateTime * 2.5f + trig.ripplePhase) * 3f : 0f;
+            float originX = trig.useCenterOrigin ? trig.width / 2f : 0f;
+            float originY = trig.useCenterOrigin ? trig.height / 2f : 0f;
 
             screen.game.batch.setColor(Color.WHITE);
-            screen.game.batch.draw(tex, trig.x, trig.y + bobY, 0f, 0f, trig.width, trig.height,
+            screen.game.batch.draw(tex, trig.x, trig.y + bobY, originX, originY, trig.width, trig.height,
                 1f, 1f, trig.rotation, 0, 0, tex.getWidth(), tex.getHeight(),
                 false, false);
 
@@ -302,5 +365,47 @@ public class DLTrigger {
                 }
             }
         }
+    }
+
+    public static void updateMovingTriggers(DancingLineScreen screen, float delta) {
+        for (int i = 0, n = screen.triggers.size; i < n; i++) {
+            DLTrigger trig = screen.triggers.get(i);
+            if (trig.moveSpeed <= 0f || !trig.isAnimating) continue;
+
+            float currentSpeed = trig.isTurning ? 0.65f*trig.moveSpeed : trig.moveSpeed;
+
+            float moveRad = (trig.rotation + 90f) * MathUtils.degreesToRadians;
+            trig.x += MathUtils.cos(moveRad) * currentSpeed * delta;
+            trig.y += MathUtils.sin(moveRad) * currentSpeed * delta;
+
+            if (trig.isTurning) {
+                float turnStep = 120f * delta;
+                if (trig.turnClockwise) {
+                    trig.rotation -= turnStep;
+                    if (trig.rotation <= trig.targetRotation) finishTurn(trig);
+                } else {
+                    trig.rotation += turnStep;
+                    if (trig.rotation <= trig.targetRotation) finishTurn(trig);
+                }
+            } else if (trig.moveDistance > 0f) {
+                if (Vector2.dst(trig.startX, trig.startY, trig.x, trig.y) >= trig.moveDistance) {
+                    trig.isTurning = true;
+                    trig.targetRotation = trig.turnClockwise ? (trig.rotation-180f) : (trig.rotation+180f);
+                }
+            }
+
+            // updateSkin hitbox pos with obj
+            if (trig.bounds != null) {
+                trig.bounds.setPosition(trig.x, trig.y);
+                trig.bounds.setRotation(trig.rotation);
+            }
+        }
+    }
+
+    private static void finishTurn(DLTrigger trig) {
+        trig.rotation = (trig.targetRotation % 360f + 360f) % 360f; // normalize rotation to [0, 360)
+        trig.isTurning = false;
+        trig.startX = trig.x;
+        trig.startY = trig.y;
     }
 }

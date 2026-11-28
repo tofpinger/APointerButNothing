@@ -60,7 +60,7 @@ public class DLSkin {
     private static final float RING_DURATION = 0.75f;
     private static final float RING_THICKNESS = 5f;
 
-    public static void update(DancingLineScreen screen, float delta) {
+    public static void updateSkin(DancingLineScreen screen, float delta) {
         for (int i = screen.pulseRings.size - 1; i >= 0; i--) {
             PulseRing ring = screen.pulseRings.get(i);
             ring.update(delta);
@@ -108,7 +108,7 @@ public class DLSkin {
         }
 
         // Draw small squares at waypoints (do not draw if drowned)
-        if (!(screen.isDrowning && screen.state == DancingLineScreen.GameState.GAME_OVER)) {
+        if (!((screen.isDrowning || screen.isFalling) && screen.state == DancingLineScreen.GameState.GAME_OVER)) {
             screen.drawer.setColor(screen.lineColor);
             screen.drawer.filledRectangle(
                 screen.headPos.x - screen.halfWidth, screen.headPos.y - screen.halfWidth,
@@ -133,7 +133,7 @@ public class DLSkin {
         }
 
         // Draw Poynting (arrow head)
-        if (!(screen.isDrowning && screen.state == DancingLineScreen.GameState.GAME_OVER)) {
+        if (!((screen.isDrowning || screen.isFalling) && screen.state == DancingLineScreen.GameState.GAME_OVER)) {
             Texture headTex = screen.game.assets.get(screen.currentSkin.headTexturePath, Texture.class);
             float size = screen.currentSkin.headSize;
             float halfSize = size/2f;
@@ -156,10 +156,10 @@ public class DLSkin {
         float accumulatedDist = 0f;
         screen.drawer.setColor(screen.lineColor);
 
-        if (!screen.isJumping && !screen.isDrowning && screen.currentSegment != null && screen.currentSegment.size > 0) {
+        if (!screen.isJumping && !screen.isDrowning && !screen.isFalling && screen.currentSegment != null && screen.currentSegment.size > 0) {
             accumulatedDist = drawPoyntingEdgeReverse(screen, screen.currentSegment.peek(), screen.headPos, accumulatedDist);
             if (accumulatedDist >= MAX_TRAIL_LENGTH) return;
-        } else if ((screen.isJumping || screen.isDrowning) && screen.currentSegment != null && screen.currentSegment.size > 0) {
+        } else if ((screen.isJumping || screen.isDrowning || screen.isFalling) && screen.currentSegment != null && screen.currentSegment.size > 0) {
             accumulatedDist += screen.headPos.dst(screen.currentSegment.peek());
             if (accumulatedDist >= MAX_TRAIL_LENGTH) return;
         }
@@ -176,7 +176,7 @@ public class DLSkin {
                 }
             }
 
-            boolean isCompletedSegment = (s < screen.lineSegments.size - 1) || screen.isJumping || screen.isDrowning;
+            boolean isCompletedSegment = (s < screen.lineSegments.size - 1) || screen.isJumping || screen.isDrowning || screen.isFalling;
             if (isCompletedSegment) {
                 float tipScale = getTrailScale(accumulatedDist);
                 if (tipScale > 0f) {

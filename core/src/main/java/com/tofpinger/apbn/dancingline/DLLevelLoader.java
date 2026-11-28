@@ -112,6 +112,13 @@ public class DLLevelLoader {
                     float topAlpha = 0.92f;
                     float fogRadius = 240f;
 
+                    // animation init
+                    String animName = "";
+                    // (move)
+                    float moveSpeed = 0f;
+                    float moveDistance = 0f;
+                    boolean turnClockwise = true;
+
                     if (obj.has("properties")) {
                         for (JsonValue prop : obj.get("properties")) {
                             String propName = prop.getString("name", "");
@@ -140,6 +147,14 @@ public class DLLevelLoader {
                                 topAlpha = prop.getFloat("value", 0.92f);
                             } else if ("fogRadius".equals(propName)) {
                                 fogRadius = prop.getFloat("value", 240f);
+                            } else if ("moveSpeed".equals(propName)) {
+                                moveSpeed = prop.getFloat("value", 0f);
+                            } else if ("moveDistance".equals(propName)) {
+                                moveDistance = prop.getFloat("value", 0f);
+                            } else if ("turnClockwise".equals(propName)) {
+                                turnClockwise = prop.getBoolean("value", true);
+                            } else if ("anim".equals(propName) || "animName".equals(propName)) {
+                                animName = prop.getString("value", "");
                             }
                         }
                     }
@@ -160,6 +175,24 @@ public class DLLevelLoader {
                         float yGame = mapHeight - objY;
 
                         trig = new DLTrigger(type, texturePath, xGame, yGame, width, height, -rotation);
+
+                        // if this trig has animation move
+                        if (moveSpeed > 0f) {
+                            trig.moveSpeed = moveSpeed;
+                            trig.moveDistance = moveDistance;
+                            trig.turnClockwise = turnClockwise;
+                            trig.isAnimating = (animName == null || animName.isEmpty());
+
+                            float rad = trig.rotation * MathUtils.degreesToRadians;
+                            float cx = trig.x + (width / 2f) * MathUtils.cos(rad) - (height / 2f) * MathUtils.sin(rad);
+                            float cy = trig.y + (width / 2f) * MathUtils.sin(rad) + (height / 2f) * MathUtils.cos(rad);
+
+                            trig.x = cx - width / 2f;
+                            trig.y = cy - height / 2f;
+                            trig.startX = trig.x;
+                            trig.startY = trig.y;
+                            trig.useCenterOrigin = true;
+                        }
 
                         if (type != DLTrigger.Type.DECORATION) {
                             float halfW = width / 2f;
@@ -216,6 +249,7 @@ public class DLLevelLoader {
                     trig.bottomAlpha = bottomAlpha;
                     trig.topAlpha = topAlpha;
                     trig.fogRadius = fogRadius;
+                    trig.animName = animName;
 
                     result.triggers.add(trig);
                 }

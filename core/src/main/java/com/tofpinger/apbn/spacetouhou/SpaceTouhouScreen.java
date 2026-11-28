@@ -226,11 +226,11 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         if (state == GameState.RUNNING) {
             stageTime += delta;
 
-            // background update
+            // background updateSkin
             bgScrollY += bgScrollSpeed * delta;
             if (bgScrollY >= bgTile.getHeight()) bgScrollY %= bgTile.getHeight();
 
-            // player update
+            // player updateSkin
             player.update(delta);
 
             updateWaveTest(delta);

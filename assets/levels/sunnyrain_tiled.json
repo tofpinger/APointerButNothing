@@ -3506,6 +3506,24 @@
                  "y":-4182.844
                 }, 
                 {
+                 "height":963.900000000001,
+                 "id":1741,
+                 "name":"p2_terrain",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff2d9d36"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":2173.69366666667,
+                 "x":-366.5135,
+                 "y":-5173.28333333333
+                }, 
+                {
                  "height":377.688,
                  "id":351,
                  "name":"p2_wall",
@@ -3756,7 +3774,8 @@
                  "width":97.7256624784595,
                  "x":935.0435,
                  "y":-4863.612
-                }, 
+                },
+            
                 {
                  "height":266.016890143242,
                  "id":366,
@@ -3774,8 +3793,7 @@
                  "width":426.530346470559,
                  "x":629.783599999998,
                  "y":-5173.53
-                },
-            
+                }, 
                 {
                  "gid":26,
                  "height":64,
@@ -4416,7 +4434,7 @@
                  "y":-5168.88665
                 }, 
                 {
-                 "height":1848.66666666667,
+                 "height":1876.66666666667,
                  "id":431,
                  "name":"p2_river",
                  "opacity":1,
@@ -4431,7 +4449,7 @@
                  "visible":true,
                  "width":628,
                  "x":1186,
-                 "y":-5144.66666666667
+                 "y":-5172.66666666667
                 }, 
                 {
                  "height":1225.797,
@@ -5715,7 +5733,8 @@
                  "width":56.098,
                  "x":1124.23033333333,
                  "y":-7901.8325
-                }, 
+                },
+            
                 {
                  "gid":45,
                  "height":75.3005997275604,
@@ -5739,8 +5758,7 @@
                  "width":76.8505456037744,
                  "x":1059.53757521555,
                  "y":-7886.98789623286
-                },
-            
+                }, 
                 {
                  "gid":40,
                  "height":164.451,
@@ -8096,7 +8114,8 @@
                  "width":37.6152,
                  "x":853.721583333333,
                  "y":-8046.268
-                }, 
+                },
+            
                 {
                  "height":354.481678843825,
                  "id":644,
@@ -8108,8 +8127,7 @@
                  "width":18.8315,
                  "x":808.113583333334,
                  "y":-8032.56466666667
-                },
-            
+                }, 
                 {
                  "height":156.754767634412,
                  "id":645,
@@ -9499,6 +9517,54 @@
                  "y":-12774.5918333333
                 }, 
                 {
+                 "gid":72,
+                 "height":1086.42,
+                 "id":785,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/stylized_top_down_manta_ray.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":1195.31,
+                 "x":294.345,
+                 "y":-12883.21
+                }, 
+                {
+                 "gid":72,
+                 "height":1086.41569285879,
+                 "id":784,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/stylized_top_down_manta_ray.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":1195.31013716152,
+                 "x":446.000000000002,
+                 "y":-12262.3333333333
+                }, 
+                {
                  "height":506.059,
                  "id":725,
                  "name":"p5_wall_v1",
@@ -9515,24 +9581,6 @@
                  "width":264.825128572525,
                  "x":506.059333333333,
                  "y":-12657.3628333333
-                }, 
-                {
-                 "height":506.059,
-                 "id":726,
-                 "name":"p5_wall_v1",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"color",
-                         "type":"color",
-                         "value":"#ff0d2946"
-                        }],
-                 "rotation":45,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":376.548,
-                 "x":1049.726,
-                 "y":-12984.0295
                 }, 
                 {
                  "height":506.059,
@@ -9571,23 +9619,22 @@
                  "y":-13174.8628333333
                 }, 
                 {
-                 "gid":54,
-                 "height":43.3296626093836,
-                 "id":732,
-                 "name":"",
+                 "height":506.059,
+                 "id":726,
+                 "name":"p5_wall_v1",
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p5\/05_Coral_and_Anemones\/anemone_blue.png"
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff0d2946"
                         }],
-                 "rotation":0,
-                 "type":"DECORATION",
+                 "rotation":45,
+                 "type":"OBSTACLE",
                  "visible":true,
-                 "width":50.9313578040124,
-                 "x":815.031768416194,
-                 "y":-12764.4003340574
+                 "width":376.548,
+                 "x":1049.726,
+                 "y":-12984.0295
                 }, 
                 {
                  "gid":59,
@@ -9872,7 +9919,8 @@
                  "width":57.7729,
                  "x":820.24375,
                  "y":-12052.37995
-                }, 
+                },
+            
                 {
                  "gid":59,
                  "height":53.592,
@@ -9910,8 +9958,7 @@
                  "width":55.8725,
                  "x":625.15375,
                  "y":-12103.57995
-                },
-            
+                }, 
                 {
                  "gid":61,
                  "height":37.2483,
@@ -10187,18 +10234,6 @@
                 }, 
                 {
                  "height":40,
-                 "id":779,
-                 "name":"stop_jump",
-                 "opacity":1,
-                 "rotation":135,
-                 "type":"STOP_JUMP",
-                 "visible":true,
-                 "width":200.665,
-                 "x":691.6675,
-                 "y":-13004.6666666667
-                }, 
-                {
-                 "height":40,
                  "id":780,
                  "name":"start_jump",
                  "opacity":1,
@@ -10210,64 +10245,23 @@
                  "y":-13516.8333333333
                 }, 
                 {
-                 "height":40,
-                 "id":781,
-                 "name":"stop_jump",
-                 "opacity":1,
-                 "rotation":135,
-                 "type":"STOP_JUMP",
-                 "visible":true,
-                 "width":200.665,
-                 "x":543.5015,
-                 "y":-13633.5
-                }, 
-                {
-                 "gid":72,
-                 "height":1086.41569285879,
-                 "id":784,
+                 "gid":54,
+                 "height":43.3296626093836,
+                 "id":732,
                  "name":"",
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"hasRipples",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
                          "name":"texture",
                          "type":"string",
-                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/stylized_top_down_manta_ray.png"
+                         "value":"textures\/dancingline\/p5\/05_Coral_and_Anemones\/anemone_blue.png"
                         }],
-                 "rotation":315,
+                 "rotation":0,
                  "type":"DECORATION",
                  "visible":true,
-                 "width":1195.31013716152,
-                 "x":446.000000000002,
-                 "y":-12262.3333333333
-                }, 
-                {
-                 "gid":72,
-                 "height":1086.42,
-                 "id":785,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"hasRipples",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/stylized_top_down_manta_ray.png"
-                        }],
-                 "rotation":315,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":1195.31,
-                 "x":294.345,
-                 "y":-12883.21
+                 "width":50.9313578040124,
+                 "x":815.031768416194,
+                 "y":-12764.4003340574
                 }, 
                 {
                  "gid":72,
@@ -10352,6 +10346,18 @@
                  "width":56.9350631110653,
                  "x":611.779666666663,
                  "y":-13009.4797783333
+                }, 
+                {
+                 "height":40,
+                 "id":779,
+                 "name":"stop_jump",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"STOP_JUMP",
+                 "visible":true,
+                 "width":200.665,
+                 "x":687.6675,
+                 "y":-13009.1666666667
                 }, 
                 {
                  "height":4.29289,
@@ -10606,6 +10612,18 @@
                  "y":-13639.2631116667
                 }, 
                 {
+                 "height":40,
+                 "id":781,
+                 "name":"stop_jump",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"STOP_JUMP",
+                 "visible":true,
+                 "width":200.665,
+                 "x":517.5015,
+                 "y":-13635.5
+                }, 
+                {
                  "height":4.29289,
                  "id":806,
                  "name":"p5_wall_v2",
@@ -10842,8 +10860,8 @@
                  "type":"STOP_JUMP",
                  "visible":true,
                  "width":200.665,
-                 "x":420.5845,
-                 "y":-14197.35
+                 "x":416.5845,
+                 "y":-14200.35
                 }, 
                 {
                  "height":4.29289,
@@ -11702,7 +11720,8 @@
                  "width":123,
                  "x":2129.21212121212,
                  "y":-16824.1515151515
-                }, 
+                },
+            
                 {
                  "gid":86,
                  "height":107.833666666666,
@@ -11721,8 +11740,7 @@
                  "width":106.5,
                  "x":2154.04545454545,
                  "y":-16759.1516818182
-                },
-            
+                }, 
                 {
                  "gid":83,
                  "height":150,
@@ -12434,8 +12452,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":205.667,
-                 "x":46.4998333333333,
-                 "y":-3521.33316666667
+                 "x":38.4998333333333,
+                 "y":-3547.33316666667
                 }, 
                 {
                  "gid":75,
@@ -12691,8 +12709,8 @@
                  "type":"WATER",
                  "visible":true,
                  "width":18.8315,
-                 "x":1220.58425,
-                 "y":-5117.8475
+                 "x":1188.58425,
+                 "y":-5192.51416666667
                 }, 
                 {
                  "gid":73,
@@ -12855,21 +12873,46 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"animName",
+                         "type":"string",
+                         "value":"duck_mallard"
+                        }, 
+                        {
                          "name":"castShadow",
                          "type":"bool",
                          "value":true
                         }, 
                         {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"moveDistance",
+                         "type":"float",
+                         "value":200
+                        }, 
+                        {
+                         "name":"moveSpeed",
+                         "type":"float",
+                         "value":30
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/duck_mallard.png"
+                        }, 
+                        {
+                         "name":"turnClockwise",
+                         "type":"bool",
+                         "value":true
                         }],
-                 "rotation":28.2278065392353,
+                 "rotation":45,
                  "type":"DECORATION",
                  "visible":true,
                  "width":121,
-                 "x":933.138976692246,
-                 "y":-4166.04753239661
+                 "x":916.138976692246,
+                 "y":-4278.04753239661
                 }, 
                 {
                  "gid":111,
@@ -12879,14 +12922,39 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"animName",
+                         "type":"string",
+                         "value":"duck_brown"
+                        }, 
+                        {
                          "name":"castShadow",
                          "type":"bool",
                          "value":true
                         }, 
                         {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"moveDistance",
+                         "type":"float",
+                         "value":1000
+                        }, 
+                        {
+                         "name":"moveSpeed",
+                         "type":"float",
+                         "value":60
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/duck_brown.png"
+                        }, 
+                        {
+                         "name":"turnClockwise",
+                         "type":"bool",
+                         "value":true
                         }],
                  "rotation":0,
                  "type":"DECORATION",
@@ -12903,21 +12971,46 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"animName",
+                         "type":"string",
+                         "value":"duck_white"
+                        }, 
+                        {
                          "name":"castShadow",
                          "type":"bool",
                          "value":true
                         }, 
                         {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"moveDistance",
+                         "type":"float",
+                         "value":200
+                        }, 
+                        {
+                         "name":"moveSpeed",
+                         "type":"float",
+                         "value":45
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/p4\/03_Frogs_Turtles_and_Birds\/duck_white.png"
+                        }, 
+                        {
+                         "name":"turnClockwise",
+                         "type":"bool",
+                         "value":true
                         }],
                  "rotation":0,
                  "type":"DECORATION",
                  "visible":true,
                  "width":122,
-                 "x":1216.33333333333,
-                 "y":-4579
+                 "x":1201.33333333333,
+                 "y":-4635
                 }, 
                 {
                  "height":10,
@@ -13584,7 +13677,8 @@
                  "width":114.572,
                  "x":605.527341897229,
                  "y":-15807.9377964427
-                }, 
+                },
+            
                 {
                  "height":10,
                  "id":1287,
@@ -13602,8 +13696,7 @@
                  "width":122.239,
                  "x":518.857341897229,
                  "y":-15894.8377964427
-                },
-            
+                }, 
                 {
                  "height":10,
                  "id":1288,
@@ -15385,7 +15478,8 @@
                  "width":123.234,
                  "x":479.885909090909,
                  "y":-16354.2958333333
-                }, 
+                },
+            
                 {
                  "height":10,
                  "id":1387,
@@ -15403,8 +15497,7 @@
                  "width":126.433,
                  "x":390.050909090909,
                  "y":-16444.3958333333
-                },
-            
+                }, 
                 {
                  "height":10,
                  "id":1388,
@@ -17184,7 +17277,8 @@
                  "width":812.95907879319,
                  "x":-519.260943093917,
                  "y":34.9576699021313
-                }, 
+                },
+            
                 {
                  "gid":121,
                  "height":498.309,
@@ -17203,8 +17297,7 @@
                  "width":790.002,
                  "x":451.757247168692,
                  "y":174.03147431386
-                },
-            
+                }, 
                 {
                  "gid":122,
                  "height":459.146323570905,
@@ -17430,8 +17523,27 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":104.289353227665,
-                 "x":425,
-                 "y":-625.97167107784
+                 "x":434.333333333333,
+                 "y":-655.305004411174
+                }, 
+                {
+                 "gid":134,
+                 "height":166.118,
+                 "id":1628,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/large_04.png"
+                        }],
+                 "rotation":46.7015,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":189.523,
+                 "x":288.571833333333,
+                 "y":-731.725666666667
                 }, 
                 {
                  "gid":136,
@@ -17449,8 +17561,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":64.289,
-                 "x":440.188833333333,
-                 "y":-501.2335
+                 "x":436.188833333333,
+                 "y":-522.566833333334
                 }, 
                 {
                  "gid":136,
@@ -17468,8 +17580,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":80.289,
-                 "x":537.522166666667,
-                 "y":-549.2335
+                 "x":533.522166666667,
+                 "y":-570.566833333334
                 }, 
                 {
                  "gid":134,
@@ -17487,8 +17599,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":189.523203160947,
-                 "x":404.534408423061,
-                 "y":-514.350025227211
+                 "x":400.534408423061,
+                 "y":-535.683358560545
                 }, 
                 {
                  "gid":138,
@@ -18170,7 +18282,7 @@
                 }, 
                 {
                  "gid":136,
-                 "height":102.467,
+                 "height":85.6438427753195,
                  "id":1621,
                  "name":"",
                  "opacity":1,
@@ -18183,7 +18295,7 @@
                  "rotation":46.7014631030026,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":104.289,
+                 "width":85.6884252509855,
                  "x":468.162883517661,
                  "y":-2182.5731285474
                 }, 
@@ -18203,8 +18315,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":64.289,
-                 "x":301.015818144469,
-                 "y":-451.182217901336
+                 "x":305.015818144469,
+                 "y":-491.51555123467
                 }, 
                 {
                  "gid":136,
@@ -18222,27 +18334,8 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":80.289,
-                 "x":403.981275275017,
-                 "y":-439.887142447125
-                }, 
-                {
-                 "gid":134,
-                 "height":166.118,
-                 "id":1624,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/foliage\/large_04.png"
-                        }],
-                 "rotation":46.7014631030026,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":189.523,
-                 "x":300.056566557279,
-                 "y":-512.584409149259
+                 "x":394.981275275017,
+                 "y":-457.220475780459
                 }, 
                 {
                  "gid":136,
@@ -18260,8 +18353,1009 @@
                  "type":"OBSTACLE",
                  "visible":true,
                  "width":72.2833021670067,
-                 "x":344.345801967045,
-                 "y":-415.073694140013
+                 "x":330.345801967045,
+                 "y":-456.407027473347
+                }, 
+                {
+                 "gid":134,
+                 "height":166.118,
+                 "id":1624,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p1\/foliage\/large_04.png"
+                        }],
+                 "rotation":46.7014631030026,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":189.523,
+                 "x":296.056566557279,
+                 "y":-533.917742482593
+                }, 
+                {
+                 "height":28,
+                 "id":1629,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"animName",
+                         "type":"string",
+                         "value":"duck_brown"
+                        }],
+                 "rotation":0,
+                 "type":"START_ANIMATION",
+                 "visible":true,
+                 "width":186,
+                 "x":748,
+                 "y":-2675
+                }, 
+                {
+                 "height":28,
+                 "id":1630,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"animName",
+                         "type":"string",
+                         "value":"duck_mallard"
+                        }],
+                 "rotation":0,
+                 "type":"START_ANIMATION",
+                 "visible":true,
+                 "width":186,
+                 "x":585,
+                 "y":-3454
+                }, 
+                {
+                 "height":28,
+                 "id":1631,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"animName",
+                         "type":"string",
+                         "value":"duck_white"
+                        }],
+                 "rotation":0,
+                 "type":"START_ANIMATION",
+                 "visible":true,
+                 "width":186,
+                 "x":347,
+                 "y":-4293
+                }, 
+                {
+                 "height":40,
+                 "id":1632,
+                 "name":"stop_jump",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"STOP_JUMP",
+                 "visible":true,
+                 "width":200.665,
+                 "x":461.000833333333,
+                 "y":-15530.6666666667
+                }, 
+                {
+                 "height":40,
+                 "id":1633,
+                 "name":"start_jump",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"START_JUMP",
+                 "visible":true,
+                 "width":200.665,
+                 "x":333.000833333333,
+                 "y":-15410.6666666667
+                }, 
+                {
+                 "height":10,
+                 "id":1668,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":174.735265008873,
+                 "x":643.611666666667,
+                 "y":-15499.2166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1669,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":119.957,
+                 "x":558.061666666667,
+                 "y":-15584.2166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1670,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":119.286,
+                 "x":642.700666666667,
+                 "y":-15654.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1671,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":121.082,
+                 "x":556.166666666667,
+                 "y":-15740.7166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1672,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":114.572,
+                 "x":637.017666666667,
+                 "y":-15807.6166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1673,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":122.239,
+                 "x":550.339666666667,
+                 "y":-15894.5166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1674,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":223.466,
+                 "x":708.707666666667,
+                 "y":-16038.3166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1675,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":342.856,
+                 "x":465.540666666667,
+                 "y":-16281.4166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1676,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":123.234,
+                 "x":553.582666666667,
+                 "y":-16354.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1677,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":126.433,
+                 "x":463.758666666667,
+                 "y":-16444.2166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1678,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":126.239,
+                 "x":553.418666666667,
+                 "y":-16519.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1679,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":220.242,
+                 "x":396.943666666667,
+                 "y":-16675.7166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1680,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":548.735,
+                 "x":785.654666666667,
+                 "y":-17049.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1681,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":124.311,
+                 "x":697.190666666667,
+                 "y":-17137.3166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1682,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":239.729,
+                 "x":868.125666666667,
+                 "y":-17292.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1683,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":219.181,
+                 "x":712.754666666667,
+                 "y":-17448.0166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1684,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":237.136,
+                 "x":881.098666666667,
+                 "y":-17601.2166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1685,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":222.893,
+                 "x":722.929666666667,
+                 "y":-17759.4166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1686,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":122.585,
+                 "x":809.849666666667,
+                 "y":-17831.7166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1687,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":764.130666666667,
+                 "y":-17877.3166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1688,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":813.200666666667,
+                 "y":-17912.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1689,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":766.917666666667,
+                 "y":-17958.5166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1690,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":815.988666666667,
+                 "y":-17993.4166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1691,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":769.917666666667,
+                 "y":-18039.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1692,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":818.988666666667,
+                 "y":-18074.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1693,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":113.999,
+                 "x":737.645666666667,
+                 "y":-18155.3166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1694,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":786.844666666667,
+                 "y":-18189.6166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1695,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":740.561666666667,
+                 "y":-18235.9166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1696,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":789.632666666667,
+                 "y":-18270.9166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1697,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":743.561666666667,
+                 "y":-18316.6166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1698,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":792.632666666667,
+                 "y":-18351.6166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1699,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":746.895666666667,
+                 "y":-18397.2166666667
+                }, 
+                {
+                 "height":14.25,
+                 "id":1700,
+                 "name":"p6_sky_right",
+                 "opacity":1,
+                 "rotation":90,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":352.196,
+                 "x":754.188666666667,
+                 "y":-18742.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1701,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":93.8893896932107,
+                 "x":524.611666666666,
+                 "y":-15499.2166666667
+                },
+            
+                {
+                 "height":10,
+                 "id":1702,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":119.957,
+                 "x":439.061666666666,
+                 "y":-15584.2166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1703,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":119.286,
+                 "x":523.700666666667,
+                 "y":-15654.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1704,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":121.082,
+                 "x":437.166666666667,
+                 "y":-15740.7166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1705,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":114.572,
+                 "x":518.017666666667,
+                 "y":-15807.6166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1706,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":122.239,
+                 "x":431.339666666667,
+                 "y":-15894.5166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1707,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":223.466,
+                 "x":589.707666666666,
+                 "y":-16038.3166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1708,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":342.856,
+                 "x":346.540666666667,
+                 "y":-16281.4166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1709,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":123.234,
+                 "x":434.582666666666,
+                 "y":-16354.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1710,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":126.433,
+                 "x":344.758666666667,
+                 "y":-16444.2166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1711,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":126.239,
+                 "x":434.418666666666,
+                 "y":-16519.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1712,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":220.242,
+                 "x":277.943666666667,
+                 "y":-16675.7166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1713,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":548.735,
+                 "x":666.654666666666,
+                 "y":-17049.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1714,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":124.311,
+                 "x":578.190666666667,
+                 "y":-17137.3166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1715,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":239.729,
+                 "x":749.125666666666,
+                 "y":-17292.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1716,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":219.181,
+                 "x":593.754666666666,
+                 "y":-17448.0166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1717,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":237.136,
+                 "x":762.098666666666,
+                 "y":-17601.2166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1718,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":222.893,
+                 "x":603.929666666666,
+                 "y":-17759.4166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1719,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":122.585,
+                 "x":690.849666666666,
+                 "y":-17831.7166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1720,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":645.130666666666,
+                 "y":-17877.3166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1721,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":694.200666666667,
+                 "y":-17912.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1722,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":647.917666666666,
+                 "y":-17958.5166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1723,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":696.988666666667,
+                 "y":-17993.4166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1724,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":650.917666666666,
+                 "y":-18039.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1725,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":699.988666666667,
+                 "y":-18074.1166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1726,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":113.999,
+                 "x":618.645666666666,
+                 "y":-18155.3166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1727,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":667.844666666667,
+                 "y":-18189.6166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1728,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":621.561666666666,
+                 "y":-18235.9166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1729,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":670.632666666667,
+                 "y":-18270.9166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1730,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":624.561666666666,
+                 "y":-18316.6166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1731,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":69.0806,
+                 "x":673.632666666667,
+                 "y":-18351.6166666667
+                }, 
+                {
+                 "height":10,
+                 "id":1732,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":45,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":64.0297,
+                 "x":627.895666666666,
+                 "y":-18397.2166666667
+                }, 
+                {
+                 "height":14.25,
+                 "id":1733,
+                 "name":"p6_sky_left",
+                 "opacity":1,
+                 "rotation":90,
+                 "type":"SKY",
+                 "visible":true,
+                 "width":352.196,
+                 "x":635.188666666666,
+                 "y":-18742.1166666667
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1735,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-22.8335,
+                 "y":-2632.6665
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1736,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-94.8335,
+                 "y":-3304.6665
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1737,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-238.8335,
+                 "y":-3908.6665
+                }, 
+                {
+                 "height":28,
+                 "id":1738,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"animName",
+                         "type":"string",
+                         "value":"duck_mallard"
+                        }],
+                 "rotation":0,
+                 "type":"STOP_ANIMATION",
+                 "visible":true,
+                 "width":186,
+                 "x":292.333333333333,
+                 "y":-5316.66666666667
+                }, 
+                {
+                 "height":28,
+                 "id":1739,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"animName",
+                         "type":"string",
+                         "value":"duck_white"
+                        }],
+                 "rotation":0,
+                 "type":"STOP_ANIMATION",
+                 "visible":true,
+                 "width":186,
+                 "x":313.666666666667,
+                 "y":-5316.66666666667
+                }, 
+                {
+                 "height":28,
+                 "id":1740,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"animName",
+                         "type":"string",
+                         "value":"duck_brown"
+                        }],
+                 "rotation":0,
+                 "type":"STOP_ANIMATION",
+                 "visible":true,
+                 "width":186,
+                 "x":336.333333333333,
+                 "y":-5316.66666666667
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -18957,7 +20051,7 @@
          "y":0
         }],
  "nextlayerid":6,
- "nextobjectid":1628,
+ "nextobjectid":1742,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

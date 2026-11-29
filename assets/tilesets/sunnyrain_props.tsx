@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1477" tileheight="2668" tilecount="134" columns="0">
+<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1477" tileheight="2668" tilecount="151" columns="0">
  <grid orientation="orthogonal" width="1" height="1"/>
  <tile id="0">
   <image source="../textures/dancingline/p1/rock_path_1.png" width="1477" height="455"/>
@@ -402,5 +402,56 @@
  </tile>
  <tile id="154">
   <image source="../textures/dancingline/p1/branch_2.png" width="205" height="166"/>
+ </tile>
+ <tile id="155">
+  <image source="../textures/dancingline/p4/04_Individual_Fish/koi_blue.png" width="548" height="576"/>
+ </tile>
+ <tile id="156">
+  <image source="../textures/dancingline/p4/04_Individual_Fish/koi_bronze.png" width="583" height="600"/>
+ </tile>
+ <tile id="157">
+  <image source="../textures/dancingline/p4/04_Individual_Fish/koi_coral.png" width="532" height="550"/>
+ </tile>
+ <tile id="158">
+  <image source="../textures/dancingline/p4/04_Individual_Fish/koi_gold.png" width="763" height="782"/>
+ </tile>
+ <tile id="159">
+  <image source="../textures/dancingline/p4/04_Individual_Fish/koi_olive.png" width="611" height="631"/>
+ </tile>
+ <tile id="160">
+  <image source="../textures/dancingline/p4/04_Individual_Fish/koi_orange_white.png" width="539" height="791"/>
+ </tile>
+ <tile id="161">
+  <image source="../textures/dancingline/p4/04_Individual_Fish/koi_tricolor.png" width="773" height="828"/>
+ </tile>
+ <tile id="162">
+  <image source="../textures/dancingline/p4/04_Individual_Fish/koi_white.png" width="897" height="894"/>
+ </tile>
+ <tile id="163">
+  <image source="../textures/dancingline/rocks/05_Spires_Arches_Ledges/R01_0201_triangular_rock_spire.png" width="224" height="256"/>
+ </tile>
+ <tile id="164">
+  <image source="../textures/dancingline/rocks/05_Spires_Arches_Ledges/R01_0202_three_standing_pillars.png" width="219" height="244"/>
+ </tile>
+ <tile id="165">
+  <image source="../textures/dancingline/rocks/05_Spires_Arches_Ledges/R01_0403_three_tall_stone_columns.png" width="235" height="236"/>
+ </tile>
+ <tile id="166">
+  <image source="../textures/dancingline/rocks/05_Spires_Arches_Ledges/R02_0303_four_rock_spire_group.png" width="281" height="270"/>
+ </tile>
+ <tile id="167">
+  <image source="../textures/dancingline/rocks/05_Spires_Arches_Ledges/R01_0305_sharp_three_stone_spires.png" width="287" height="245"/>
+ </tile>
+ <tile id="168">
+  <image source="../textures/dancingline/rocks/04_Large_Clusters/R01_0105_five_stone_pile.png" width="313" height="281"/>
+ </tile>
+ <tile id="169">
+  <image source="../textures/dancingline/rocks/04_Large_Clusters/R01_0405_seven_stone_heap.png" width="313" height="215"/>
+ </tile>
+ <tile id="170">
+  <image source="../textures/dancingline/rocks/04_Large_Clusters/R02_0105_five_pebble_boulders.png" width="272" height="278"/>
+ </tile>
+ <tile id="171">
+  <image source="../textures/dancingline/rocks/04_Large_Clusters/R02_0201_many_stone_wide_heap.png" width="336" height="313"/>
  </tile>
 </tileset>

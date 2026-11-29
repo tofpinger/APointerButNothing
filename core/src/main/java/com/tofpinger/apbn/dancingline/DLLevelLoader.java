@@ -106,6 +106,8 @@ public class DLLevelLoader {
                     boolean castShadow = false;
                     float shadowOffsetX = 32f;
                     float shadowOffsetY = -40f;
+                    boolean isWaterSurface = false;
+                    boolean shadowUnderWater = false;
 
                     // fog init
                     float bottomAlpha = 0.50f;
@@ -155,6 +157,10 @@ public class DLLevelLoader {
                                 turnClockwise = prop.getBoolean("value", true);
                             } else if ("anim".equals(propName) || "animName".equals(propName)) {
                                 animName = prop.getString("value", "");
+                            } else if ("isWaterSurface".equals(propName)) {
+                                isWaterSurface = prop.getBoolean("value", false);
+                            } else if ("shadowUnderWater".equals(propName)) {
+                                shadowUnderWater = prop.getBoolean("value", false);
                             }
                         }
                     }
@@ -171,10 +177,21 @@ public class DLLevelLoader {
                         float height = obj.getFloat("height", 30f);
                         float rotation = obj.getFloat("rotation", 0f);
 
+                        // parse gid to get flip
+                        boolean flipX = false;
+                        boolean flipY = false;
+                        if (obj.has("gid")) {
+                            long rawGid = obj.getLong("gid", 0L);
+                            flipX = (rawGid & 0x80000000L) != 0;
+                            flipY = (rawGid & 0x40000000L) != 0;
+                        }
+
                         float xGame = objX;
                         float yGame = mapHeight - objY;
 
                         trig = new DLTrigger(type, texturePath, xGame, yGame, width, height, -rotation);
+                        trig.flipX = flipX;
+                        trig.flipY = flipY;
 
                         // if this trig has animation move
                         if (moveSpeed > 0f) {
@@ -242,10 +259,15 @@ public class DLLevelLoader {
                     trig.colorParam = colorParam;
                     trig.floatParam = floatParam;
                     trig.hasRipples = hasRipples;
+
                     trig.particleName = particleName;
+
                     trig.castShadow = castShadow;
                     trig.shadowOffsetX = shadowOffsetX;
                     trig.shadowOffsetY = shadowOffsetY;
+                    trig.isWaterSurface = isWaterSurface;
+                    trig.shadowUnderWater = shadowUnderWater;
+
                     trig.bottomAlpha = bottomAlpha;
                     trig.topAlpha = topAlpha;
                     trig.fogRadius = fogRadius;

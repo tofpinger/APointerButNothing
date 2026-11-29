@@ -137,7 +137,7 @@ float lineWidth = 16f;
     boolean debugRendered = false;
 
     // Debug with startPos
-    private final boolean enableStartPos = false;
+    private final boolean enableStartPos = true;
     private float startMusicTime = 0f;
 
     // Constructor
@@ -435,71 +435,45 @@ float lineWidth = 16f;
         // Draw triggers (obstacles and finish)
         int i = 0;
         while (i < triggers.size) {
-            if (triggers.get(i).castShadow && triggers.get(i).type != DLTrigger.Type.FINISH) {
+            DLTrigger curr = triggers.get(i);
+
+            // Nếu là tấm phủ mặt nước: vẽ bóng của lá sen & cầu XUỐNG DƯỚI trước khi vẽ mặt nước
+            if (curr.isWaterSurface) {
+                for (int k = i + 1; k < triggers.size; k++) {
+                    DLTrigger surfaceObj = triggers.get(k);
+                    if (surfaceObj.castShadow && surfaceObj.shadowUnderWater && surfaceObj.type != DLTrigger.Type.FINISH) {
+                        DLTrigger.drawTriggerShadow(this, surfaceObj);
+                    }
+                }
+                DLTrigger.drawSingleTrigger(this, curr);
+                i++;
+                continue;
+            }
+
+            // Các vật thể đổ bóng thông thường (không phải bóng chìm dưới nước)
+            if (curr.castShadow && !curr.shadowUnderWater && curr.type != DLTrigger.Type.FINISH) {
                 int groupEnd = i;
                 while (groupEnd < triggers.size) {
                     DLTrigger next = triggers.get(groupEnd);
                     boolean isDrawn = next.texturePath != null
                         || next.type == DLTrigger.Type.OBSTACLE
                         || next.type == DLTrigger.Type.DECORATION;
-                    if (isDrawn && (!next.castShadow || next.type == DLTrigger.Type.FINISH)) {
+                    if (isDrawn && (!next.castShadow || next.shadowUnderWater || next.type == DLTrigger.Type.FINISH)) {
                         break;
                     }
                     groupEnd++;
                 }
 
-                // 1. Vẽ bóng của nhóm liền kề (tránh bóng đoạn cầu sau đè lên mặt cầu đoạn trước)
                 for (int j = i; j < groupEnd; j++) {
-                    DLTrigger trig = triggers.get(j);
-                    if (trig.texturePath != null) {
-                        Texture tex = game.assets.get(trig.texturePath, Texture.class);
-                        float bobY = trig.hasRipples ? MathUtils.sin(oceanStateTime * 2.5f + trig.ripplePhase) * 3f : 0f;
-                        float originX = trig.useCenterOrigin ? trig.width / 2f : 0f;
-                        float originY = trig.useCenterOrigin ? trig.height / 2f : 0f;
-
-                        game.batch.setColor(0.04f, 0.12f, 0.16f, 0.28f);
-                        game.batch.draw(
-                            tex,
-                            trig.x + trig.shadowOffsetX, trig.y + trig.shadowOffsetY + bobY,
-                            originX, originY,
-                            trig.width, trig.height,
-                            1f, 1f,
-                            trig.rotation,
-                            0, 0, tex.getWidth(), tex.getHeight(),
-                            false, false
-                        );
-                    } else if (trig.bounds != null) {
-                        if (trig.type != DLTrigger.Type.OBSTACLE && trig.type != DLTrigger.Type.DECORATION && !debugTriggers) {
-                            continue;
-                        }
-                        drawer.setColor(DLTrigger.SOLID_WATER_SHADOW);
-                        Polygon p = trig.bounds;
-                        if (trig.width > 0 && trig.height > 0) {
-                            drawer.filledRectangle(
-                                p.getX() + trig.shadowOffsetX, p.getY() + trig.shadowOffsetY,
-                                trig.width, trig.height,
-                                p.getRotation() * MathUtils.degreesToRadians
-                            );
-                        } else {
-                            p.translate(trig.shadowOffsetX, trig.shadowOffsetY);
-                            float[] verts = p.getTransformedVertices();
-                            if (verts.length == 6) {
-                                drawer.filledTriangle(verts[0], verts[1], verts[2], verts[3], verts[4], verts[5]);
-                            }
-                            p.translate(-trig.shadowOffsetX, -trig.shadowOffsetY);
-                        }
-                    }
+                    DLTrigger.drawTriggerShadow(this, triggers.get(j));
                 }
-                game.batch.setColor(Color.WHITE);
-
-                // 2. Vẽ vật thể chính của nhóm
                 for (int j = i; j < groupEnd; j++) {
                     DLTrigger.drawSingleTrigger(this, triggers.get(j));
                 }
 
                 i = groupEnd;
             } else {
-                DLTrigger.drawSingleTrigger(this, triggers.get(i));
+                DLTrigger.drawSingleTrigger(this, curr);
                 i++;
             }
         }

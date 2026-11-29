@@ -52,6 +52,8 @@ public class DLTrigger {
     public float width = 0;
     public float height = 0;
     public float rotation;
+    public boolean flipX = false;
+    public boolean flipY = false;
 
     public boolean hasRipples = false;
     public float ripplePhase = com.badlogic.gdx.math.MathUtils.random(0f, 10f);
@@ -62,6 +64,8 @@ public class DLTrigger {
     public boolean castShadow = false;
     public float shadowOffsetX = 32f;
     public float shadowOffsetY = -40f;
+    public boolean isWaterSurface = false;
+    public boolean shadowUnderWater = false;
 
     // For fog
     public float bottomAlpha = 0.50f;
@@ -341,10 +345,15 @@ public class DLTrigger {
             float originX = trig.useCenterOrigin ? trig.width / 2f : 0f;
             float originY = trig.useCenterOrigin ? trig.height / 2f : 0f;
 
+            boolean isSwimmingUnderwater = trig.moveSpeed > 0f && !trig.hasRipples;
+            float swimWiggle = (isSwimmingUnderwater && trig.isAnimating)
+                ? MathUtils.sin(screen.oceanStateTime * 4f + trig.ripplePhase) * 1.5f
+                : 0f;
+
             screen.game.batch.setColor(Color.WHITE);
             screen.game.batch.draw(tex, trig.x, trig.y + bobY, originX, originY, trig.width, trig.height,
-                1f, 1f, trig.rotation, 0, 0, tex.getWidth(), tex.getHeight(),
-                false, false);
+                1f, 1f, trig.rotation + swimWiggle, 0, 0, tex.getWidth(), tex.getHeight(),
+                trig.flipX, trig.flipY);
 
         } else if (trig.bounds != null) {
             if (trig.type != DLTrigger.Type.OBSTACLE && trig.type != DLTrigger.Type.DECORATION && !screen.debugTriggers) {
@@ -363,6 +372,48 @@ public class DLTrigger {
                 if (verts.length == 6) {
                     screen.drawer.filledTriangle(verts[0], verts[1], verts[2], verts[3], verts[4], verts[5]);
                 }
+            }
+        }
+    }
+
+    public static void drawTriggerShadow(DancingLineScreen screen, DLTrigger trig) {
+        if (trig.texturePath != null) {
+            Texture tex = screen.game.assets.get(trig.texturePath, Texture.class);
+            float bobY = trig.hasRipples ? MathUtils.sin(screen.oceanStateTime * 2.5f + trig.ripplePhase) * 3f : 0f;
+            float originX = trig.useCenterOrigin ? trig.width / 2f : 0f;
+            float originY = trig.useCenterOrigin ? trig.height / 2f : 0f;
+
+            screen.game.batch.setColor(0.04f, 0.12f, 0.16f, 0.28f);
+            screen.game.batch.draw(
+                tex,
+                trig.x + trig.shadowOffsetX, trig.y + trig.shadowOffsetY + bobY,
+                originX, originY,
+                trig.width, trig.height,
+                1f, 1f,
+                trig.rotation,
+                0, 0, tex.getWidth(), tex.getHeight(),
+                trig.flipX, trig.flipY
+            );
+            screen.game.batch.setColor(Color.WHITE);
+        } else if (trig.bounds != null) {
+            if (trig.type != Type.OBSTACLE && trig.type != Type.DECORATION && !screen.debugTriggers) {
+                return;
+            }
+            screen.drawer.setColor(SOLID_WATER_SHADOW);
+            Polygon p = trig.bounds;
+            if (trig.width > 0 && trig.height > 0) {
+                screen.drawer.filledRectangle(
+                    p.getX() + trig.shadowOffsetX, p.getY() + trig.shadowOffsetY,
+                    trig.width, trig.height,
+                    p.getRotation() * MathUtils.degreesToRadians
+                );
+            } else {
+                p.translate(trig.shadowOffsetX, trig.shadowOffsetY);
+                float[] verts = p.getTransformedVertices();
+                if (verts.length == 6) {
+                    screen.drawer.filledTriangle(verts[0], verts[1], verts[2], verts[3], verts[4], verts[5]);
+                }
+                p.translate(-trig.shadowOffsetX, -trig.shadowOffsetY);
             }
         }
     }

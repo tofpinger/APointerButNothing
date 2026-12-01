@@ -1,4 +1,4 @@
-Flame
+BIrds
 - Delay -
 active: false
 - Duration - 
@@ -6,7 +6,7 @@ lowMin: 3000.0
 lowMax: 3000.0
 - Count - 
 min: 0
-max: 9
+max: 7
 - Emission - 
 lowMin: 0.0
 lowMax: 0.0
@@ -14,14 +14,14 @@ highMin: 1.0
 highMax: 1.0
 relative: false
 scalingCount: 1
-scaling0: 1.0
+scaling0: 0.7966102
 timelineCount: 1
 timeline0: 0.0
 - Life - 
 lowMin: 0.0
 lowMax: 0.0
-highMin: 4200.0
-highMax: 5000.0
+highMin: 9500.0
+highMax: 11500.0
 relative: false
 scalingCount: 2
 scaling0: 1.0
@@ -46,8 +46,8 @@ timelineCount: 1
 timeline0: 0.0
 - Y Offset - 
 active: true
-lowMin: -430.0
-lowMax: -430.0
+lowMin: -520.0
+lowMax: -520.0
 highMin: 0.0
 highMax: 0.0
 relative: false
@@ -93,8 +93,8 @@ active: false
 active: true
 lowMin: 0.0
 lowMax: 0.0
-highMin: 240.0
-highMax: 300.0
+highMin: 290.0
+highMax: 360.0
 relative: false
 scalingCount: 1
 scaling0: 1.0

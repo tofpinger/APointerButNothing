@@ -6,12 +6,12 @@ lowMin: 3000.0
 lowMax: 3000.0
 - Count - 
 min: 0
-max: 35
+max: 15
 - Emission - 
-lowMin: 2.0
-lowMax: 2.0
-highMin: 3.0
-highMax: 3.0
+lowMin: 1.0
+lowMax: 1.0
+highMin: 1.0
+highMax: 1.0
 relative: false
 scalingCount: 1
 scaling0: 1.0
@@ -45,7 +45,16 @@ scaling0: 1.0
 timelineCount: 1
 timeline0: 0.0
 - Y Offset - 
-active: false
+active: true
+lowMin: 200.0
+lowMax: 250.0
+highMin: 0.0
+highMax: 0.0
+relative: false
+scalingCount: 1
+scaling0: 1.0
+timelineCount: 1
+timeline0: 0.0
 - Spawn Shape - 
 shape: square
 - Spawn Width - 
@@ -61,8 +70,8 @@ timeline0: 0.0
 - Spawn Height - 
 lowMin: 0.0
 lowMax: 0.0
-highMin: 700.0
-highMax: 700.0
+highMin: 900.0
+highMax: 900.0
 relative: false
 scalingCount: 1
 scaling0: 1.0
@@ -126,8 +135,8 @@ highMin: 1.0
 highMax: 1.0
 relative: false
 scalingCount: 2
-scaling0: 0.79888237
-scaling1: 0.7988825
+scaling0: 0.6536311
+scaling1: 0.65363145
 timelineCount: 2
 timeline0: 0.0
 timeline1: 1.0
@@ -158,12 +167,12 @@ lowMin: 3000.0
 lowMax: 3000.0
 - Count - 
 min: 0
-max: 35
+max: 15
 - Emission - 
-lowMin: 2.0
-lowMax: 2.0
-highMin: 3.0
-highMax: 3.0
+lowMin: 1.0
+lowMax: 1.0
+highMin: 1.0
+highMax: 1.0
 relative: false
 scalingCount: 1
 scaling0: 1.0
@@ -197,7 +206,16 @@ scaling0: 1.0
 timelineCount: 1
 timeline0: 0.0
 - Y Offset - 
-active: false
+active: true
+lowMin: 200.0
+lowMax: 250.0
+highMin: 0.0
+highMax: 0.0
+relative: false
+scalingCount: 1
+scaling0: 1.0
+timelineCount: 1
+timeline0: 0.0
 - Spawn Shape - 
 shape: square
 - Spawn Width - 
@@ -213,8 +231,8 @@ timeline0: 0.0
 - Spawn Height - 
 lowMin: 0.0
 lowMax: 0.0
-highMin: 700.0
-highMax: 700.0
+highMin: 900.0
+highMax: 900.0
 relative: false
 scalingCount: 1
 scaling0: 1.0
@@ -278,8 +296,8 @@ highMin: 1.0
 highMax: 1.0
 relative: false
 scalingCount: 2
-scaling0: 0.79888237
-scaling1: 0.7988825
+scaling0: 0.547486
+scaling1: 0.5474859
 timelineCount: 2
 timeline0: 0.0
 timeline1: 1.0

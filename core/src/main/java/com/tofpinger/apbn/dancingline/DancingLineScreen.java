@@ -89,7 +89,7 @@ float lineWidth = 16f;
     // Ambient color overlay decl
     public static final Color DAY_COLOR = new Color(1f, 1f, 1f, 0f);
     public static final Color SUNSET_COLOR = new Color(0.95f, 0.45f, 0.2f, 0.35f);
-    public static final Color NIGHT_COLOR = new Color(0.06f, 0.09f, 0.22f, 0.70f);
+    public static final Color NIGHT_COLOR = new Color(0.06f, 0.09f, 0.22f, 0.65f);
     public static final Color CYBER_COLOR = new Color(0.4f, 0.05f, 0.6f, 0.50f);
 
     private final Color currentColor = new Color(DAY_COLOR);
@@ -97,10 +97,13 @@ float lineWidth = 16f;
     private float colorTransitionSpeed = 1.2f;
 
     // Ocean background decl
-    private Animation<TextureRegion> oceanAnimation;
+    Animation<TextureRegion> oceanAnimation;
     float oceanStateTime = 0f;
     private float oceanScale = 2.0f;
     boolean isOceanActive = false;
+
+    // Caustics decl
+    Animation<TextureRegion> causticsAnimation;
 
     // Particle effect decl
     final ObjectMap<String, DLParticle> particles;
@@ -254,6 +257,17 @@ float lineWidth = 16f;
             oceanFrames.add(new TextureRegion(frameTex));
         }
         oceanAnimation = new Animation<>(0.08f, oceanFrames, Animation.PlayMode.LOOP);
+
+        // Caustics init
+        Array<TextureRegion> caustFrames = new Array<>(16);
+        for (int i = 1; i <= 16; i++) {
+            String path = String.format("textures/dancingline/caustics/caust_%03d.png", i);
+            Texture tex = game.assets.get(path, Texture.class);
+            tex.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
+            tex.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+            caustFrames.add(new TextureRegion(tex));
+        }
+        causticsAnimation = new Animation<>(0.07f, caustFrames, Animation.PlayMode.LOOP); // .07f s/frame = 14.3 fps
 
         // Particle effect init
         particles = new ObjectMap<>();
@@ -560,6 +574,12 @@ float lineWidth = 16f;
         for (int i = 1; i <= 21; i++) {
             String oceanFramePath = String.format("textures/dancingline/ocean/ocean%02d.png", i);
             game.assets.load(oceanFramePath, Texture.class);
+        }
+
+        // Load caustics
+        for (int i = 1; i <= 16; i++) {
+            String causticsFramePath = String.format("textures/dancingline/caustics/caust_%03d.png", i);
+            game.assets.load(causticsFramePath, Texture.class);
         }
 
         // Load particle effects

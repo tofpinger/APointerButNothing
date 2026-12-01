@@ -121,6 +121,11 @@ public class DLLevelLoader {
                     float moveDistance = 0f;
                     boolean turnClockwise = true;
 
+                    // caustics init
+                    boolean isCaustics = false;
+                    float causticsSize = 360f;
+                    float causticsAlpha = 0.25f;
+
                     if (obj.has("properties")) {
                         for (JsonValue prop : obj.get("properties")) {
                             String propName = prop.getString("name", "");
@@ -161,6 +166,12 @@ public class DLLevelLoader {
                                 isWaterSurface = prop.getBoolean("value", false);
                             } else if ("shadowUnderWater".equals(propName)) {
                                 shadowUnderWater = prop.getBoolean("value", false);
+                            } else if ("isCaustics".equals(propName)) {
+                                isCaustics = prop.getBoolean("value", false);
+                            } else if ("causticsSize".equals(propName)) {
+                                causticsSize = prop.getFloat("value", 360f);
+                            } else if ("causticsAlpha".equals(propName)) {
+                                causticsAlpha = prop.getFloat("value", 0.25f);
                             }
                         }
                     }
@@ -272,6 +283,10 @@ public class DLLevelLoader {
                     trig.topAlpha = topAlpha;
                     trig.fogRadius = fogRadius;
                     trig.animName = animName;
+
+                    trig.isCaustics = isCaustics;
+                    trig.causticsSize = causticsSize;
+                    trig.causticsAlpha = causticsAlpha;
 
                     result.triggers.add(trig);
                 }

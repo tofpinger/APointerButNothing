@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1477" tileheight="2668" tilecount="151" columns="0">
+<tileset version="1.10" tiledversion="1.12.2" name="sunnyrain_props" tilewidth="1477" tileheight="2668" tilecount="155" columns="0">
  <grid orientation="orthogonal" width="1" height="1"/>
  <tile id="0">
   <image source="../textures/dancingline/p1/rock_path_1.png" width="1477" height="455"/>
@@ -453,5 +453,17 @@
  </tile>
  <tile id="171">
   <image source="../textures/dancingline/rocks/04_Large_Clusters/R02_0201_many_stone_wide_heap.png" width="336" height="313"/>
+ </tile>
+ <tile id="172">
+  <image source="../textures/dancingline/p5/01_Manta_Rays/manta_ray_in_green_minimalism.png" width="1254" height="1254"/>
+ </tile>
+ <tile id="173">
+  <image source="../textures/dancingline/p5/01_Manta_Rays/minimalist_teal_manta_ray_vector.png" width="1254" height="1254"/>
+ </tile>
+ <tile id="174">
+  <image source="../textures/dancingline/p5/01_Manta_Rays/spotted_eagle_ray_game_asset.png" width="1254" height="1254"/>
+ </tile>
+ <tile id="175">
+  <image source="../textures/dancingline/p5/01_Manta_Rays/top_down_navy_manta_ray.png" width="1254" height="1254"/>
  </tile>
 </tileset>

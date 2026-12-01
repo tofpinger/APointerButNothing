@@ -1,7 +1,9 @@
 package com.tofpinger.apbn.dancingline;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Polygon;
 import com.badlogic.gdx.math.Vector2;
@@ -84,6 +86,11 @@ public class DLTrigger {
     public boolean isTurning = false;
     public boolean turnClockwise = true; // true: turn right, false: turn left
     public boolean useCenterOrigin = false;
+
+    // For caustics
+    public boolean isCaustics = false;
+    public float causticsSize = 360f;
+    public float causticsAlpha = 0.25f;
 
     public static final Color SOLID_WATER_SHADOW = Color.valueOf("5CA979");
 
@@ -339,9 +346,9 @@ public class DLTrigger {
             return;
         }
 
-        if (trig.texturePath != null) {
+        if (trig.texturePath != null) { // tile obj
             Texture tex = screen.game.assets.get(trig.texturePath, Texture.class);
-            float bobY = trig.hasRipples ? MathUtils.sin(screen.oceanStateTime * 2.5f + trig.ripplePhase) * 3f : 0f;
+            float bobY = trig.hasRipples ? MathUtils.sin(screen.oceanStateTime * 2.5f + trig.ripplePhase) * 4.5f : 0f;
             float originX = trig.useCenterOrigin ? trig.width / 2f : 0f;
             float originY = trig.useCenterOrigin ? trig.height / 2f : 0f;
 
@@ -355,7 +362,7 @@ public class DLTrigger {
                 1f, 1f, trig.rotation + swimWiggle, 0, 0, tex.getWidth(), tex.getHeight(),
                 trig.flipX, trig.flipY);
 
-        } else if (trig.bounds != null) {
+        } else if (trig.bounds != null) { // any polygons
             if (trig.type != DLTrigger.Type.OBSTACLE && trig.type != DLTrigger.Type.DECORATION && !screen.debugTriggers) {
                 return;
             }
@@ -367,6 +374,40 @@ public class DLTrigger {
                 screen.drawer.filledRectangle(p.getX(), p.getY(),
                     trig.width, trig.height,
                     p.getRotation() * MathUtils.degreesToRadians);
+
+                // 1. Vẽ màu nền đáy biển bình thường bằng ShapeDrawer
+                screen.drawer.setColor(trig.displayColor);
+                screen.drawer.filledRectangle(
+                    trig.bounds.getX(), trig.bounds.getY(),
+                    trig.width, trig.height,
+                    trig.bounds.getRotation() * MathUtils.degreesToRadians
+                );
+
+                // 2. Nếu có bật isCaustics, phủ thêm lớp vân tụ quang hòa trộn Additive lên trên
+                if (trig.isCaustics && screen.causticsAnimation != null) {
+                    TextureRegion currentFrame = screen.causticsAnimation.getKeyFrame(screen.oceanStateTime, true);
+                    Texture caustTex = currentFrame.getTexture();
+
+                    int srcW = Math.max(1, Math.round((trig.width / trig.causticsSize) * caustTex.getWidth()));
+                    int srcH = Math.max(1, Math.round((trig.height / trig.causticsSize) * caustTex.getHeight()));
+
+                    screen.game.batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
+                    screen.game.batch.setColor(0.65f, 0.90f, 1f, trig.causticsAlpha);
+
+                    screen.game.batch.draw(
+                        caustTex,
+                        trig.bounds.getX(), trig.bounds.getY(),
+                        trig.width / 2f, trig.height / 2f,
+                        trig.width, trig.height,
+                        1f, 1f,
+                        trig.bounds.getRotation(),
+                        0, 0, srcW, srcH,
+                        false, false
+                    );
+
+                    screen.game.batch.setColor(Color.WHITE);
+                    screen.game.batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+                }
             } else { // polygon/triangle
                 float[] verts = p.getTransformedVertices();
                 if (verts.length == 6) {

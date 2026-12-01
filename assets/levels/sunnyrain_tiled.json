@@ -8,6 +8,314 @@
          "name":"ObstacleLayer",
          "objects":[
                 {
+                 "height":4945.51515151515,
+                 "id":1877,
+                 "name":"p5_bottom_layer",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"causticsAlpha",
+                         "type":"float",
+                         "value":0.28
+                        }, 
+                        {
+                         "name":"causticsSize",
+                         "type":"float",
+                         "value":420
+                        }, 
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff3b9ac9"
+                        }, 
+                        {
+                         "name":"isCaustics",
+                         "type":"bool",
+                         "value":true
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":3340,
+                 "x":-1068,
+                 "y":-15346
+                }, 
+                {
+                 "gid":173,
+                 "height":915.711040243767,
+                 "id":1867,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/manta_ray_in_green_minimalism.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":915.711040243767,
+                 "x":-111.906036276633,
+                 "y":-13008.3191337671
+                }, 
+                {
+                 "gid":174,
+                 "height":915.711040243767,
+                 "id":1868,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/minimalist_teal_manta_ray_vector.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":915.711040243767,
+                 "x":65.8569804170489,
+                 "y":-13560.950603404
+                }, 
+                {
+                 "gid":176,
+                 "height":915.711040243767,
+                 "id":1870,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/top_down_navy_manta_ray.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":915.711040243767,
+                 "x":538.999774944857,
+                 "y":-13757.6237093015
+                }, 
+                {
+                 "gid":176,
+                 "height":915.708212235677,
+                 "id":1871,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/top_down_navy_manta_ray.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":915.708212235677,
+                 "x":1191.30294604731,
+                 "y":-14239.9359756076
+                }, 
+                {
+                 "gid":173,
+                 "height":915.708212235677,
+                 "id":1872,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/manta_ray_in_green_minimalism.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":915.708212235677,
+                 "x":902.048794506633,
+                 "y":-13108.6546408209
+                }, 
+                {
+                 "gid":175,
+                 "height":915.708212235677,
+                 "id":1873,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/spotted_eagle_ray_game_asset.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":915.708212235677,
+                 "x":163.095525956284,
+                 "y":-14078.1210362843
+                }, 
+                {
+                 "gid":174,
+                 "height":915.708212235677,
+                 "id":1874,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/minimalist_teal_manta_ray_vector.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":915.708212235677,
+                 "x":645.582789463839,
+                 "y":-14367.1389749624
+                }, 
+                {
+                 "gid":174,
+                 "height":915.708212235677,
+                 "id":1875,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/minimalist_teal_manta_ray_vector.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":915.708212235677,
+                 "x":1018.04594076675,
+                 "y":-13676.9648271102
+                }, 
+                {
+                 "gid":175,
+                 "height":915.708212235677,
+                 "id":1876,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"hasRipples",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/p5\/01_Manta_Rays\/spotted_eagle_ray_game_asset.png"
+                        }],
+                 "rotation":315,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":915.708212235677,
+                 "x":-29.305244815656,
+                 "y":-12487.1111125939
+                }, 
+                {
+                 "height":4944.52,
+                 "id":1878,
+                 "name":"p5_terrain_2",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#96155b8a"
+                        }, 
+                        {
+                         "name":"isWaterSurface",
+                         "type":"bool",
+                         "value":true
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":3340,
+                 "x":-1066.9696969697,
+                 "y":-15342.456969697
+                }, 
+                {
+                 "height":1914.05787878788,
+                 "id":1879,
+                 "name":"p5_terrain_1",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff0f4372"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":1638.75212121212,
+                 "x":254.866363636364,
+                 "y":-12313.0895454545
+                }, 
+                {
+                 "height":1935.27240178415,
+                 "id":1866,
+                 "name":"p5_terrain_1",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff0f4372"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":1217.54039930616,
+                 "x":1030.38766666667,
+                 "y":-13177.8516666667
+                }, 
+                {
                  "height":344.368,
                  "id":702,
                  "name":"p5_wall_v1",
@@ -1658,7 +1966,8 @@
                  "width":81.647,
                  "x":1007.3305,
                  "y":-2870.07395
-                }, 
+                },
+            
                 {
                  "gid":1,
                  "height":40.9121,
@@ -1905,8 +2214,7 @@
                  "width":150.111,
                  "x":-94.5080000000001,
                  "y":-336.367566666667
-                },
-            
+                }, 
                 {
                  "gid":10,
                  "height":152.237,
@@ -3376,7 +3684,7 @@
                         {
                          "name":"colorParam",
                          "type":"color",
-                         "value":"#b30f1738"
+                         "value":"#a60f1738"
                         }],
                  "rotation":0,
                  "type":"CHANGE_AMBIENT_OVERLAY",
@@ -3540,7 +3848,8 @@
                  "width":388.780611844575,
                  "x":218.5135,
                  "y":-4018.344
-                }, 
+                },
+            
                 {
                  "height":377.688,
                  "id":350,
@@ -3774,8 +4083,7 @@
                  "width":115.403135623732,
                  "x":645.3695,
                  "y":-4121.896
-                },
-            
+                }, 
                 {
                  "height":813.318045382803,
                  "id":364,
@@ -4008,9 +4316,24 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"causticsAlpha",
+                         "type":"float",
+                         "value":0.1
+                        }, 
+                        {
+                         "name":"causticsSize",
+                         "type":"float",
+                         "value":250
+                        }, 
+                        {
                          "name":"color",
                          "type":"color",
                          "value":"#f52174ea"
+                        }, 
+                        {
+                         "name":"isCaustics",
+                         "type":"bool",
+                         "value":true
                         }],
                  "rotation":45,
                  "type":"OBSTACLE",
@@ -4348,9 +4671,24 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"causticsAlpha",
+                         "type":"float",
+                         "value":0.1
+                        }, 
+                        {
+                         "name":"causticsSize",
+                         "type":"float",
+                         "value":250
+                        }, 
+                        {
                          "name":"color",
                          "type":"color",
                          "value":"#f52174ea"
+                        }, 
+                        {
+                         "name":"isCaustics",
+                         "type":"bool",
+                         "value":true
                         }],
                  "rotation":0,
                  "type":"OBSTACLE",
@@ -4366,9 +4704,24 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"causticsAlpha",
+                         "type":"float",
+                         "value":0.1
+                        }, 
+                        {
+                         "name":"causticsSize",
+                         "type":"float",
+                         "value":250
+                        }, 
+                        {
                          "name":"color",
                          "type":"color",
                          "value":"#f52174ea"
+                        }, 
+                        {
+                         "name":"isCaustics",
+                         "type":"bool",
+                         "value":true
                         }],
                  "rotation":0,
                  "type":"OBSTACLE",
@@ -5532,7 +5885,8 @@
                  "width":88.1418,
                  "x":223.47450172432,
                  "y":-8192.7638872072
-                }, 
+                },
+            
                 {
                  "gid":156,
                  "height":92.6454,
@@ -6169,8 +6523,7 @@
                  "width":98.2749,
                  "x":1044.62413988272,
                  "y":-9341.01101163037
-                },
-            
+                }, 
                 {
                  "gid":157,
                  "height":96.5057,
@@ -7518,14 +7871,14 @@
                         {
                          "name":"floatParam",
                          "type":"float",
-                         "value":51.8
+                         "value":71.5
                         }],
                  "rotation":45,
                  "type":"START_POS",
                  "visible":true,
                  "width":62.5338503613038,
-                 "x":795.833333333333,
-                 "y":-7355.33333333337
+                 "x":797.833333333333,
+                 "y":-10177.3333333334
                 }, 
                 {
                  "gid":40,
@@ -9031,7 +9384,8 @@
                  "width":184.347,
                  "x":348.588878912308,
                  "y":-8566.89167027248
-                }, 
+                },
+            
                 {
                  "gid":40,
                  "height":91.0912794716828,
@@ -9393,8 +9747,7 @@
                  "width":136.931,
                  "x":642.097807653151,
                  "y":-9615.5458629852
-                },
-            
+                }, 
                 {
                  "gid":42,
                  "height":109.615,
@@ -10987,6 +11340,25 @@
                  "width":1195.31013716152,
                  "x":446.000000000002,
                  "y":-12262.3333333333
+                },
+            
+                {
+                 "height":183.396969619669,
+                 "id":1884,
+                 "name":"p5_terrain_1_hotfix",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff0f4372"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":191.394588728024,
+                 "x":763.666666666668,
+                 "y":-12910.6666666667
                 }, 
                 {
                  "height":506.059,
@@ -11002,9 +11374,9 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":264.825128572525,
-                 "x":506.059333333333,
-                 "y":-12657.3628333333
+                 "width":260.111083364614,
+                 "x":509.392666666667,
+                 "y":-12654.0295
                 }, 
                 {
                  "height":506.059,
@@ -11020,9 +11392,9 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":46.3291331858818,
-                 "x":669.559333333335,
-                 "y":-12827.1961666667
+                 "width":37.8438518116441,
+                 "x":675.559333333335,
+                 "y":-12821.1961666667
                 }, 
                 {
                  "height":411.306691321003,
@@ -11230,8 +11602,7 @@
                  "width":50.9314,
                  "x":470.86375,
                  "y":-10962.17995
-                },
-            
+                }, 
                 {
                  "gid":55,
                  "height":50.1712,
@@ -11605,9 +11976,9 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":226.063483909771,
-                 "x":497.220999999998,
-                 "y":-12659.185
+                 "width":210.507134723666,
+                 "x":508.220999999998,
+                 "y":-12648.185
                 }, 
                 {
                  "height":248.370000000001,
@@ -12783,7 +13154,8 @@
                  "width":45,
                  "x":678.5,
                  "y":-3608
-                }, 
+                },
+            
                 {
                  "height":67.7733,
                  "id":856,
@@ -12878,8 +13250,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":119.667,
-                 "x":2219.37862121212,
-                 "y":-16433.6513484849
+                 "x":3187.37862121212,
+                 "y":-16361.6513484849
                 }, 
                 {
                  "gid":82,
@@ -12897,8 +13269,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":154.333333333333,
-                 "x":2283.54545454545,
-                 "y":-16574.4848484849
+                 "x":3251.54545454545,
+                 "y":-16502.4848484849
                 }, 
                 {
                  "gid":85,
@@ -12916,8 +13288,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":118.333333333333,
-                 "x":2290.54545454545,
-                 "y":-16511.8181818182
+                 "x":3258.54545454545,
+                 "y":-16439.8181818182
                 }, 
                 {
                  "gid":82,
@@ -12935,8 +13307,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":118.000333333333,
-                 "x":2237.87862121212,
-                 "y":-16355.1515151515
+                 "x":3205.87862121212,
+                 "y":-16283.1515151515
                 }, 
                 {
                  "gid":83,
@@ -12954,8 +13326,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":101.333666666667,
-                 "x":2231.21178787879,
-                 "y":-16285.5181818182
+                 "x":3199.21178787879,
+                 "y":-16213.5181818182
                 }, 
                 {
                  "gid":82,
@@ -12973,8 +13345,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":106.000333333333,
-                 "x":2252.87878787879,
-                 "y":-16200.4515151515
+                 "x":3220.87878787879,
+                 "y":-16128.4515151515
                 }, 
                 {
                  "gid":83,
@@ -12992,8 +13364,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":109,
-                 "x":2224.87878787879,
-                 "y":-16122.1515151515
+                 "x":3192.87878787879,
+                 "y":-16050.1515151515
                 }, 
                 {
                  "gid":82,
@@ -13011,8 +13383,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":126.666666666667,
-                 "x":2245.21212121212,
-                 "y":-16039.1515151515
+                 "x":3213.21212121212,
+                 "y":-15967.1515151515
                 }, 
                 {
                  "gid":83,
@@ -13030,8 +13402,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":142.318181818182,
-                 "x":2197.80681818182,
-                 "y":-15943.4753787879
+                 "x":3165.80681818182,
+                 "y":-15871.4753787879
                 }, 
                 {
                  "gid":86,
@@ -13049,10 +13421,9 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":110.166666666667,
-                 "x":2205.04545454545,
-                 "y":-16700.3181818183
-                },
-            
+                 "x":3173.04545454545,
+                 "y":-16628.3181818183
+                }, 
                 {
                  "gid":82,
                  "height":143.5,
@@ -13069,8 +13440,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":152.5,
-                 "x":2126.54545454545,
-                 "y":-17066.4848484849
+                 "x":3094.54545454545,
+                 "y":-16994.4848484849
                 }, 
                 {
                  "gid":83,
@@ -13088,8 +13459,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":131,
-                 "x":2120.71212121212,
-                 "y":-16992.1515151515
+                 "x":3088.71212121212,
+                 "y":-16920.1515151515
                 }, 
                 {
                  "gid":82,
@@ -13107,8 +13478,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":130.5,
-                 "x":2145.54545454545,
-                 "y":-16900.8181818182
+                 "x":3113.54545454545,
+                 "y":-16828.8181818182
                 }, 
                 {
                  "gid":83,
@@ -13126,8 +13497,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":123,
-                 "x":2129.21212121212,
-                 "y":-16824.1515151515
+                 "x":3097.21212121212,
+                 "y":-16752.1515151515
                 }, 
                 {
                  "gid":86,
@@ -13145,8 +13516,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":106.5,
-                 "x":2154.04545454545,
-                 "y":-16759.1516818182
+                 "x":3122.04545454545,
+                 "y":-16687.1516818182
                 }, 
                 {
                  "gid":83,
@@ -13164,8 +13535,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":150,
-                 "x":2059.54545454545,
-                 "y":-17216.1515151515
+                 "x":3027.54545454545,
+                 "y":-17144.1515151515
                 }, 
                 {
                  "gid":86,
@@ -13183,8 +13554,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":105,
-                 "x":2086.54545454545,
-                 "y":-17152.3183484849
+                 "x":3054.54545454545,
+                 "y":-17080.3183484849
                 }, 
                 {
                  "gid":85,
@@ -13202,8 +13573,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":127,
-                 "x":2186.21212121212,
-                 "y":-17341.1515151515
+                 "x":3154.21212121212,
+                 "y":-17269.1515151515
                 }, 
                 {
                  "gid":85,
@@ -13221,8 +13592,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":127,
-                 "x":2275.71212121212,
-                 "y":-17431.6515151515
+                 "x":3243.71212121212,
+                 "y":-17359.6515151515
                 }, 
                 {
                  "gid":83,
@@ -13240,8 +13611,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":150,
-                 "x":2358.21212121212,
-                 "y":-17679.4848484849
+                 "x":3326.21212121212,
+                 "y":-17607.4848484849
                 }, 
                 {
                  "gid":82,
@@ -13259,8 +13630,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":125.5,
-                 "x":2382.21212121212,
-                 "y":-17594.3181818182
+                 "x":3350.21212121212,
+                 "y":-17522.3181818182
                 }, 
                 {
                  "gid":85,
@@ -13278,8 +13649,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":127,
-                 "x":2353.04545454545,
-                 "y":-17515.3181818182
+                 "x":3321.04545454545,
+                 "y":-17443.3181818182
                 }, 
                 {
                  "gid":82,
@@ -13297,8 +13668,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":144,
-                 "x":2445.21212121212,
-                 "y":-17835.5015151515
+                 "x":3413.21212121212,
+                 "y":-17763.5015151515
                 }, 
                 {
                  "gid":85,
@@ -13316,8 +13687,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":127.333333333333,
-                 "x":2436.71212121212,
-                 "y":-17757.9848484849
+                 "x":3404.71212121212,
+                 "y":-17685.9848484849
                 }, 
                 {
                  "gid":83,
@@ -13335,8 +13706,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":150,
-                 "x":2368.37878787879,
-                 "y":-17988.8348484849
+                 "x":3336.37878787879,
+                 "y":-17916.8348484849
                 }, 
                 {
                  "gid":86,
@@ -13354,8 +13725,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":110,
-                 "x":2397.21212121212,
-                 "y":-17916.8015151515
+                 "x":3365.21212121212,
+                 "y":-17844.8015151515
                 }, 
                 {
                  "gid":82,
@@ -13373,8 +13744,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":144,
-                 "x":2455.37878787879,
-                 "y":-18144.8348484849
+                 "x":3423.37878787879,
+                 "y":-18072.8348484849
                 }, 
                 {
                  "gid":85,
@@ -13392,8 +13763,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":127,
-                 "x":2446.54478787879,
-                 "y":-18068.9348484849
+                 "x":3414.54478787879,
+                 "y":-17996.9348484849
                 }, 
                 {
                  "gid":79,
@@ -13411,8 +13782,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":150,
-                 "x":2376.87878787879,
-                 "y":-18291.4848484849
+                 "x":3344.87878787879,
+                 "y":-18219.4848484849
                 }, 
                 {
                  "gid":86,
@@ -13430,8 +13801,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":94.4621212121211,
-                 "x":2406.80303030303,
-                 "y":-18242.6878787879
+                 "x":3374.80303030303,
+                 "y":-18170.6878787879
                 }, 
                 {
                  "height":76.44,
@@ -14072,33 +14443,30 @@
                  "y":-4787.86957389326
                 }, 
                 {
-                 "height":695.133333333334,
-                 "id":975,
-                 "name":"p2_river",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"color",
-                         "type":"color",
-                         "value":"#f52174ea"
-                        }],
-                 "rotation":0,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":692.667,
-                 "x":1118.6665,
-                 "y":-3567.9
-                }, 
-                {
                  "height":664.465632736854,
                  "id":976,
                  "name":"p2_river",
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"causticsAlpha",
+                         "type":"float",
+                         "value":0.1
+                        }, 
+                        {
+                         "name":"causticsSize",
+                         "type":"float",
+                         "value":250
+                        }, 
+                        {
                          "name":"color",
                          "type":"color",
                          "value":"#f52174ea"
+                        }, 
+                        {
+                         "name":"isCaustics",
+                         "type":"bool",
+                         "value":true
                         }],
                  "rotation":45,
                  "type":"OBSTACLE",
@@ -14778,7 +15146,8 @@
                  "width":64.0296764934204,
                  "x":746.727742424249,
                  "y":-17877.6666666666
-                }, 
+                },
+            
                 {
                  "height":10,
                  "id":1269,
@@ -15012,8 +15381,7 @@
                  "width":147.535410416842,
                  "x":612.127341897229,
                  "y":-15499.5377964427
-                },
-            
+                }, 
                 {
                  "height":10,
                  "id":1283,
@@ -16579,7 +16947,8 @@
                  "width":64.0297,
                  "x":710.266939393939,
                  "y":-18039.3034090909
-                }, 
+                },
+            
                 {
                  "height":10,
                  "id":1370,
@@ -16813,8 +17182,7 @@
                  "width":114.572,
                  "x":563.315909090909,
                  "y":-15807.7958333333
-                },
-            
+                }, 
                 {
                  "height":10,
                  "id":1383,
@@ -18380,7 +18748,8 @@
                  "width":64.0297,
                  "x":638.888348484849,
                  "y":-18235.9727272727
-                }, 
+                },
+            
                 {
                  "height":10,
                  "id":1470,
@@ -18608,8 +18977,7 @@
                  "width":351.0297,
                  "x":652.578710606059,
                  "y":-18740.9901515151
-                },
-            
+                }, 
                 {
                  "gid":121,
                  "height":498.309,
@@ -19689,25 +20057,6 @@
                 }, 
                 {
                  "gid":136,
-                 "height":66.6373147392791,
-                 "id":1621,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p1\/foliage\/set1_07.png"
-                        }],
-                 "rotation":46.7014631030026,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":65.0304511969979,
-                 "x":486.829550184328,
-                 "y":-2178.5731285474
-                }, 
-                {
-                 "gid":136,
                  "height":71.8003,
                  "id":1622,
                  "name":"",
@@ -19815,8 +20164,8 @@
                  "type":"START_ANIMATION",
                  "visible":true,
                  "width":186,
-                 "x":382.333333333333,
-                 "y":-3679.33333333333
+                 "x":498.333333333333,
+                 "y":-3558.33333333333
                 }, 
                 {
                  "height":28,
@@ -19833,8 +20182,8 @@
                  "type":"START_ANIMATION",
                  "visible":true,
                  "width":186,
-                 "x":459,
-                 "y":-4394.33333333333
+                 "x":294,
+                 "y":-4226.33333333333
                 }, 
                 {
                  "height":40,
@@ -20075,7 +20424,8 @@
                  "width":222.893,
                  "x":722.929666666667,
                  "y":-17759.4166666667
-                }, 
+                },
+            
                 {
                  "height":10,
                  "id":1686,
@@ -20219,8 +20569,7 @@
                  "width":64.0297,
                  "x":743.561666666667,
                  "y":-18316.6166666667
-                },
-            
+                }, 
                 {
                  "height":10,
                  "id":1698,
@@ -21896,7 +22245,8 @@
                  "width":250.084,
                  "x":1453.5941,
                  "y":-10286.2615
-                }, 
+                },
+            
                 {
                  "gid":2147483814,
                  "height":269.497,
@@ -22214,8 +22564,7 @@
                  "width":120.465,
                  "x":1299.52478936211,
                  "y":-9766.48141568644
-                },
-            
+                }, 
                 {
                  "gid":40,
                  "height":101.53,
@@ -22527,6 +22876,156 @@
                  "width":253.214,
                  "x":813.393,
                  "y":-10304.5533166667
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1861,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"particleName",
+                         "type":"string",
+                         "value":"god_rays"
+                        }],
+                 "rotation":0,
+                 "type":"START_PARTICLE",
+                 "visible":true,
+                 "width":342.214,
+                 "x":718.226333333333,
+                 "y":-7496.55331666667
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1862,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"particleName",
+                         "type":"string",
+                         "value":"god_rays"
+                        }],
+                 "rotation":0,
+                 "type":"STOP_PARTICLE",
+                 "visible":true,
+                 "width":342.214,
+                 "x":712.226333333334,
+                 "y":-10303.5533166667
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1863,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"particleName",
+                         "type":"string",
+                         "value":"god_rays"
+                        }],
+                 "rotation":135,
+                 "type":"START_PARTICLE",
+                 "visible":true,
+                 "width":342.214,
+                 "x":807.559666666667,
+                 "y":-12957.88665
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1864,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"particleName",
+                         "type":"string",
+                         "value":"god_rays"
+                        }],
+                 "rotation":45,
+                 "type":"STOP_PARTICLE",
+                 "visible":true,
+                 "width":342.214,
+                 "x":255.559666666667,
+                 "y":-15531.2199833333
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1865,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"particleName",
+                         "type":"string",
+                         "value":"fish_schools"
+                        }],
+                 "rotation":135,
+                 "type":"STOP_PARTICLE",
+                 "visible":true,
+                 "width":342.214,
+                 "x":817.893,
+                 "y":-12969.88665
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1880,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"particleName",
+                         "type":"string",
+                         "value":"blue_fireflies"
+                        }],
+                 "rotation":135,
+                 "type":"START_PARTICLE",
+                 "visible":true,
+                 "width":342.214,
+                 "x":788.893,
+                 "y":-12937.88665
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1881,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"particleName",
+                         "type":"string",
+                         "value":"blue_fireflies"
+                        }],
+                 "rotation":45,
+                 "type":"STOP_PARTICLE",
+                 "visible":true,
+                 "width":342.214,
+                 "x":-113.107,
+                 "y":-15668.5533166667
+                }, 
+                {
+                 "height":95.3333333333321,
+                 "id":1882,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":170.666666666667,
+                 "x":980.666666666667,
+                 "y":-10381.3333333333
+                }, 
+                {
+                 "height":95.3333,
+                 "id":1883,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":170.667,
+                 "x":1010.6665,
+                 "y":-10445.66665
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -23222,7 +23721,7 @@
          "y":0
         }],
  "nextlayerid":6,
- "nextobjectid":1861,
+ "nextobjectid":1885,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

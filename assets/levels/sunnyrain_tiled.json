@@ -257,83 +257,6 @@
                  "y":-12487.1111125939
                 }, 
                 {
-                 "height":4944.52,
-                 "id":1878,
-                 "name":"p5_terrain_2",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"color",
-                         "type":"color",
-                         "value":"#96155b8a"
-                        }, 
-                        {
-                         "name":"isWaterSurface",
-                         "type":"bool",
-                         "value":true
-                        }],
-                 "rotation":0,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":3340,
-                 "x":-1066.9696969697,
-                 "y":-15342.456969697
-                }, 
-                {
-                 "height":1914.05787878788,
-                 "id":1879,
-                 "name":"p5_terrain_1",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"color",
-                         "type":"color",
-                         "value":"#ff0f4372"
-                        }],
-                 "rotation":0,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":1638.75212121212,
-                 "x":254.866363636364,
-                 "y":-12313.0895454545
-                }, 
-                {
-                 "height":1935.27240178415,
-                 "id":1866,
-                 "name":"p5_terrain_1",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"color",
-                         "type":"color",
-                         "value":"#ff0f4372"
-                        }],
-                 "rotation":45,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":1217.54039930616,
-                 "x":1030.38766666667,
-                 "y":-13177.8516666667
-                }, 
-                {
-                 "height":344.368,
-                 "id":702,
-                 "name":"p5_wall_v1",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"color",
-                         "type":"color",
-                         "value":"#ff0d2946"
-                        }],
-                 "rotation":45,
-                 "type":"OBSTACLE",
-                 "visible":true,
-                 "width":370.891,
-                 "x":1012.5545,
-                 "y":-10918.184
-                }, 
-                {
                  "gid":1,
                  "height":40.9120731218889,
                  "id":1,
@@ -1966,8 +1889,7 @@
                  "width":81.647,
                  "x":1007.3305,
                  "y":-2870.07395
-                },
-            
+                }, 
                 {
                  "gid":1,
                  "height":40.9121,
@@ -2043,7 +1965,8 @@
                  "width":82.4537,
                  "x":1137.5735,
                  "y":-3005.04395
-                }, 
+                },
+            
                 {
                  "gid":2,
                  "height":42.6095,
@@ -3848,8 +3771,7 @@
                  "width":388.780611844575,
                  "x":218.5135,
                  "y":-4018.344
-                },
-            
+                }, 
                 {
                  "height":377.688,
                  "id":350,
@@ -3921,7 +3843,8 @@
                  "width":463.02677631085,
                  "x":314.679,
                  "y":-5005.948
-                }, 
+                },
+            
                 {
                  "height":505.674174593052,
                  "id":354,
@@ -5885,8 +5808,7 @@
                  "width":88.1418,
                  "x":223.47450172432,
                  "y":-8192.7638872072
-                },
-            
+                }, 
                 {
                  "gid":156,
                  "height":92.6454,
@@ -6082,7 +6004,8 @@
                  "width":82.9348917728687,
                  "x":2787.2437458244,
                  "y":-7709.36571487366
-                }, 
+                },
+            
                 {
                  "gid":161,
                  "height":82.450753219914,
@@ -7671,6 +7594,83 @@
                  "y":-9109.66666666667
                 }, 
                 {
+                 "height":4944.52,
+                 "id":1878,
+                 "name":"p5_terrain_2",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#96155b8a"
+                        }, 
+                        {
+                         "name":"isWaterSurface",
+                         "type":"bool",
+                         "value":false
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":3340,
+                 "x":-1066.9696969697,
+                 "y":-15342.456969697
+                }, 
+                {
+                 "height":1914.05787878788,
+                 "id":1879,
+                 "name":"p5_terrain_1",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff0f4372"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":1638.75212121212,
+                 "x":254.866363636364,
+                 "y":-12313.0895454545
+                }, 
+                {
+                 "height":1926.08001362872,
+                 "id":1866,
+                 "name":"p5_terrain_1",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff0f4372"
+                        }],
+                 "rotation":45,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":1217.54039930616,
+                 "x":1023.88766666667,
+                 "y":-13171.3516666667
+                }, 
+                {
+                 "height":344.368,
+                 "id":702,
+                 "name":"p5_wall_v1",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"color",
+                         "type":"color",
+                         "value":"#ff0d2946"
+                        }],
+                 "rotation":45,
+                 "type":"OBSTACLE",
+                 "visible":true,
+                 "width":370.891,
+                 "x":1012.5545,
+                 "y":-10918.184
+                }, 
+                {
                  "height":2939.03030303031,
                  "id":995,
                  "name":"p4_terrain",
@@ -7869,16 +7869,16 @@
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"floatParam",
+                         "name":"startMusicTime",
                          "type":"float",
-                         "value":71.5
+                         "value":51.8
                         }],
                  "rotation":45,
                  "type":"START_POS",
                  "visible":true,
                  "width":62.5338503613038,
-                 "x":797.833333333333,
-                 "y":-10177.3333333334
+                 "x":792.5,
+                 "y":-7354.66666666673
                 }, 
                 {
                  "gid":40,
@@ -11397,7 +11397,7 @@
                  "y":-12821.1961666667
                 }, 
                 {
-                 "height":411.306691321003,
+                 "height":409.185370977445,
                  "id":728,
                  "name":"p5_wall_v1",
                  "opacity":1,
@@ -11410,9 +11410,9 @@
                  "rotation":45,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":210.849310941951,
-                 "x":1022.89266666667,
-                 "y":-13174.8628333333
+                 "width":206.724521385028,
+                 "x":1024.30933333334,
+                 "y":-13170.4461666666
                 }, 
                 {
                  "height":506.059,
@@ -13833,12 +13833,12 @@
                          "type":"string",
                          "value":"bubbles"
                         }],
-                 "rotation":45,
+                 "rotation":135,
                  "type":"STOP_PARTICLE",
                  "visible":true,
                  "width":354.881,
-                 "x":299.892833333333,
-                 "y":-15496.8866666667
+                 "x":814.892833333333,
+                 "y":-12966.22
                 }, 
                 {
                  "height":76.44,
@@ -22213,9 +22213,9 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":872.557666666667,
-                 "x":1031.5545,
-                 "y":-13170.184
+                 "width":881.891,
+                 "x":1023.88783333333,
+                 "y":-13169.8506666667
                 }, 
                 {
                  "gid":2147483813,
@@ -22388,7 +22388,7 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":56.2525,
-                 "x":981.250416666667,
+                 "x":971.917083333334,
                  "y":-12413.7466166667
                 }, 
                 {
@@ -22942,12 +22942,12 @@
                          "type":"string",
                          "value":"god_rays"
                         }],
-                 "rotation":45,
+                 "rotation":135,
                  "type":"STOP_PARTICLE",
                  "visible":true,
                  "width":342.214,
-                 "x":255.559666666667,
-                 "y":-15531.2199833333
+                 "x":492.893,
+                 "y":-15133.88665
                 }, 
                 {
                  "height":67.7733,
@@ -23026,6 +23026,190 @@
                  "width":170.667,
                  "x":1010.6665,
                  "y":-10445.66665
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1885,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"camZoomSpeed",
+                         "type":"float",
+                         "value":0.75
+                        }, 
+                        {
+                         "name":"targetCamZoom",
+                         "type":"float",
+                         "value":0.75
+                        }],
+                 "rotation":0,
+                 "type":"CAMERA_ZOOM",
+                 "visible":true,
+                 "width":342.214,
+                 "x":214.893,
+                 "y":-5018.88665
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1886,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"camZoomSpeed",
+                         "type":"float",
+                         "value":0.75
+                        }, 
+                        {
+                         "name":"targetCamZoom",
+                         "type":"float",
+                         "value":0.5
+                        }],
+                 "rotation":0,
+                 "type":"CAMERA_ZOOM",
+                 "visible":true,
+                 "width":342.214,
+                 "x":296.893,
+                 "y":-5168.88665
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1887,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"camZoomSpeed",
+                         "type":"float",
+                         "value":0.75
+                        }, 
+                        {
+                         "name":"targetCamZoom",
+                         "type":"float",
+                         "value":1
+                        }],
+                 "rotation":0,
+                 "type":"CAMERA_ZOOM",
+                 "visible":true,
+                 "width":342.214,
+                 "x":234.893,
+                 "y":-5334.88665
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1889,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"camZoomSpeed",
+                         "type":"float",
+                         "value":0.5
+                        }, 
+                        {
+                         "name":"targetCamZoom",
+                         "type":"float",
+                         "value":0.85
+                        }],
+                 "rotation":0,
+                 "type":"CAMERA_ZOOM",
+                 "visible":true,
+                 "width":342.214,
+                 "x":710.893,
+                 "y":-10303.88665
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1890,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"camZoomSpeed",
+                         "type":"float",
+                         "value":0.5
+                        }, 
+                        {
+                         "name":"targetCamZoom",
+                         "type":"float",
+                         "value":1.5
+                        }],
+                 "rotation":0,
+                 "type":"CAMERA_ZOOM",
+                 "visible":true,
+                 "width":342.214,
+                 "x":588.893,
+                 "y":-12826.5533166667
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1891,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"camRotateSpeed",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"targetCamAngle",
+                         "type":"float",
+                         "value":-45
+                        }],
+                 "rotation":0,
+                 "type":"CAMERA_ROTATE",
+                 "visible":true,
+                 "width":342.214,
+                 "x":606.226333333333,
+                 "y":-12825.88665
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1892,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"camZoomSpeed",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"targetCamZoom",
+                         "type":"float",
+                         "value":1
+                        }],
+                 "rotation":0,
+                 "type":"CAMERA_ZOOM",
+                 "visible":true,
+                 "width":342.214,
+                 "x":341.559833333333,
+                 "y":-14926.23665
+                }, 
+                {
+                 "height":67.7733,
+                 "id":1893,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"camRotateSpeed",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"targetCamAngle",
+                         "type":"float",
+                         "value":0
+                        }],
+                 "rotation":0,
+                 "type":"CAMERA_ROTATE",
+                 "visible":true,
+                 "width":342.214,
+                 "x":358.892833333333,
+                 "y":-14925.53665
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -23721,7 +23905,7 @@
          "y":0
         }],
  "nextlayerid":6,
- "nextobjectid":1885,
+ "nextobjectid":1894,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

@@ -96,6 +96,13 @@ public class DLLevelLoader {
                     Color colorParam = null;
                     float floatParam = 0f;
 
+                    // camera init
+                    float targetCamZoom = 1.0f;
+                    float camZoomSpeed = 2.0f;
+                    float targetCamAngle = 0f;
+                    float camRotateSpeed = 2.0f;
+                    float startMusicTime = 0f;
+
                     // ripple init
                     boolean hasRipples = false;
 
@@ -138,6 +145,16 @@ public class DLLevelLoader {
                                 texturePath = prop.getString("value");
                             } else if ("floatParam".equals(propName) || "value".equals(propName) || "speed".equals(propName) || "zoom".equals(propName)) {
                                 floatParam = prop.getFloat("value", 0f);
+                            } else if ("targetCamZoom".equals(propName)) {
+                                targetCamZoom = prop.getFloat("value", 1.0f);
+                            } else if ("camZoomSpeed".equals(propName)) {
+                                camZoomSpeed = prop.getFloat("value", 2.0f);
+                            } else if ("targetCamAngle".equals(propName)) {
+                                targetCamAngle = prop.getFloat("value", 0f);
+                            } else if ("camRotateSpeed".equals(propName)) {
+                                camRotateSpeed = prop.getFloat("value", 2.0f);
+                            } else if ("startMusicTime".equals(propName)) {
+                                startMusicTime = prop.getFloat("value", 0f);
                             } else if ("hasRipples".equals(propName)) {
                                 hasRipples = prop.getBoolean("value", false);
                             } else if ("particle".equals(propName) || "particleName".equals(propName)) {
@@ -269,6 +286,13 @@ public class DLLevelLoader {
                     trig.displayColor = displayColor;
                     trig.colorParam = colorParam;
                     trig.floatParam = floatParam;
+
+                    trig.targetCamZoom = targetCamZoom;
+                    trig.camZoomSpeed = camZoomSpeed;
+                    trig.targetCamAngle = targetCamAngle;
+                    trig.camRotateSpeed = camRotateSpeed;
+                    trig.startMusicTime = startMusicTime;
+
                     trig.hasRipples = hasRipples;
 
                     trig.particleName = particleName;

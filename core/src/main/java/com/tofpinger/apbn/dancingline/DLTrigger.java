@@ -32,8 +32,9 @@ public class DLTrigger {
         STOP_FOG,
 
         CHANGE_SPEED,
+
         CAMERA_ZOOM,
-        CAMERA_TILT,
+        CAMERA_ROTATE,
 
         START_POS,
         WATER,
@@ -61,6 +62,15 @@ public class DLTrigger {
     public float ripplePhase = com.badlogic.gdx.math.MathUtils.random(0f, 10f);
 
     public String particleName = "";
+
+    // For camera trig
+    public float targetCamZoom = 1.0f;
+    public float camZoomSpeed = 2.0f;
+    public float targetCamAngle = 0f;
+    public float camRotateSpeed = 2.0f;
+
+    // For start pos
+    public float startMusicTime = 0f;
 
     // For shadow
     public boolean castShadow = false;
@@ -185,12 +195,21 @@ public class DLTrigger {
                 trig.triggered = true;
                 break;
 
-//            case CAMERA_ZOOM:
-//                if (trig.floatParam > 0) {
-//                    screen.targetCameraZoom = trig.floatParam;
-//                }
-//                trig.triggered = true;
-//                break;
+            case CAMERA_ZOOM:
+                if (!trig.triggered) {
+                    trig.triggered = true;
+                    screen.targetCamZoom = trig.targetCamZoom;
+                    screen.camZoomSpeed = trig.camZoomSpeed;
+                }
+                break;
+
+            case CAMERA_ROTATE:
+                if (!trig.triggered) {
+                    trig.triggered = true;
+                    screen.targetCamAngle = trig.targetCamAngle;
+                    screen.camRotateSpeed = trig.camRotateSpeed;
+                }
+                break;
 
             case START_PARTICLE:
                 DLTrigger.startParticle(screen, trig.particleName);
@@ -371,17 +390,12 @@ public class DLTrigger {
             Polygon p = trig.bounds;
 
             if (trig.width > 0 && trig.height > 0) { // box
+                // 1. Vẽ màu nền đáy biển bình thường bằng ShapeDrawer
+                screen.drawer.setColor(trig.displayColor);
                 screen.drawer.filledRectangle(p.getX(), p.getY(),
                     trig.width, trig.height,
                     p.getRotation() * MathUtils.degreesToRadians);
 
-                // 1. Vẽ màu nền đáy biển bình thường bằng ShapeDrawer
-                screen.drawer.setColor(trig.displayColor);
-                screen.drawer.filledRectangle(
-                    trig.bounds.getX(), trig.bounds.getY(),
-                    trig.width, trig.height,
-                    trig.bounds.getRotation() * MathUtils.degreesToRadians
-                );
 
                 // 2. Nếu có bật isCaustics, phủ thêm lớp vân tụ quang hòa trộn Additive lên trên
                 if (trig.isCaustics && screen.causticsAnimation != null) {

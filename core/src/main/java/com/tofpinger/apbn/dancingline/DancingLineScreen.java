@@ -35,6 +35,20 @@ public class DancingLineScreen extends ScreenAdapter {
     Viewport viewport;
     Stage stage;
 
+    final Vector2 camTarget = new Vector2();
+//    float camFollowSpeedX = 0.9f;   // Rất thấp (0.7f - 1.2f): giữ khung hình đầm, ít lắc trái/phải
+//    float camFollowSpeedY = 4.5f;   // Đủ nhanh (4.0f - 5.5f): bám mượt theo nhịp tiến lên trên
+//    float camLookAheadY = 0f;      // Đẩy tâm camera lên trên đầu Line ~...px để thoáng tầm nhìn phía trước
+    float camFollowSpeed = 2.2f;
+
+    float currentCamZoom = 1.0f;
+    float targetCamZoom = 1.0f;
+    float camZoomSpeed = 2.0f;
+
+    float currentCamAngle = 0f;     // Độ (degrees): dương = xoay ngược chiều kim đồng hồ
+    float targetCamAngle = 0f;
+    float camRotateSpeed = 2.0f;
+
     // GameState decl
     public enum GameState {
         READY,
@@ -47,6 +61,7 @@ public class DancingLineScreen extends ScreenAdapter {
     // Skin decl
     DLSkin.Type currentSkin = DLSkin.Type.POYNTING;
     final Array<DLSkin.PulseRing> pulseRings = new Array<>();
+    Texture poyntingGlowTex;
 
     // Line decl
     Vector2 headPos = new Vector2();
@@ -140,7 +155,7 @@ float lineWidth = 16f;
     boolean debugRendered = false;
 
     // Debug with startPos
-    private final boolean enableStartPos = true;
+    private final boolean enableStartPos = false;
     private float startMusicTime = 0f;
 
     // Constructor
@@ -220,8 +235,8 @@ float lineWidth = 16f;
 
                     turnLeft = MathUtils.isEqual(angle % 360f, 45f, 1f);
 
-                    if (trig.floatParam > 0f) {
-                        startMusicTime = trig.floatParam;
+                    if (trig.startMusicTime > 0f) {
+                        startMusicTime = trig.startMusicTime;
                     }
 
                     trig.triggered = true;
@@ -292,6 +307,9 @@ float lineWidth = 16f;
 
         // Fog init
         fogRevealTex = DLFog.createFogRevealTexture(this, 512);
+
+        // Skin init
+        poyntingGlowTex = DLSkin.createGlowTexture(128);
 
         // Bgm & death sfx init
         bgm = game.assets.get(musicPath, Music.class);
@@ -375,18 +393,13 @@ float lineWidth = 16f;
         if (state == GameState.PLAYING || state == GameState.VICTORY) {
 
             if (state == GameState.PLAYING) {
-//                if (headPos.dst(finishPoint) <= speed * 1.5f * delta) triggerVictory();
                 prevHeadPos.set(headPos);
             }
 
             headPos.x += speed * MathUtils.cosDeg(angle) * delta;
             headPos.y += speed * MathUtils.sinDeg(angle) * delta;
 
-            camera.update();
-
             if (state == GameState.PLAYING) {
-                camera.position.set(headPos.x, headPos.y, 0); // stick camera to headPos
-
                 if (isDrowning || isFalling) {
                     dieTimer -= delta;
                     if (dieTimer <= 0f) {
@@ -399,13 +412,13 @@ float lineWidth = 16f;
                 } else checkCollisions();
             }
             if (state == GameState.VICTORY) {
-                camera.position.set(finishPoint, 0);
                 if (headPos.dst(finishPoint) >= 1000f) speed = 0f;
                 // Score?
             }
         }
 
-        camera.update();
+        // Update camera
+        updateCamera(delta);
 
         // Clear screen
         Gdx.gl.glClearColor(bgColor.r, bgColor.g, bgColor.b, bgColor.a);
@@ -516,14 +529,6 @@ float lineWidth = 16f;
             saveLevelToJson();
         }
 
-        if (state == GameState.VICTORY) {
-            camera.position.set(finishPoint.x, finishPoint.y, 0);
-        } else {
-            camera.position.set(headPos.x, headPos.y, 0);
-        }
-
-        camera.update();
-
 //        debugRendered = true;
     }
 
@@ -541,6 +546,8 @@ float lineWidth = 16f;
         if (fogRevealTex != null) fogRevealTex.dispose();
 
         if (whitePixelTexture != null) whitePixelTexture.dispose();
+
+        if (poyntingGlowTex != null) poyntingGlowTex.dispose();
 
         stage.dispose();
     }
@@ -602,6 +609,31 @@ float lineWidth = 16f;
         game.assets.finishLoading();
     }
 
+    private void updateCamera(float delta) {
+        float alphaZoom = 1f - (float) Math.exp(-camZoomSpeed * delta);
+        currentCamZoom = MathUtils.lerp(currentCamZoom, targetCamZoom, alphaZoom);
+        camera.zoom = currentCamZoom;
+
+        float alphaRot = 1f - (float) Math.exp(-camRotateSpeed * delta);
+        currentCamAngle = MathUtils.lerp(currentCamAngle, targetCamAngle, alphaRot);
+        camera.up.set(0f, 1f, 0f);
+        camera.rotate(currentCamAngle);
+
+        if (state == GameState.PLAYING) {
+            camTarget.set(headPos);
+        } else if (state == GameState.VICTORY) {
+            camTarget.set(finishPoint);
+        } else {
+            camera.update();
+            return;
+        }
+
+        float lerpAlpha = 1f - (float) Math.exp(-camFollowSpeed * delta);
+        camera.position.x = MathUtils.lerp(camera.position.x, camTarget.x, lerpAlpha);
+        camera.position.y = MathUtils.lerp(camera.position.y, camTarget.y, lerpAlpha);
+        camera.update();
+    }
+
     private void updateAmbientColor(float delta) {
         if (!currentColor.equals(targetColor)) {
             currentColor.lerp(targetColor, delta * colorTransitionSpeed);
@@ -611,8 +643,13 @@ float lineWidth = 16f;
     private void drawAmbientOverlay() {
         if (currentColor.a <= 0.01f) return;
 
-        float width = camera.viewportWidth * camera.zoom;
-        float height = camera.viewportHeight * camera.zoom;
+        float cos = Math.abs(MathUtils.cosDeg(currentCamAngle));
+        float sin = Math.abs(MathUtils.sinDeg(currentCamAngle));
+        float viewW = camera.viewportWidth * camera.zoom;
+        float viewH = camera.viewportHeight * camera.zoom;
+
+        float width = viewW * cos + viewH * sin;
+        float height = viewW * sin + viewH * cos;
         float x = camera.position.x - width / 2f;
         float y = camera.position.y - height / 2f;
 

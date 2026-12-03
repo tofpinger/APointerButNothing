@@ -339,6 +339,7 @@ public class DLTrigger {
         screen.currentSegment.add(new Vector2(screen.headPos));
         screen.lineSegments.add(screen.currentSegment);
 
+        screen.spawnLandingDust(screen.headPos.x, screen.headPos.y);
         DLSkin.onPivotEvent(screen);
     }
 

@@ -71,7 +71,7 @@ public class DLSkin {
     private static final float RING_THICKNESS = 5f;
     private static final float HEAD_HALO_SCALE = 2.0f;
     private static final float HEAD_OUTLINE_SCALE = 1.24f;
-    private static final float TRAIL_GLOW_SCALE = 2.3f;
+    private static final float TRAIL_GLOW_SCALE = 2.9f;
 
     private static float skinAnimTime = 0f;
 

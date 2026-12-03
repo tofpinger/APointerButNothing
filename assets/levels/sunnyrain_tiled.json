@@ -2990,8 +2990,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":96.0029684680449,
-                 "x":755.243365762883,
-                 "y":-934.817444344456
+                 "x":777.91003242955,
+                 "y":-928.150777677789
                 }, 
                 {
                  "gid":16,
@@ -3009,8 +3009,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":135.762239076178,
-                 "x":918.166905817326,
-                 "y":-687.53626025684
+                 "x":974.166905817326,
+                 "y":-715.53626025684
                 }, 
                 {
                  "gid":16,
@@ -3028,8 +3028,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":96.002691854079,
-                 "x":730.870288077098,
-                 "y":-675.264419123937
+                 "x":782.870288077098,
+                 "y":-672.59775245727
                 }, 
                 {
                  "gid":16,
@@ -3047,8 +3047,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":125.637693469798,
-                 "x":607.274518933726,
-                 "y":-824.642573507313
+                 "x":621.941185600393,
+                 "y":-785.975906840646
                 }, 
                 {
                  "gid":2147483666,
@@ -3066,8 +3066,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":138,
-                 "x":993,
-                 "y":-845.5
+                 "x":767.666666666667,
+                 "y":-1037.5
                 }, 
                 {
                  "gid":9,
@@ -4681,8 +4681,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":432,
-                 "x":632,
-                 "y":-893.333333333333
+                 "x":1557.33333333333,
+                 "y":-910.666666666666
                 }, 
                 {
                  "gid":33,
@@ -10793,7 +10793,7 @@
                  "y":-10302.6797
                 }, 
                 {
-                 "height":220.073463018496,
+                 "height":189.314318036882,
                  "id":697,
                  "name":"p4_water",
                  "opacity":1,
@@ -10801,8 +10801,8 @@
                  "type":"WATER",
                  "visible":true,
                  "width":18.8315,
-                 "x":898.430233333333,
-                 "y":-10290.3897
+                 "x":876.680233333333,
+                 "y":-10268.6397
                 }, 
                 {
                  "height":67.7733,
@@ -13087,6 +13087,21 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"shadowOffsetX",
+                         "type":"float",
+                         "value":6
+                        }, 
+                        {
+                         "name":"shadowOffsetY",
+                         "type":"float",
+                         "value":-8
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R01_0101_round_boulder.png"
@@ -13106,6 +13121,21 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"shadowOffsetX",
+                         "type":"float",
+                         "value":6
+                        }, 
+                        {
+                         "name":"shadowOffsetY",
+                         "type":"float",
+                         "value":-8
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R01_0204_broad_flat_slab.png"
@@ -13124,6 +13154,21 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"shadowOffsetX",
+                         "type":"float",
+                         "value":6
+                        }, 
+                        {
+                         "name":"shadowOffsetY",
+                         "type":"float",
+                         "value":-8
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -13222,6 +13267,21 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"shadowOffsetX",
+                         "type":"float",
+                         "value":6
+                        }, 
+                        {
+                         "name":"shadowOffsetY",
+                         "type":"float",
+                         "value":-8
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -13975,6 +14035,21 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"shadowOffsetX",
+                         "type":"float",
+                         "value":6
+                        }, 
+                        {
+                         "name":"shadowOffsetY",
+                         "type":"float",
+                         "value":-8
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R02_0101_rounded_large_stone.png"
@@ -14012,6 +14087,21 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"shadowOffsetX",
+                         "type":"float",
+                         "value":6
+                        }, 
+                        {
+                         "name":"shadowOffsetY",
+                         "type":"float",
+                         "value":-8
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -14184,6 +14274,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
@@ -14192,8 +14287,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":205.666666666667,
-                 "x":137.666666666667,
-                 "y":-2279.33333333333
+                 "x":212.333333333334,
+                 "y":-2328.66666666666
                 }, 
                 {
                  "gid":90,
@@ -14203,24 +14298,10 @@
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
-                        }],
-                 "rotation":0,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":205.667,
-                 "x":218.499833333333,
-                 "y":-2797.33316666667
-                }, 
-                {
-                 "gid":90,
-                 "height":269.333,
-                 "id":962,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -14230,8 +14311,32 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":205.667,
-                 "x":38.4998333333333,
-                 "y":-3547.33316666667
+                 "x":273.1665,
+                 "y":-2846.6665
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":962,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":41.1665,
+                 "y":-3551.33316666667
                 }, 
                 {
                  "gid":75,
@@ -14240,6 +14345,21 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"shadowOffsetX",
+                         "type":"float",
+                         "value":6
+                        }, 
+                        {
+                         "name":"shadowOffsetY",
+                         "type":"float",
+                         "value":-8
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -14279,6 +14399,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
@@ -14297,6 +14422,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -14355,6 +14485,21 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"shadowOffsetX",
+                         "type":"float",
+                         "value":6
+                        }, 
+                        {
+                         "name":"shadowOffsetY",
+                         "type":"float",
+                         "value":-8
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R02_0304_large_hexagonal_boulder.png"
@@ -14374,6 +14519,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
@@ -14382,8 +14532,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":176.334,
-                 "x":-113.500333333333,
-                 "y":-5145.33333333333
+                 "x":-80.1669999999997,
+                 "y":-5149.33333333333
                 }, 
                 {
                  "gid":26,
@@ -14494,6 +14644,21 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"shadowOffsetX",
+                         "type":"float",
+                         "value":6
+                        }, 
+                        {
+                         "name":"shadowOffsetY",
+                         "type":"float",
+                         "value":-8
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -14686,8 +14851,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":121,
-                 "x":916.138976692246,
-                 "y":-4278.04753239661
+                 "x":957.47231002558,
+                 "y":-4255.38086572994
                 }, 
                 {
                  "gid":111,
@@ -14735,7 +14900,7 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":120,
-                 "x":935.3290261725,
+                 "x":965.995692839167,
                  "y":-3068.16860461865
                 }, 
                 {
@@ -14784,8 +14949,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":122,
-                 "x":1201.33333333333,
-                 "y":-4635
+                 "x":1226.66666666666,
+                 "y":-4636.33333333333
                 }, 
                 {
                  "height":10,
@@ -19284,7 +19449,7 @@
                 }, 
                 {
                  "gid":136,
-                 "height":102.467010160574,
+                 "height":81.9583190208896,
                  "id":1565,
                  "name":"",
                  "opacity":1,
@@ -19297,13 +19462,13 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":104.289353227665,
-                 "x":434.333333333333,
-                 "y":-655.305004411174
+                 "width":83.4159215626647,
+                 "x":452.755679896241,
+                 "y":-648.402259751826
                 }, 
                 {
                  "gid":134,
-                 "height":166.118,
+                 "height":132.869613525141,
                  "id":1628,
                  "name":"",
                  "opacity":1,
@@ -19316,13 +19481,13 @@
                  "rotation":46.7015,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":189.523,
-                 "x":288.571833333333,
-                 "y":-731.725666666667
+                 "width":151.590121263952,
+                 "x":336.168228976745,
+                 "y":-709.527386825489
                 }, 
                 {
                  "gid":136,
-                 "height":71.8003333333334,
+                 "height":57.429553335438,
                  "id":1606,
                  "name":"",
                  "opacity":1,
@@ -19335,13 +19500,13 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":64.289,
-                 "x":436.188833333333,
-                 "y":-522.566833333334
+                 "width":51.4216074351832,
+                 "x":454.239803036995,
+                 "y":-542.231528758517
                 }, 
                 {
                  "gid":136,
-                 "height":86.467,
+                 "height":69.1606982547246,
                  "id":1605,
                  "name":"",
                  "opacity":1,
@@ -19354,13 +19519,13 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":80.289,
-                 "x":533.522166666667,
-                 "y":-570.566833333334
+                 "width":64.2192200744051,
+                 "x":532.091946592262,
+                 "y":-580.624366676182
                 }, 
                 {
                  "gid":134,
-                 "height":166.117637710243,
+                 "height":132.869323747392,
                  "id":1563,
                  "name":"",
                  "opacity":1,
@@ -19373,9 +19538,9 @@
                  "rotation":0,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":189.523203160947,
-                 "x":400.534408423061,
-                 "y":-535.683358560545
+                 "width":151.590283762396,
+                 "x":425.721583107253,
+                 "y":-552.722791822918
                 }, 
                 {
                  "gid":138,
@@ -20057,7 +20222,7 @@
                 }, 
                 {
                  "gid":136,
-                 "height":71.8003,
+                 "height":57.4295266737449,
                  "id":1622,
                  "name":"",
                  "opacity":1,
@@ -20070,13 +20235,13 @@
                  "rotation":46.7014631030026,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":64.289,
-                 "x":305.015818144469,
-                 "y":-491.51555123467
+                 "width":51.4216074351832,
+                 "x":349.32096321788,
+                 "y":-517.395136242898
                 }, 
                 {
                  "gid":136,
-                 "height":86.467,
+                 "height":69.1606982547246,
                  "id":1623,
                  "name":"",
                  "opacity":1,
@@ -20089,13 +20254,13 @@
                  "rotation":46.7014631030026,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":80.289,
-                 "x":394.981275275017,
-                 "y":-457.220475780459
+                 "width":64.2192200744051,
+                 "x":421.279905172085,
+                 "y":-489.964193049405
                 }, 
                 {
                  "gid":136,
-                 "height":78.9232077038928,
+                 "height":63.1267900274542,
                  "id":1625,
                  "name":"",
                  "opacity":1,
@@ -20108,13 +20273,13 @@
                  "rotation":46.7015,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":72.2833021670067,
-                 "x":330.345801967045,
-                 "y":-456.407027473347
+                 "width":57.8158563385734,
+                 "x":369.581170787823,
+                 "y":-489.313555778377
                 }, 
                 {
                  "gid":134,
-                 "height":166.118,
+                 "height":132.869613525141,
                  "id":1624,
                  "name":"",
                  "opacity":1,
@@ -20127,9 +20292,9 @@
                  "rotation":46.7014631030026,
                  "type":"OBSTACLE",
                  "visible":true,
-                 "width":189.523,
-                 "x":296.056566557279,
-                 "y":-533.917742482593
+                 "width":151.590121263952,
+                 "x":342.154898758493,
+                 "y":-551.310562408218
                 }, 
                 {
                  "height":28,
@@ -21010,6 +21175,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
@@ -21018,8 +21188,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":205.667,
-                 "x":-22.8335,
-                 "y":-2632.6665
+                 "x":-94.8335,
+                 "y":-2656.6665
                 }, 
                 {
                  "gid":90,
@@ -21028,6 +21198,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -21038,7 +21213,7 @@
                  "visible":true,
                  "width":205.667,
                  "x":-113.500166666667,
-                 "y":-3293.99983333333
+                 "y":-3344.6665
                 }, 
                 {
                  "gid":90,
@@ -21048,6 +21223,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
@@ -21056,8 +21236,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":205.667,
-                 "x":-254.8335,
-                 "y":-3987.33316666667
+                 "x":-238.8335,
+                 "y":-3865.99983333334
                 }, 
                 {
                  "height":28,
@@ -21121,6 +21301,21 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"shadowOffsetX",
+                         "type":"float",
+                         "value":6
+                        }, 
+                        {
+                         "name":"shadowOffsetY",
+                         "type":"float",
+                         "value":-8
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/rocks\/01_Single_Rocks\/R02_0101_rounded_large_stone.png"
@@ -21139,6 +21334,21 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"shadowOffsetX",
+                         "type":"float",
+                         "value":6
+                        }, 
+                        {
+                         "name":"shadowOffsetY",
+                         "type":"float",
+                         "value":-8
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -21197,6 +21407,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
@@ -21205,7 +21420,7 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":205.667,
-                 "x":-268.166833333333,
+                 "x":-260.166833333333,
                  "y":-4610.6665
                 }, 
                 {
@@ -21215,6 +21430,11 @@
                  "name":"",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
                         {
                          "name":"texture",
                          "type":"string",
@@ -21235,6 +21455,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"texture",
                          "type":"string",
                          "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
@@ -21243,8 +21468,8 @@
                  "type":"DECORATION",
                  "visible":true,
                  "width":205.667,
-                 "x":-10.8335,
-                 "y":-3077.33316666667
+                 "x":-5.50016666666667,
+                 "y":-3154.6665
                 }, 
                 {
                  "gid":26,
@@ -23210,6 +23435,294 @@
                  "width":342.214,
                  "x":358.892833333333,
                  "y":-14925.53665
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1894,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-34.8335,
+                 "y":-2246.6665
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1895,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-248.166833333333,
+                 "y":-2458.6665
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1896,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-72.1668333333333,
+                 "y":-2909.33316666667
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1897,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-318.8335,
+                 "y":-3163.99983333333
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1898,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-318.8335,
+                 "y":-3509.33316666667
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1899,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-305.500166666667,
+                 "y":-4447.99983333333
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1900,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-309.500166666667,
+                 "y":-4951.99983333333
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1901,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-325.500166666667,
+                 "y":-5239.99983333333
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1902,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-332.166833333333,
+                 "y":-2783.99983333333
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1903,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":141.1665,
+                 "y":-2713.33316666667
+                }, 
+                {
+                 "gid":90,
+                 "height":269.333,
+                 "id":1904,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"castShadow",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"texture",
+                         "type":"string",
+                         "value":"textures\/dancingline\/topdown_trees\/01_New_Trees\/pine_layered.png"
+                        }],
+                 "rotation":0,
+                 "type":"DECORATION",
+                 "visible":true,
+                 "width":205.667,
+                 "x":-257.500166666667,
+                 "y":-4171.99983333333
+                }, 
+                {
+                 "height":30.3309524416891,
+                 "id":1907,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":135,
+                 "type":"START_JUMP",
+                 "visible":true,
+                 "width":137.249476989737,
+                 "x":979.833333333332,
+                 "y":-10343.8333333333
+                }, 
+                {
+                 "height":32.8058177668645,
+                 "id":1908,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"STOP_JUMP",
+                 "visible":true,
+                 "width":335.438004957101,
+                 "x":693.083333333334,
+                 "y":-10431.2138666667
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -23905,7 +24418,7 @@
          "y":0
         }],
  "nextlayerid":6,
- "nextobjectid":1894,
+ "nextobjectid":1909,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

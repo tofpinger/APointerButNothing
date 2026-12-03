@@ -10,6 +10,7 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.ParticleEffect;
+import com.badlogic.gdx.graphics.g2d.ParticleEffectPool;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.*;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -122,6 +123,9 @@ float lineWidth = 16f;
 
     // Particle effect decl
     final ObjectMap<String, DLParticle> particles;
+    // (landing dust decl)
+    Pool<DLParticle> landingDustPool;
+    final Array<DLParticle> activeOneShotParticles = new Array<>();
 
     // Fog decl
     Texture fogRevealTex;
@@ -155,7 +159,7 @@ float lineWidth = 16f;
     boolean debugRendered = false;
 
     // Debug with startPos
-    private final boolean enableStartPos = false;
+    private final boolean enableStartPos = true;
     private float startMusicTime = 0f;
 
     // Constructor
@@ -286,10 +290,17 @@ float lineWidth = 16f;
 
         // Particle effect init
         particles = new ObjectMap<>();
-
-        // fireflies init
+        // (landing dust init)
+        final ParticleEffect dustTemplate = game.assets.get("particles/dancingline/landing_dust.p", ParticleEffect.class);
+        landingDustPool = new Pool<DLParticle>(4, 32) {
+            @Override
+            protected DLParticle newObject() {
+                return new DLParticle(dustTemplate);
+            }
+        };
+        // (fireflies init)
         particles.put("fireflies", new DLParticle(game.assets.get("particles/dancingline/fireflies.p", ParticleEffect.class)));
-        // other particles init
+        // (other particles init)
         if (triggers != null) {
             for (DLTrigger trig : triggers) {
                 if (trig.type == DLTrigger.Type.START_PARTICLE && trig.particleName != null && !trig.particleName.isEmpty()) {
@@ -427,9 +438,17 @@ float lineWidth = 16f;
         // Sync camera matrix with ShapeRenderer
         game.batch.setProjectionMatrix(camera.combined);
 
-        // Draw particle FIRST
+        // Update particle FIRST
         for (DLParticle p : particles.values()) {
             p.update(delta, camera.position.x, camera.position.y);
+        }
+        for (int idx = activeOneShotParticles.size - 1; idx >= 0; idx--) {
+            DLParticle p = activeOneShotParticles.get(idx);
+            p.update(delta, camera.position.x, camera.position.y);
+            if (p.isFinished()) {
+                landingDustPool.free(p);
+                activeOneShotParticles.removeIndex(idx);
+            }
         }
 
         // START DRAWING
@@ -505,6 +524,11 @@ float lineWidth = 16f;
             }
         }
 
+        // Draw oneshot particles (landing dust) BELOW skin
+        for (int idx = 0; idx < activeOneShotParticles.size; idx++) {
+            activeOneShotParticles.get(idx).draw(game.batch);
+        }
+
         // Draw skin
         DLSkin.draw(this);
 
@@ -541,6 +565,13 @@ float lineWidth = 16f;
     public void dispose() {
         for (DLParticle p : particles.values()) {
             p.dispose();
+        }
+        activeOneShotParticles.clear();
+        if (landingDustPool != null) {
+            while (landingDustPool.getFree() > 0) {
+                landingDustPool.obtain().dispose();
+            }
+            landingDustPool.clear();
         }
 
         if (fogRevealTex != null) fogRevealTex.dispose();
@@ -605,6 +636,9 @@ float lineWidth = 16f;
                 }
             }
         }
+
+        // (landing dust load)
+        game.assets.load("particles/dancingline/landing_dust.p", ParticleEffect.class, param);
 
         game.assets.finishLoading();
     }
@@ -695,6 +729,13 @@ float lineWidth = 16f;
                 game.batch.draw(currentFrame, x, y, tileW, tileH);
             }
         }
+    }
+
+    public void spawnLandingDust(float x, float y) {
+        if (landingDustPool == null) return;
+        DLParticle dust = landingDustPool.obtain();
+        dust.playAt(x, y);
+        activeOneShotParticles.add(dust);
     }
 
     public void checkCollisions() {

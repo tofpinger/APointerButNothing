@@ -94,7 +94,7 @@ float lineWidth = 16f;
     private Array<Vector2> loadWaypoints;
 
     // Triggers decl
-    private Vector2 prevHeadPos = new Vector2();
+    Vector2 prevHeadPos = new Vector2();
     private Vector2 intersectPoint = new Vector2();
     Array<DLTrigger> triggers;
     boolean debugTriggers = false;
@@ -108,9 +108,9 @@ float lineWidth = 16f;
     public static final Color NIGHT_COLOR = new Color(0.06f, 0.09f, 0.22f, 0.65f);
     public static final Color CYBER_COLOR = new Color(0.4f, 0.05f, 0.6f, 0.50f);
 
-    private final Color currentColor = new Color(DAY_COLOR);
-    private final Color targetColor = new Color(DAY_COLOR);
-    private float colorTransitionSpeed = 1.2f;
+    final Color currentColor = new Color(DAY_COLOR);
+    final Color targetColor = new Color(DAY_COLOR);
+    float colorTransitionSpeed = 1.2f;
 
     // Ocean background decl
     Animation<TextureRegion> oceanAnimation;
@@ -120,6 +120,24 @@ float lineWidth = 16f;
 
     // Caustics decl
     Animation<TextureRegion> causticsAnimation;
+    boolean isCausticsActive = false;
+
+    // Smooth bg & road color decl
+    final Color targetBgColor = new Color(Color.WHITE);
+    float bgColorSpeed = 1.5f;
+    boolean isBgColorTransitioning = false;
+    final Color targetRoadColor = new Color(Color.WHITE);
+    float roadColorSpeed = 1.5f;
+
+    // Scene transition curtain decl
+    final Color transitionColor = new Color(1f, 1f, 1f, 0f);
+    final Color transStartColor = new Color(Color.WHITE);
+    final Color transEndColor = new Color(Color.WHITE);
+    boolean isTransitioning = false;
+    float transitionTimer = 0f;
+    float transFadeIn = 0.6f;
+    float transHold = 0.15f;
+    float transFadeOut = 0.8f;
 
     // Particle effect decl
     final ObjectMap<String, DLParticle> particles;
@@ -159,7 +177,7 @@ float lineWidth = 16f;
     boolean debugRendered = false;
 
     // Debug with startPos
-    private final boolean enableStartPos = true;
+    private final boolean enableStartPos = false;
     private float startMusicTime = 0f;
 
     // Constructor
@@ -256,7 +274,7 @@ float lineWidth = 16f;
         // Line init
 //        lineWidth = 5f;     // for quick test
         halfWidth = lineWidth/2f;
-        lineColor = new Color(21/255f, 55/255f, 255/255f, 1f);
+        lineColor = new Color(0/255f, 85/255f, 255/255f, 1f);
 
         // Road init
         roadColor = new Color(205/255f, 223/255f, 196/255f, 0f);
@@ -266,7 +284,7 @@ float lineWidth = 16f;
 //        bgColor = new Color(163/255f, 30/255f, 135/255f, 1f);
 
         // Ambient overlay init
-        setEnvironmentColorInstant(NIGHT_COLOR);
+        DLTrigger.setEnvironmentColorInstant(this, NIGHT_COLOR);
 
         // Ocean animation init
         Array<TextureRegion> oceanFrames = new Array<>(21);
@@ -344,6 +362,7 @@ float lineWidth = 16f;
         stage.addListener(new InputListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                if (button != Input.Buttons.LEFT) return false;
                 handleAction();
                 return true;
             }
@@ -360,15 +379,15 @@ float lineWidth = 16f;
                 }
 
                 if (keycode == Input.Keys.NUM_1) {
-                    setTargetEnvironmentColor(DAY_COLOR, 1.0f);
+                    DLTrigger.setTargetEnvironmentColor(DancingLineScreen.this, DAY_COLOR, 1.0f);
                     return true;
                 }
                 if (keycode == Input.Keys.NUM_2) {
-                    setTargetEnvironmentColor(SUNSET_COLOR, 1.0f);
+                    DLTrigger.setTargetEnvironmentColor(DancingLineScreen.this, SUNSET_COLOR, 1.0f);
                     return true;
                 }
                 if (keycode == Input.Keys.NUM_3) {
-                    setTargetEnvironmentColor(NIGHT_COLOR, 1.0f);
+                    DLTrigger.setTargetEnvironmentColor(DancingLineScreen.this, NIGHT_COLOR, 1.0f);
                     return true;
                 }
 
@@ -390,7 +409,9 @@ float lineWidth = 16f;
 
     @Override
     public void render(float delta) {
-        updateAmbientColor(delta);
+        DLTrigger.updateAmbientColor(this, delta);
+
+        DLTrigger.updateSceneTransition(this, delta);
 
         DLFog.updateFog(this, delta);
 
@@ -420,7 +441,7 @@ float lineWidth = 16f;
                         if (isDrowning && waterSplashSound != null) waterSplashSound.play(1f);
                         else if (isFalling && skyFallSound != null) skyFallSound.play(1f);
                     }
-                } else checkCollisions();
+                } else DLCollision.checkCollisions(this);
             }
             if (state == GameState.VICTORY) {
                 if (headPos.dst(finishPoint) >= 1000f) speed = 0f;
@@ -429,7 +450,7 @@ float lineWidth = 16f;
         }
 
         // Update camera
-        updateCamera(delta);
+        DLCamera.updateCamera(this, delta);
 
         // Clear screen
         Gdx.gl.glClearColor(bgColor.r, bgColor.g, bgColor.b, bgColor.a);
@@ -466,17 +487,17 @@ float lineWidth = 16f;
         DLFog.drawBottomFog(this);
 
         // Draw road (path)
-        for (int i = 0; i < loadWaypoints.size - 1; ++i) {
-            Vector2 p1 = loadWaypoints.get(i);
-            Vector2 p2 = loadWaypoints.get(i + 1);
-            drawer.line(p1, p2, roadColor, roadWidth);
-        }
-        for (int i = 0; i < loadWaypoints.size; ++i) {
-            Vector2 p = loadWaypoints.get(i);
-            drawer.setColor(roadColor);
-            drawer.filledRectangle(p.x - roadWidth/2f, p.y - roadWidth/2f, roadWidth, roadWidth,
-                            45f * MathUtils.degreesToRadians);
-        }
+//        for (int i = 0; i < loadWaypoints.size - 1; ++i) {
+//            Vector2 p1 = loadWaypoints.get(i);
+//            Vector2 p2 = loadWaypoints.get(i + 1);
+//            drawer.line(p1, p2, roadColor, roadWidth);
+//        }
+//        for (int i = 0; i < loadWaypoints.size; ++i) {
+//            Vector2 p = loadWaypoints.get(i);
+//            drawer.setColor(roadColor);
+//            drawer.filledRectangle(p.x - roadWidth/2f, p.y - roadWidth/2f, roadWidth, roadWidth,
+//                            45f * MathUtils.degreesToRadians);
+//        }
 
         // Draw triggers (obstacles and finish)
         int i = 0;
@@ -541,7 +562,10 @@ float lineWidth = 16f;
         DLFog.drawTopRevealFog(this);
 
         // Draw ambient overlay
-        drawAmbientOverlay();
+        DLTrigger.drawAmbientOverlay(this);
+
+        // Draw scene transition
+        DLTrigger.drawSceneTransition(this);
 
         game.batch.end();
 
@@ -643,66 +667,6 @@ float lineWidth = 16f;
         game.assets.finishLoading();
     }
 
-    private void updateCamera(float delta) {
-        float alphaZoom = 1f - (float) Math.exp(-camZoomSpeed * delta);
-        currentCamZoom = MathUtils.lerp(currentCamZoom, targetCamZoom, alphaZoom);
-        camera.zoom = currentCamZoom;
-
-        float alphaRot = 1f - (float) Math.exp(-camRotateSpeed * delta);
-        currentCamAngle = MathUtils.lerp(currentCamAngle, targetCamAngle, alphaRot);
-        camera.up.set(0f, 1f, 0f);
-        camera.rotate(currentCamAngle);
-
-        if (state == GameState.PLAYING) {
-            camTarget.set(headPos);
-        } else if (state == GameState.VICTORY) {
-            camTarget.set(finishPoint);
-        } else {
-            camera.update();
-            return;
-        }
-
-        float lerpAlpha = 1f - (float) Math.exp(-camFollowSpeed * delta);
-        camera.position.x = MathUtils.lerp(camera.position.x, camTarget.x, lerpAlpha);
-        camera.position.y = MathUtils.lerp(camera.position.y, camTarget.y, lerpAlpha);
-        camera.update();
-    }
-
-    private void updateAmbientColor(float delta) {
-        if (!currentColor.equals(targetColor)) {
-            currentColor.lerp(targetColor, delta * colorTransitionSpeed);
-        }
-    }
-
-    private void drawAmbientOverlay() {
-        if (currentColor.a <= 0.01f) return;
-
-        float cos = Math.abs(MathUtils.cosDeg(currentCamAngle));
-        float sin = Math.abs(MathUtils.sinDeg(currentCamAngle));
-        float viewW = camera.viewportWidth * camera.zoom;
-        float viewH = camera.viewportHeight * camera.zoom;
-
-        float width = viewW * cos + viewH * sin;
-        float height = viewW * sin + viewH * cos;
-        float x = camera.position.x - width / 2f;
-        float y = camera.position.y - height / 2f;
-
-        drawer.setColor(currentColor);
-        drawer.filledRectangle(x, y, width, height);
-    }
-
-    public void setEnvironmentColorInstant(Color newColor) {
-        this.currentColor.set(newColor);
-        this.targetColor.set(newColor);
-    }
-    public void setTargetEnvironmentColor(Color newColor) {
-        this.targetColor.set(newColor);
-    }
-    public void setTargetEnvironmentColor(Color newColor, float speed) {
-        this.targetColor.set(newColor);
-        this.colorTransitionSpeed = speed;
-    }
-
     private void drawTiledOcean(float delta) {
         if (!isOceanActive || oceanAnimation == null) return;
 
@@ -736,77 +700,6 @@ float lineWidth = 16f;
         DLParticle dust = landingDustPool.obtain();
         dust.playAt(x, y);
         activeOneShotParticles.add(dust);
-    }
-
-    public void checkCollisions() {
-        for (DLTrigger trig : triggers) {
-            if (trig.bounds == null || trig.type == DLTrigger.Type.DECORATION || trig.type == DLTrigger.Type.START_POS) {
-                continue;
-            }
-
-            Polygon poly = trig.bounds; // ???
-            // AABB
-            Rectangle collideZone = new Rectangle(
-                Math.min(prevHeadPos.x, headPos.x) - 10, Math.min(prevHeadPos.y, headPos.y) - 10,
-                Math.abs(headPos.x - prevHeadPos.x) + 20, Math.abs(headPos.y - prevHeadPos.y) + 20);
-            if (!poly.getBoundingRectangle().overlaps(collideZone)) {
-                continue; // khong o gan thi ko can ktra
-            }
-
-            boolean isHit = Intersector.intersectSegmentPolygon(prevHeadPos, headPos, poly);
-            if (!isHit && poly.contains(headPos)) {
-                isHit = true;
-            }
-            if (isHit) {
-                if (trig.type == DLTrigger.Type.OBSTACLE) {
-                    Vector2 hitPoint = getIntersectionPoint(prevHeadPos, headPos, poly);
-                    if (hitPoint != null) {
-                        headPos.set(hitPoint);
-                    }
-                    DLTrigger.handleTrigCollide(this, trig);
-                    break; // stop the loop cuz died
-                }
-                else {
-                    DLTrigger.handleTrigCollide(this, trig);
-                }
-            }
-        }
-    }
-
-    private Vector2 getIntersectionPoint(Vector2 p1, Vector2 p2, Polygon poly) {
-        float[] verts = poly.getTransformedVertices();
-        Vector2 closestHit = null;
-        float minDst2 = Float.MAX_VALUE;
-
-        Vector2 tempHit = new Vector2();
-        Vector2 v1 = new Vector2();
-        Vector2 v2 = new Vector2();
-
-        // Xử lý bẫy 1: Nếu p1 (prevHeadPos) đã bị lọt vào trong poly,
-        // ta giả lập một điểm startPoint lùi về phía sau theo hướng di chuyển để tìm lại mặt trước
-        Vector2 startPoint = p1;
-        if (poly.contains(p1.x, p1.y)) {
-            Vector2 backDir = new Vector2(p1).sub(p2).nor(); // Vector hướng lùi
-            startPoint = new Vector2(p1).mulAdd(backDir, 100f); // Lùi lại 100px
-        }
-
-        // Duyệt qua tất cả các cạnh để tìm điểm giao cắt GẦN startPoint NHẤT
-        for (int i = 0; i < verts.length; i += 2) {
-            v1.set(verts[i], verts[i + 1]);
-            v2.set(verts[(i + 2) % verts.length], verts[(i + 3) % verts.length]);
-
-            if (Intersector.intersectSegments(startPoint, p2, v1, v2, tempHit)) {
-                float dst2 = startPoint.dst2(tempHit);
-                // Chỉ giữ lại điểm cắt ở gần startPoint nhất (Mặt trước tường)
-                if (dst2 < minDst2) {
-                    minDst2 = dst2;
-                    if (closestHit == null) closestHit = new Vector2();
-                    closestHit.set(tempHit);
-                }
-            }
-        }
-
-        return closestHit;
     }
 
     public void addWaypoint(Vector2 pos) {

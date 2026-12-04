@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Polygon;
 import com.badlogic.gdx.math.Vector2;
@@ -18,6 +19,7 @@ public class DLTrigger {
         CHANGE_LINE_COLOR,
         CHANGE_BACKGROUND_COLOR,
         CHANGE_ROAD_COLOR,
+        CHANGE_OBJECT_COLOR,
         CHANGE_AMBIENT_OVERLAY,
 
         START_PARTICLE,
@@ -28,8 +30,11 @@ public class DLTrigger {
         STOP_JUMP,
         START_OCEAN,
         STOP_OCEAN,
+        START_CAUSTICS,
+        STOP_CAUSTICS,
         START_FOG,
         STOP_FOG,
+        SCENE_TRANSITION,
 
         CHANGE_SPEED,
 
@@ -99,8 +104,23 @@ public class DLTrigger {
 
     // For caustics
     public boolean isCaustics = false;
-    public float causticsSize = 360f;
-    public float causticsAlpha = 0.25f;
+    public float causticsSize = 550f;
+    public float causticsAlpha = 0.19f;
+
+    // For scene transition
+    public Color startColor = null;
+    public Color endColor = null;
+    public float fadeInDuration = 0.6f;
+    public float holdDuration = 0.15f;
+    public float fadeOutDuration = 0.8f;
+
+    // For change obj color
+    public String name = "";
+    public String targetName = "";
+    public final Color initialDisplayColor = new Color(Color.WHITE);
+    public final Color targetDisplayColor = new Color(Color.WHITE);
+    public float colorChangeSpeed = 0f;
+    public boolean isColorChanging = false;
 
     public static final Color SOLID_WATER_SHADOW = Color.valueOf("5CA979");
 
@@ -134,6 +154,9 @@ public class DLTrigger {
         return trig;
     }
 
+    // === METHODS ===
+
+    // MASTER handle trigger collisions
     public static void handleTrigCollide(DancingLineScreen screen, DLTrigger trig) {
         if (trig.triggered && trig.type != Type.OBSTACLE && trig.type != Type.FINISH) {
             return;
@@ -168,7 +191,30 @@ public class DLTrigger {
 
             case CHANGE_ROAD_COLOR:
                 if (trig.colorParam != null) {
-                    screen.roadColor = trig.colorParam;
+                    if (trig.floatParam > 0f) {
+                        setTargetRoadColor(screen, trig.colorParam, trig.floatParam);
+                    } else {
+                        setRoadColorInstant(screen, trig.colorParam);
+                    }
+                }
+                trig.triggered = true;
+                break;
+
+            case CHANGE_OBJECT_COLOR:
+                if (trig.colorParam != null && trig.targetName != null && !trig.targetName.isEmpty()) {
+                    for (int idx = 0; idx < screen.triggers.size; idx++) {
+                        DLTrigger target = screen.triggers.get(idx);
+                        if (trig.targetName.equals(target.name)) {
+                            if (trig.floatParam > 0f) {
+                                target.targetDisplayColor.set(trig.colorParam);
+                                target.colorChangeSpeed = trig.floatParam;
+                                target.isColorChanging = true;
+                            } else {
+                                target.displayColor.set(trig.colorParam);
+                                target.isColorChanging = false;
+                            }
+                        }
+                    }
                 }
                 trig.triggered = true;
                 break;
@@ -176,14 +222,18 @@ public class DLTrigger {
             case CHANGE_AMBIENT_OVERLAY:
                 if (trig.colorParam != null) {
                     float transitionSpeed = trig.floatParam > 0 ? trig.floatParam : 1.2f;
-                    screen.setTargetEnvironmentColor(trig.colorParam, transitionSpeed);
+                    setTargetEnvironmentColor(screen, trig.colorParam, transitionSpeed);
                 }
                 trig.triggered = true;
                 break;
 
             case CHANGE_BACKGROUND_COLOR:
                 if (trig.colorParam != null) {
-                    screen.bgColor = trig.colorParam;
+                    if (trig.floatParam > 0f) {
+                        setTargetBgColor(screen, trig.colorParam, trig.floatParam);
+                    } else {
+                        setBgColorInstant(screen, trig.colorParam);
+                    }
                 }
                 trig.triggered = true;
                 break;
@@ -251,6 +301,16 @@ public class DLTrigger {
                 trig.triggered = true;
                 break;
 
+            case START_CAUSTICS:
+                screen.isCausticsActive = true;
+                trig.triggered = true;
+                break;
+
+            case STOP_CAUSTICS:
+                screen.isCausticsActive = false;
+                trig.triggered = true;
+                break;
+
             case START_FOG: {
                 float speed = trig.floatParam > 0 ? trig.floatParam : 1.5f;
                 DLFog.setFog(screen, trig.bottomAlpha, trig.topAlpha, trig.fogRadius, speed);
@@ -263,6 +323,13 @@ public class DLTrigger {
                 trig.triggered = true;
                 break;
             }
+
+            case SCENE_TRANSITION:
+                Color startCol = (trig.startColor != null) ? trig.startColor : screen.bgColor;
+                Color endCol = (trig.endColor != null) ? trig.endColor : startCol;
+                startSceneTransition(screen, startCol, endCol, trig.fadeInDuration, trig.holdDuration, trig.fadeOutDuration);
+                trig.triggered = true;
+                break;
 
             case WATER:
                 DLTrigger.triggerWater(screen, trig.floatParam);
@@ -286,81 +353,7 @@ public class DLTrigger {
         }
     }
 
-    public static void startParticle(DancingLineScreen screen, String particleName) {
-        String key = (particleName == null || particleName.isEmpty()) ? "fireflies" : particleName;
-        DLParticle p = screen.particles.get(key);
-        if (p != null) p.start();
-    }
-
-    public static void stopParticle(DancingLineScreen screen, String particleName) {
-        String key = (particleName == null || particleName.isEmpty()) ? "fireflies" : particleName;
-        DLParticle p = screen.particles.get(key);
-        if (p != null) p.stop();
-    }
-
-    public static void startAnimation(DancingLineScreen screen, String animName) {
-        if (animName == null || animName.isEmpty()) return;
-
-        for (int i = 0, n = screen.triggers.size; i < n; i++) {
-            DLTrigger trig = screen.triggers.get(i);
-            if (trig.moveSpeed > 0f && animName.equals(trig.animName)) {
-                trig.isAnimating = true;
-            }
-        }
-    }
-
-    public static void stopAnimation(DancingLineScreen screen, String animName) {
-        if (animName == null || animName.isEmpty()) return;
-
-        for (int i = 0, n = screen.triggers.size; i < n; i++) {
-            DLTrigger trig = screen.triggers.get(i);
-            if (trig.moveSpeed > 0f && animName.equals(trig.animName)) {
-                trig.isAnimating = false;
-            }
-        }
-    }
-
-    public static void startJump(DancingLineScreen screen) {
-        if (screen.isJumping) return;
-
-        if (screen.currentSegment != null) {
-            screen.currentSegment.add(new Vector2(screen.headPos));
-        }
-        screen.isJumping = true;
-
-        DLSkin.onPivotEvent(screen);
-    }
-
-    public static void stopJump(DancingLineScreen screen) {
-        if (!screen.isJumping) return;
-        screen.isJumping = false;
-
-        screen.currentSegment = new Array<>();
-        screen.currentSegment.add(new Vector2(screen.headPos));
-        screen.lineSegments.add(screen.currentSegment);
-
-        screen.spawnLandingDust(screen.headPos.x, screen.headPos.y);
-        DLSkin.onPivotEvent(screen);
-    }
-
-    public static void triggerWater(DancingLineScreen screen, float delaySeconds) {
-        if (screen.isDrowning) return;
-        startJump(screen);
-        screen.isDrowning = true;
-        screen.dieTimer = delaySeconds > 0 ? delaySeconds : 0.1f;
-
-        DLSkin.onPivotEvent(screen);
-    }
-
-    public static void triggerSky(DancingLineScreen screen, float delaySeconds) {
-        if (screen.isFalling) return;
-        startJump(screen);
-        screen.isFalling = true;
-        screen.dieTimer = delaySeconds > 0 ? delaySeconds : 0.1f;
-
-        DLSkin.onPivotEvent(screen);
-    }
-
+    // vice MASTER draw trigger
     public static void drawSingleTrigger(DancingLineScreen screen, DLTrigger trig) {
         if (trig.type == DLTrigger.Type.FINISH) {
             return;
@@ -377,10 +370,13 @@ public class DLTrigger {
                 ? MathUtils.sin(screen.oceanStateTime * 4f + trig.ripplePhase) * 1.5f
                 : 0f;
 
-            screen.game.batch.setColor(Color.WHITE);
+            if (trig.displayColor != null && trig.displayColor.a <= 0.005f) return; // Trong suốt hoàn toàn thì bỏ qua vẽ luôn
+
+            screen.game.batch.setColor(trig.displayColor != null ? trig.displayColor : Color.WHITE);
             screen.game.batch.draw(tex, trig.x, trig.y + bobY, originX, originY, trig.width, trig.height,
                 1f, 1f, trig.rotation + swimWiggle, 0, 0, tex.getWidth(), tex.getHeight(),
                 trig.flipX, trig.flipY);
+            screen.game.batch.setColor(Color.WHITE);
 
         } else if (trig.bounds != null) { // any polygons
             if (trig.type != DLTrigger.Type.OBSTACLE && trig.type != DLTrigger.Type.DECORATION && !screen.debugTriggers) {
@@ -399,7 +395,7 @@ public class DLTrigger {
 
 
                 // 2. Nếu có bật isCaustics, phủ thêm lớp vân tụ quang hòa trộn Additive lên trên
-                if (trig.isCaustics && screen.causticsAnimation != null) {
+                if (screen.isCausticsActive && trig.isCaustics && screen.causticsAnimation != null) {
                     TextureRegion currentFrame = screen.causticsAnimation.getKeyFrame(screen.oceanStateTime, true);
                     Texture caustTex = currentFrame.getTexture();
 
@@ -423,15 +419,16 @@ public class DLTrigger {
                     screen.game.batch.setColor(Color.WHITE);
                     screen.game.batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
                 }
-            } else { // polygon/triangle
+            } else { // polygon (3 or more)
                 float[] verts = p.getTransformedVertices();
-                if (verts.length == 6) {
-                    screen.drawer.filledTriangle(verts[0], verts[1], verts[2], verts[3], verts[4], verts[5]);
+                if (verts.length >= 6) {
+                    screen.drawer.filledPolygon(verts);
                 }
             }
         }
     }
 
+    // (shadow?)
     public static void drawTriggerShadow(DancingLineScreen screen, DLTrigger trig) {
         if (trig.texturePath != null) {
             Texture tex = screen.game.assets.get(trig.texturePath, Texture.class);
@@ -439,7 +436,10 @@ public class DLTrigger {
             float originX = trig.useCenterOrigin ? trig.width / 2f : 0f;
             float originY = trig.useCenterOrigin ? trig.height / 2f : 0f;
 
-            screen.game.batch.setColor(0.04f, 0.12f, 0.16f, 0.28f);
+            float alphaScale = (trig.displayColor != null) ? trig.displayColor.a : 1f;
+            if (alphaScale <= 0.005f) return;
+
+            screen.game.batch.setColor(0.04f, 0.12f, 0.16f, 0.28f * alphaScale);
             screen.game.batch.draw(
                 tex,
                 trig.x + trig.shadowOffsetX, trig.y + trig.shadowOffsetY + bobY,
@@ -466,10 +466,46 @@ public class DLTrigger {
             } else {
                 p.translate(trig.shadowOffsetX, trig.shadowOffsetY);
                 float[] verts = p.getTransformedVertices();
-                if (verts.length == 6) {
-                    screen.drawer.filledTriangle(verts[0], verts[1], verts[2], verts[3], verts[4], verts[5]);
+                if (verts.length >= 6) {
+                    screen.drawer.filledPolygon(verts);
                 }
                 p.translate(-trig.shadowOffsetX, -trig.shadowOffsetY);
+            }
+        }
+    }
+
+    // particle methods
+    public static void startParticle(DancingLineScreen screen, String particleName) {
+        String key = (particleName == null || particleName.isEmpty()) ? "fireflies" : particleName;
+        DLParticle p = screen.particles.get(key);
+        if (p != null) p.start();
+    }
+
+    public static void stopParticle(DancingLineScreen screen, String particleName) {
+        String key = (particleName == null || particleName.isEmpty()) ? "fireflies" : particleName;
+        DLParticle p = screen.particles.get(key);
+        if (p != null) p.stop();
+    }
+
+    // animation methods
+    public static void startAnimation(DancingLineScreen screen, String animName) {
+        if (animName == null || animName.isEmpty()) return;
+
+        for (int i = 0, n = screen.triggers.size; i < n; i++) {
+            DLTrigger trig = screen.triggers.get(i);
+            if (trig.moveSpeed > 0f && animName.equals(trig.animName)) {
+                trig.isAnimating = true;
+            }
+        }
+    }
+
+    public static void stopAnimation(DancingLineScreen screen, String animName) {
+        if (animName == null || animName.isEmpty()) return;
+
+        for (int i = 0, n = screen.triggers.size; i < n; i++) {
+            DLTrigger trig = screen.triggers.get(i);
+            if (trig.moveSpeed > 0f && animName.equals(trig.animName)) {
+                trig.isAnimating = false;
             }
         }
     }
@@ -477,6 +513,19 @@ public class DLTrigger {
     public static void updateMovingTriggers(DancingLineScreen screen, float delta) {
         for (int i = 0, n = screen.triggers.size; i < n; i++) {
             DLTrigger trig = screen.triggers.get(i);
+
+            // change obj color?
+            if (trig.isColorChanging) {
+                trig.displayColor.lerp(trig.targetDisplayColor, Math.min(1f, delta * trig.colorChangeSpeed));
+                if (Math.abs(trig.displayColor.r - trig.targetDisplayColor.r) < 0.002f
+                    && Math.abs(trig.displayColor.g - trig.targetDisplayColor.g) < 0.002f
+                    && Math.abs(trig.displayColor.b - trig.targetDisplayColor.b) < 0.002f
+                    && Math.abs(trig.displayColor.a - trig.targetDisplayColor.a) < 0.002f) {
+                    trig.displayColor.set(trig.targetDisplayColor);
+                    trig.isColorChanging = false;
+                }
+            }
+
             if (trig.moveSpeed <= 0f || !trig.isAnimating) continue;
 
             float currentSpeed = trig.isTurning ? 0.65f*trig.moveSpeed : trig.moveSpeed;
@@ -514,5 +563,186 @@ public class DLTrigger {
         trig.isTurning = false;
         trig.startX = trig.x;
         trig.startY = trig.y;
+    }
+
+    // jump (fall) method
+    public static void startJump(DancingLineScreen screen) {
+        if (screen.isJumping) return;
+
+        if (screen.currentSegment != null) {
+            screen.currentSegment.add(new Vector2(screen.headPos));
+        }
+        screen.isJumping = true;
+
+        DLSkin.onPivotEvent(screen);
+    }
+
+    public static void stopJump(DancingLineScreen screen) {
+        if (!screen.isJumping) return;
+        screen.isJumping = false;
+
+        screen.currentSegment = new Array<>();
+        screen.currentSegment.add(new Vector2(screen.headPos));
+        screen.lineSegments.add(screen.currentSegment);
+
+        screen.spawnLandingDust(screen.headPos.x, screen.headPos.y);
+        DLSkin.onPivotEvent(screen);
+    }
+
+    // (water)
+    public static void triggerWater(DancingLineScreen screen, float delaySeconds) {
+        if (screen.isDrowning) return;
+        startJump(screen);
+        screen.isDrowning = true;
+        screen.dieTimer = delaySeconds > 0 ? delaySeconds : 0.1f;
+
+        DLSkin.onPivotEvent(screen);
+    }
+
+    // (sky)
+    public static void triggerSky(DancingLineScreen screen, float delaySeconds) {
+        if (screen.isFalling) return;
+        startJump(screen);
+        screen.isFalling = true;
+        screen.dieTimer = delaySeconds > 0 ? delaySeconds : 0.1f;
+
+        DLSkin.onPivotEvent(screen);
+    }
+
+    // ambient/environment
+    public static void updateAmbientColor(DancingLineScreen screen, float delta) {
+        if (!screen.currentColor.equals(screen.targetColor)) {
+            screen.currentColor.lerp(screen.targetColor, delta * screen.colorTransitionSpeed);
+        }
+    }
+
+    public static void drawAmbientOverlay(DancingLineScreen screen) {
+        if (screen.currentColor.a <= 0.01f) return;
+
+        float cos = Math.abs(MathUtils.cosDeg(screen.currentCamAngle));
+        float sin = Math.abs(MathUtils.sinDeg(screen.currentCamAngle));
+        float viewW = screen.camera.viewportWidth * screen.camera.zoom;
+        float viewH = screen.camera.viewportHeight * screen.camera.zoom;
+
+        float width = viewW * cos + viewH * sin;
+        float height = viewW * sin + viewH * cos;
+        float x = screen.camera.position.x - width / 2f;
+        float y = screen.camera.position.y - height / 2f;
+
+        screen.drawer.setColor(screen.currentColor);
+        screen.drawer.filledRectangle(x, y, width, height);
+    }
+
+    public static void setEnvironmentColorInstant(DancingLineScreen screen, Color newColor) {
+        screen.currentColor.set(newColor);
+        screen.targetColor.set(newColor);
+    }
+    public static void setTargetEnvironmentColor(DancingLineScreen screen, Color newColor) {
+        screen.targetColor.set(newColor);
+    }
+    public static void setTargetEnvironmentColor(DancingLineScreen screen, Color newColor, float speed) {
+        screen.targetColor.set(newColor);
+        screen.colorTransitionSpeed = speed;
+    }
+
+    // background
+    public static void setBgColorInstant(DancingLineScreen screen, Color c) {
+        screen.bgColor.set(c);
+        screen.targetBgColor.set(c);
+        screen.isBgColorTransitioning = false;
+    }
+
+    public static void setTargetBgColor(DancingLineScreen screen, Color c, float speed) {
+        screen.targetBgColor.set(c);
+        screen.bgColorSpeed = speed;
+        screen.isBgColorTransitioning = true;
+    }
+
+    public static void setRoadColorInstant(DancingLineScreen screen, Color c) {
+        screen.roadColor.set(c);
+        screen.targetRoadColor.set(c);
+    }
+
+    public static void setTargetRoadColor(DancingLineScreen screen, Color c, float speed) {
+        screen.targetRoadColor.set(c);
+        screen.roadColorSpeed = speed;
+    }
+
+    public static void startSceneTransition(DancingLineScreen screen, Color startColor, Color endColor,
+                                            float fadeIn, float hold, float fadeOut) {
+        screen.transStartColor.set(startColor.r, startColor.g, startColor.b, 1f);
+        screen.transEndColor.set(endColor.r, endColor.g, endColor.b, 1f);
+        screen.transitionColor.set(startColor.r, startColor.g, startColor.b, 0f);
+
+        screen.transFadeIn = Math.max(0.01f, fadeIn);
+        screen.transHold = Math.max(0f, hold);
+        screen.transFadeOut = Math.max(0.01f, fadeOut);
+        screen.transitionTimer = 0f;
+        screen.isTransitioning = true;
+    }
+
+    public static void updateSceneTransition(DancingLineScreen screen, float delta) {
+        if (screen.isBgColorTransitioning) {
+            screen.bgColor.lerp(screen.targetBgColor, Math.min(1f, delta * screen.bgColorSpeed));
+            if (Math.abs(screen.bgColor.r - screen.targetBgColor.r) < 0.002f
+                && Math.abs(screen.bgColor.g - screen.targetBgColor.g) < 0.002f
+                && Math.abs(screen.bgColor.b - screen.targetBgColor.b) < 0.002f) {
+                screen.bgColor.set(screen.targetBgColor);
+                screen.isBgColorTransitioning = false;
+            }
+        }
+
+        if (!screen.isTransitioning) return;
+
+        screen.transitionTimer += delta;
+        float total = screen.transFadeIn + screen.transHold + screen.transFadeOut;
+
+        if (screen.transitionTimer <= screen.transFadeIn) {
+            // Pha 1: Sương dâng lên với màu nền cũ
+            float t = screen.transitionTimer / screen.transFadeIn;
+            screen.transitionColor.set(
+                screen.transStartColor.r,
+                screen.transStartColor.g,
+                screen.transStartColor.b,
+                Interpolation.sineIn.apply(t)
+            );
+        } else if (screen.transitionTimer <= screen.transFadeIn + screen.transHold) {
+            // Pha 2: Sương giữ kín 100% và chuyển sắc dần sang màu nền mới
+            float t = (screen.transHold > 0f) ? (screen.transitionTimer - screen.transFadeIn) / screen.transHold : 1f;
+            float smoothT = Interpolation.sine.apply(MathUtils.clamp(t, 0f, 1f));
+            screen.transitionColor.r = MathUtils.lerp(screen.transStartColor.r, screen.transEndColor.r, smoothT);
+            screen.transitionColor.g = MathUtils.lerp(screen.transStartColor.g, screen.transEndColor.g, smoothT);
+            screen.transitionColor.b = MathUtils.lerp(screen.transStartColor.b, screen.transEndColor.b, smoothT);
+            screen.transitionColor.a = 1f;
+        } else if (screen.transitionTimer <= total) {
+            // Pha 3: Sương tan dần với màu nền mới
+            float t = (screen.transitionTimer - screen.transFadeIn - screen.transHold) / screen.transFadeOut;
+            screen.transitionColor.set(
+                screen.transEndColor.r,
+                screen.transEndColor.g,
+                screen.transEndColor.b,
+                1f - Interpolation.sineOut.apply(t)
+            );
+        } else {
+            screen.transitionColor.a = 0f;
+            screen.isTransitioning = false;
+        }
+    }
+
+    public static void drawSceneTransition(DancingLineScreen screen) {
+        if (!screen.isTransitioning || screen.transitionColor.a <= 0.005f) return;
+
+        float cos = Math.abs(MathUtils.cosDeg(screen.currentCamAngle));
+        float sin = Math.abs(MathUtils.sinDeg(screen.currentCamAngle));
+        float viewW = screen.camera.viewportWidth * screen.camera.zoom;
+        float viewH = screen.camera.viewportHeight * screen.camera.zoom;
+
+        float width = viewW * cos + viewH * sin;
+        float height = viewW * sin + viewH * cos;
+        float x = screen.camera.position.x - width / 2f;
+        float y = screen.camera.position.y - height / 2f;
+
+        screen.drawer.setColor(screen.transitionColor);
+        screen.drawer.filledRectangle(x, y, width, height);
     }
 }

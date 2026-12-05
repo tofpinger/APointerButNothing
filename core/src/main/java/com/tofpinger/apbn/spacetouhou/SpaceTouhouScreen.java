@@ -26,7 +26,6 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Pool;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.tofpinger.apbn.APointerButNothing;
 import com.tofpinger.apbn.progress.Chapter;
@@ -65,7 +64,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     private final OrthographicCamera gameCamera;
     private final Viewport gameViewport;
     private final Viewport hudViewport;
-    private final Viewport edgeViewport = new ScreenViewport();
+    private final Viewport edgeViewport = new FitViewport(APointerButNothing.V_WIDTH, APointerButNothing.V_HEIGHT);
     private final Stage hudStage;
     private ShapeDrawer shapes;
     private ShaderProgram deathShader;
@@ -720,10 +719,10 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         hudViewport.getCamera().position.sub(shakeX, shakeY, 0f);
         hudViewport.getCamera().update();
         game.batch.setColor(Color.WHITE);
-        // Include the letterboxing so the timeline touches the actual window edge.
+        // Thanh thời gian bám mép dưới của cùng khung 16:9 với HUD và gameplay.
         edgeViewport.apply();
-        float pixelShakeX = shakeX * gameViewport.getScreenWidth() / APointerButNothing.V_WIDTH;
-        float pixelShakeY = shakeY * gameViewport.getScreenHeight() / APointerButNothing.V_HEIGHT;
+        float pixelShakeX = shakeX;
+        float pixelShakeY = shakeY;
         edgeViewport.getCamera().position.add(pixelShakeX, pixelShakeY, 0f);
         edgeViewport.getCamera().update();
         game.batch.setProjectionMatrix(edgeViewport.getCamera().combined);

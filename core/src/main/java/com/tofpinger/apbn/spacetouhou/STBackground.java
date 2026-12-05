@@ -13,6 +13,7 @@ import com.badlogic.gdx.graphics.glutils.ShaderProgram;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.tofpinger.apbn.APointerButNothing;
+import com.tofpinger.apbn.ui.GameFrame;
 import space.earlygrey.shapedrawer.ShapeDrawer;
 
 /** Nhóm nền Touhou: sao, lịch hiệu ứng, bộ lọc toàn màn hình và hố galaxy. */
@@ -171,7 +172,8 @@ final class STBackground {
 
     void applyScreenFilters(SpriteBatch batch, float width, float height) {
         if (strength[GLITCH] <= 0.001f && impactRemaining <= 0f) return;
-        int pixelWidth = Gdx.graphics.getBackBufferWidth(), pixelHeight = Gdx.graphics.getBackBufferHeight();
+        int backWidth = Gdx.graphics.getBackBufferWidth(), backHeight = Gdx.graphics.getBackBufferHeight();
+        int pixelWidth = GameFrame.width(backWidth, backHeight), pixelHeight = GameFrame.height(backWidth, backHeight);
         if (pixelWidth <= 0 || pixelHeight <= 0) return;
         if (frameCopy == null) {
             // A 1x1 TextureRegion contracts its UVs in libGDX; start at 2x2
@@ -191,7 +193,8 @@ final class STBackground {
             frameWidth = pixelWidth;
             frameHeight = pixelHeight;
         }
-        Gdx.gl.glCopyTexSubImage2D(GL20.GL_TEXTURE_2D, 0, 0, 0, 0, 0, pixelWidth, pixelHeight);
+        Gdx.gl.glCopyTexSubImage2D(GL20.GL_TEXTURE_2D, 0, 0, 0,
+            (backWidth - pixelWidth) / 2, (backHeight - pixelHeight) / 2, pixelWidth, pixelHeight);
         ShaderProgram previousShader = batch.getShader();
         boolean blended = batch.isBlendingEnabled();
         batch.setShader(glitchFilter);

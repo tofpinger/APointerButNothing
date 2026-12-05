@@ -8,17 +8,17 @@ import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.Disposable;
-import com.badlogic.gdx.utils.ScreenUtils;
 import com.tofpinger.apbn.APointerButNothing;
 import com.tofpinger.apbn.progress.Chapter;
 
-/** Menu trong màn chơi: tạm dừng hoặc thử lại sau khi thua, dùng chung cho cả hai game. */
+/** Menu trong màn chơi: tạm dừng hoặc thử lại sau khi thua, dùng chung cho game và các cảnh truyện. */
 public final class GameMenu extends InputAdapter implements Disposable {
     private static final float COUNTDOWN_SECONDS = 3f;
     private final APointerButNothing game;
     private final Chapter chapter;
     private final Runnable restart;
     private final MenuView view;
+    private final Runnable pauseAudio, resumeAudio;
     private InputMultiplexer gameplayInput;
     private Music music;
     private TextureRegion snapshot;
@@ -33,6 +33,13 @@ public final class GameMenu extends InputAdapter implements Disposable {
     private boolean resumedThisFrame;
 
     public GameMenu(APointerButNothing game, Chapter chapter, Runnable restart) {
+        this(game, chapter, restart, () -> {}, () -> {});
+    }
+
+    public GameMenu(APointerButNothing game, Chapter chapter, Runnable restart,
+                    Runnable pauseAudio, Runnable resumeAudio) {
+        this.pauseAudio = pauseAudio;
+        this.resumeAudio = resumeAudio;
         this.game = game;
         this.chapter = chapter;
         this.restart = restart;
@@ -63,6 +70,7 @@ public final class GameMenu extends InputAdapter implements Disposable {
         requested = true;
         if (!counting) musicWasPlaying = music != null && music.isPlaying();
         if (musicWasPlaying) music.pause();
+        pauseAudio.run();
         Gdx.input.setInputProcessor(view);
     }
 
@@ -142,7 +150,7 @@ public final class GameMenu extends InputAdapter implements Disposable {
         if ((!requested && !countdownRequested)
             || Gdx.graphics.getBackBufferWidth() <= 0 || Gdx.graphics.getBackBufferHeight() <= 0) return;
         releaseSnapshot();
-        snapshot = ScreenUtils.getFrameBufferTexture();
+        snapshot = GameFrame.capture();
         if (countdownRequested) {
             countdownRequested = false;
             beginCountdown();
@@ -167,6 +175,7 @@ public final class GameMenu extends InputAdapter implements Disposable {
         resumedThisFrame = true;
         Gdx.input.setInputProcessor(gameplayInput);
         if (musicWasPlaying && music != null) music.play();
+        resumeAudio.run();
         releaseSnapshot();
     }
 

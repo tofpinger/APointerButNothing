@@ -5,7 +5,7 @@ import com.badlogic.gdx.Preferences;
 
 /** Lưu điểm tiếp tục, các phần đã mở và đã hoàn thành, độc lập với vòng đời của Screen. */
 public final class GameProgress {
-    private static final int SAVE_VERSION = 2;
+    private static final int SAVE_VERSION = 3;
     private final Preferences preferences;
 
     public GameProgress() {
@@ -71,6 +71,9 @@ public final class GameProgress {
         if (preferences.getInteger("version", 0) >= SAVE_VERSION) return;
         Chapter saved = Chapter.fromId(preferences.getString("chapter", Chapter.firstAvailable().id));
         if (hasSave()) unlockThrough(saved);
+        for (Chapter chapter : Chapter.values()) {
+            if (preferences.getBoolean("unlocked." + chapter.id, false)) unlockThrough(chapter);
+        }
         for (Chapter chapter : Chapter.values()) {
             if (!isCompleted(chapter)) continue;
             unlockThrough(chapter);

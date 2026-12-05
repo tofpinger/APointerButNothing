@@ -5,7 +5,6 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -18,7 +17,6 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Disposable;
-import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.tofpinger.apbn.APointerButNothing;
 import space.earlygrey.shapedrawer.ShapeDrawer;
@@ -34,7 +32,6 @@ public final class MenuView extends InputAdapter implements Disposable {
 
     private final APointerButNothing game;
     private final FitViewport viewport = new FitViewport(1280, 720);
-    private final OrthographicCamera screenCamera = new OrthographicCamera();
     private final GlyphLayout layout = new GlyphLayout();
     private final Vector2 pointer = new Vector2();
     private final Texture pixel;
@@ -160,7 +157,7 @@ public final class MenuView extends InputAdapter implements Disposable {
         game.batch.setColor(Color.WHITE);
     }
 
-    // Vẽ cùng một nền cho menu và đếm ngược, phủ hết mép cửa sổ ở mọi độ phân giải.
+    // Menu và đếm ngược giữ cùng khung 16:9 với ảnh chụp vùng chơi.
     private void drawBackdrop(TextureRegion snapshot, float opacity) {
         game.batch.setShader(null);
         game.batch.setColor(Color.WHITE);
@@ -169,18 +166,13 @@ public final class MenuView extends InputAdapter implements Disposable {
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getBackBufferWidth(), Gdx.graphics.getBackBufferHeight());
         Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-        screenCamera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        game.batch.setProjectionMatrix(screenCamera.combined);
+        viewport.apply();
+        game.batch.setProjectionMatrix(viewport.getCamera().combined);
         game.batch.begin();
-        if (snapshot != null) {
-            Vector2 size = Scaling.fit.apply(snapshot.getRegionWidth(), snapshot.getRegionHeight(),
-                Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-            game.batch.draw(snapshot, (Gdx.graphics.getWidth() - size.x) / 2f,
-                (Gdx.graphics.getHeight() - size.y) / 2f, size.x, size.y);
-        }
+        if (snapshot != null) game.batch.draw(snapshot, 0f, 0f, 1280f, 720f);
         if (opacity > 0f) {
             shapes.setColor(0f, 0f, 0f, opacity);
-            shapes.filledRectangle(0f, 0f, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+            shapes.filledRectangle(0f, 0f, 1280f, 720f);
         }
         game.batch.end();
     }

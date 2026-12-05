@@ -2,13 +2,13 @@ package com.tofpinger.apbn.progress;
 
 /** Thứ tự cốt truyện và mã lưu ổn định; chỉ mở các chương đã có Screen. */
 public enum Chapter {
-    ROOM("room", "I. Căn phòng tối", "Cốt truyện", "", false),
-    DANCING_LINE("dancing-line", "II. Con đường bất tận", "Dancing Line",
+    ROOM("room", "I. Căn phòng tối", "Căn phòng tối", "Chuột trái: chọn / kéo thả / tiếp lời\nEsc / P: tạm dừng    ·    R: chơi lại cảnh", true),
+    DANCING_LINE("dancing-line", "II. Con đường bất tận", "Con đường bất tận",
         "Space / mũi tên lên / chuột trái: bắt đầu và đổi hướng\nR: chơi lại    ·    Esc / P: tạm dừng", true),
-    HORIZON("horizon", "III. Bên kia chân trời", "Cốt truyện", "", false),
-    SPACE_TOUHOU("space-touhou", "IV. Tận cùng vũ trụ", "Space Touhou",
+    HORIZON("horizon", "III. Bên kia chân trời", "Bên kia chân trời", "Chuột trái: chọn / kéo thả / tiếp lời\nEsc / P: tạm dừng    ·    R: chơi lại cảnh", true),
+    SPACE_TOUHOU("space-touhou", "IV. Tận cùng vũ trụ", "Tận cùng vũ trụ",
         "WASD / phím mũi tên: di chuyển\nSpace / chuột trái: bắn    ·    Shift: tăng tốc\nR: chơi lại    ·    Esc / P: tạm dừng", true),
-    EPILOGUE("epilogue", "V. Kết thúc?", "Cốt truyện", "", false);
+    EPILOGUE("epilogue", "V. Kết thúc?", "Kết thúc?", "Chuột trái: chọn / kéo thả / tiếp lời\nEsc / P: tạm dừng    ·    R: chơi lại cảnh", true);
 
     public final String id;
     public final String title;

@@ -535,6 +535,58 @@ float lineWidth = 16f;
 //                            45f * MathUtils.degreesToRadians);
 //        }
 
+        drawScenery();
+
+        // Draw oneshot particles (landing dust) BELOW skin
+        for (int idx = 0; idx < activeOneShotParticles.size; idx++) {
+            activeOneShotParticles.get(idx).draw(game.batch);
+        }
+
+        // Draw skin
+        DLSkin.draw(this);
+
+        // Draw particle effects ABOVE (yes AFFECTED by ambient overlay)
+        for (DLParticle p : particles.values()) {
+            if (!p.isBehind) p.draw(game.batch);
+        }
+
+        // Draw TOP fog
+        DLFog.drawTopRevealFog(this);
+
+        // Draw ambient overlay
+        DLTrigger.drawAmbientOverlay(this);
+
+        // Draw scene transition
+        DLTrigger.drawSceneTransition(this);
+
+        game.batch.end();
+
+        // Draw other UI/Actor components
+        if (state != GameState.READY) controlsFade = Math.max(0f, controlsFade - delta / CONTROLS_FADE_DURATION);
+        controlsPanel.getColor().a = 0.82f * controlsFade;
+        controlsPanel.setVisible(controlsFade > 0f && (state == GameState.READY || state == GameState.PLAYING));
+        stage.getViewport().apply();
+        stage.act(delta);
+        stage.draw();
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) && isRecorderOn) {
+            saveLevelToJson();
+        }
+
+//        debugRendered = true;
+        if (state == GameState.GAME_OVER) {
+            failureDelay += delta;
+            if (failureDelay >= 0.6f) gameMenu.requestFailure("");
+        }
+        gameMenu.afterRender();
+        // Chờ line chạy hết đoạn thắng rồi mới bàn giao sang phần kế tiếp.
+        if (state == GameState.VICTORY && headPos.dst(finishPoint) >= 1000f) {
+            game.completeChapter(Chapter.DANCING_LINE);
+        }
+    }
+
+    // Cùng một thứ tự vẽ nước/bóng cho gameplay và ký ức ở chương V.
+    void drawScenery() {
         // Draw triggers
         int i = 0;
         while (i < triggers.size) {
@@ -589,52 +641,6 @@ float lineWidth = 16f;
             }
         }
 
-        // Draw oneshot particles (landing dust) BELOW skin
-        for (int idx = 0; idx < activeOneShotParticles.size; idx++) {
-            activeOneShotParticles.get(idx).draw(game.batch);
-        }
-
-        // Draw skin
-        DLSkin.draw(this);
-
-        // Draw particle effects ABOVE (yes AFFECTED by ambient overlay)
-        for (DLParticle p : particles.values()) {
-            if (!p.isBehind) p.draw(game.batch);
-        }
-
-        // Draw TOP fog
-        DLFog.drawTopRevealFog(this);
-
-        // Draw ambient overlay
-        DLTrigger.drawAmbientOverlay(this);
-
-        // Draw scene transition
-        DLTrigger.drawSceneTransition(this);
-
-        game.batch.end();
-
-        // Draw other UI/Actor components
-        if (state != GameState.READY) controlsFade = Math.max(0f, controlsFade - delta / CONTROLS_FADE_DURATION);
-        controlsPanel.getColor().a = 0.82f * controlsFade;
-        controlsPanel.setVisible(controlsFade > 0f && (state == GameState.READY || state == GameState.PLAYING));
-        stage.getViewport().apply();
-        stage.act(delta);
-        stage.draw();
-
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) && isRecorderOn) {
-            saveLevelToJson();
-        }
-
-//        debugRendered = true;
-        if (state == GameState.GAME_OVER) {
-            failureDelay += delta;
-            if (failureDelay >= 0.6f) gameMenu.requestFailure("");
-        }
-        gameMenu.afterRender();
-        // Chờ line chạy hết đoạn thắng rồi mới bàn giao sang phần kế tiếp.
-        if (state == GameState.VICTORY && headPos.dst(finishPoint) >= 1000f) {
-            game.completeChapter(Chapter.DANCING_LINE);
-        }
     }
 
     @Override

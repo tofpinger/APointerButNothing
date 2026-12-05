@@ -12,10 +12,14 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
 import com.tofpinger.apbn.dancingline.DancingLineScreen;
+import com.tofpinger.apbn.intro.IntroScreen;
+import com.tofpinger.apbn.interlude.HorizonInterludeScreen;
+import com.tofpinger.apbn.ending.EpilogueScreen;
 import com.tofpinger.apbn.progress.Chapter;
 import com.tofpinger.apbn.progress.GameProgress;
 import com.tofpinger.apbn.spacetouhou.SpaceTouhouScreen;
 import com.tofpinger.apbn.ui.MainMenuScreen;
+import com.tofpinger.apbn.ui.GameFrame;
 
 public class APointerButNothing extends Game {
     public static final int V_WIDTH = 1280;
@@ -40,6 +44,12 @@ public class APointerButNothing extends Game {
 //        DLLevelConverter.convertOldLevelToTiled("levels/sunnyrain.json", "levels/sunnyrain_tiled.json");
 
         openMainMenu();
+    }
+
+    @Override
+    public void render() {
+        super.render();
+        GameFrame.clearBars();
     }
 
     @Override
@@ -99,7 +109,9 @@ public class APointerButNothing extends Game {
         Screen next = switch (chapter) {
             case DANCING_LINE -> new DancingLineScreen(this);
             case SPACE_TOUHOU -> new SpaceTouhouScreen(this);
-            case ROOM, HORIZON, EPILOGUE -> throw new IllegalArgumentException("Chương này chưa có Screen.");
+            case ROOM -> new IntroScreen(this);
+            case HORIZON -> new HorizonInterludeScreen(this);
+            case EPILOGUE -> new EpilogueScreen(this);
         };
         safeSetScreen(next);
         progress.start(chapter);

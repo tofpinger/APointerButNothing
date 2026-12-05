@@ -540,11 +540,16 @@ public class DLTrigger {
         if (!hasAnyShadow) return;
 
         screen.game.batch.flush();
-        screen.shadowFbo.begin();
+        screen.shadowMaskFbo.begin();
         Gdx.gl.glClearColor(0f, 0f, 0f, 0f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         screen.viewport.apply();
 
+        // Khóa kênh Alpha theo công thức hợp nhất (Union) để không bao giờ bị thủng lỗ
+        screen.game.batch.setBlendFunctionSeparate(
+            GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA,
+            GL20.GL_ONE, GL20.GL_ONE_MINUS_SRC_ALPHA
+        );
         for (int j = startIdx; j < endIdx; j++) {
             DLTrigger t = screen.triggers.get(j);
             if (t.castShadow && !t.shadowUnderWater && t.type != Type.FINISH) {
@@ -552,18 +557,16 @@ public class DLTrigger {
             }
         }
         screen.game.batch.flush();
-        screen.shadowFbo.end();
+        screen.game.batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+        screen.shadowMaskFbo.end();
 
-        blitShadowFbo(screen, r, g, b, alpha);
+        blitFbo(screen, screen.shadowMaskFbo, r, g, b, alpha, false);
     }
 
     // for part 4 (water scene)
-// [underWaterStart, waterSurfaceIdx): sinh vật bơi dưới nước (cá, rùa)
-// waterSurfaceIdx: tấm mặt nước (isWaterSurface)
-// (waterSurfaceIdx, waterGroupEnd): vật nổi trên mặt nước (bèo, cầu)
     public static void drawWaterScenePass(DancingLineScreen screen, int underWaterStart, int waterSurfaceIdx,
                                           int waterGroupEnd, float r, float g, float b, float alpha) {
-        // pass 1: fish, turtles, lily pads
+        // PASS 1: all bottom shadow (fish, turtles, lily pads) merges to 1 shadowMaskFbo
         boolean hasBottomShadow = false;
         for (int j = underWaterStart; j < waterGroupEnd; j++) {
             DLTrigger t = screen.triggers.get(j);
@@ -574,11 +577,15 @@ public class DLTrigger {
         }
         if (hasBottomShadow) {
             screen.game.batch.flush();
-            screen.shadowFbo.begin();
+            screen.shadowMaskFbo.begin();
             Gdx.gl.glClearColor(0f, 0f, 0f, 0f);
             Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
             screen.viewport.apply();
 
+            screen.game.batch.setBlendFunctionSeparate(
+                GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA,
+                GL20.GL_ONE, GL20.GL_ONE_MINUS_SRC_ALPHA
+            );
             for (int j = underWaterStart; j < waterGroupEnd; j++) {
                 DLTrigger t = screen.triggers.get(j);
                 if (t.castShadow && t.shadowUnderWater && t.type != Type.FINISH) {
@@ -586,60 +593,110 @@ public class DLTrigger {
                 }
             }
             screen.game.batch.flush();
-            screen.shadowFbo.end();
+            screen.game.batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+            screen.shadowMaskFbo.end();
 
-            blitShadowFbo(screen, r, g, b, alpha);
+            blitFbo(screen, screen.shadowMaskFbo, r, g, b, alpha, false);
         }
 
-        // pass 2: shadow ONLY on obj bodies
+        // PASS 2: draw fish/lily pads to shadowFbo -> lily pad shadows to shadowMaskFbo -> project to fish/turtle bodies
         if (underWaterStart < waterSurfaceIdx) {
+            // merge shadows of floating obj (lily pads, bridge?) to 1 mask
+            boolean hasSurfaceShadow = false;
+            for (int j = waterSurfaceIdx + 1; j < waterGroupEnd; j++) {
+                DLTrigger t = screen.triggers.get(j);
+                if (t.castShadow && t.shadowUnderWater && t.type != Type.FINISH) {
+                    hasSurfaceShadow = true;
+                    break;
+                }
+            }
+            if (hasSurfaceShadow) {
+                screen.game.batch.flush();
+                screen.shadowMaskFbo.begin();
+                Gdx.gl.glClearColor(0f, 0f, 0f, 0f);
+                Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+                screen.viewport.apply();
+
+                screen.game.batch.setBlendFunctionSeparate(
+                    GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA,
+                    GL20.GL_ONE, GL20.GL_ONE_MINUS_SRC_ALPHA
+                );
+                for (int j = waterSurfaceIdx + 1; j < waterGroupEnd; j++) {
+                    DLTrigger t = screen.triggers.get(j);
+                    if (t.castShadow && t.shadowUnderWater && t.type != Type.FINISH) {
+                        drawTriggerShadow(screen, t, 1f, 1f, 1f, 1f);
+                    }
+                }
+                screen.game.batch.flush();
+                screen.shadowMaskFbo.end();
+            }
+
+            // underwater obj to shadowFbo (premultiplied alpha)
             screen.game.batch.flush();
             screen.shadowFbo.begin();
             Gdx.gl.glClearColor(0f, 0f, 0f, 0f);
             Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
             screen.viewport.apply();
 
-            // (fish, turtles)
+            screen.game.batch.setBlendFunctionSeparate(
+                GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA,
+                GL20.GL_ONE, GL20.GL_ONE_MINUS_SRC_ALPHA
+            );
             for (int j = underWaterStart; j < waterSurfaceIdx; j++) {
                 drawSingleTrigger(screen, screen.triggers.get(j));
             }
             screen.game.batch.flush();
 
-            // (avoid shadow in this pass not go to bottom)
-            screen.game.batch.setBlendFunctionSeparate(
-                GL20.GL_DST_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA,
-                GL20.GL_ZERO, GL20.GL_ONE
-            );
-            for (int j = waterSurfaceIdx + 1; j < waterGroupEnd; j++) {
-                DLTrigger t = screen.triggers.get(j);
-                if (t.castShadow && t.shadowUnderWater && t.type != Type.FINISH) {
-                    // premultiplied rgb with alpha to match GL_DST_ALPHA
-                    drawTriggerShadow(screen, t, r * alpha, g * alpha, b * alpha, alpha);
-                }
+            // project to correct regions having fish/turtle bodies
+            if (hasSurfaceShadow) {
+                screen.game.batch.setBlendFunctionSeparate(
+                    GL20.GL_DST_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA,
+                    GL20.GL_ZERO, GL20.GL_ONE
+                );
+                int maskW = screen.shadowMaskFbo.getWidth();
+                int maskH = screen.shadowMaskFbo.getHeight();
+                Gdx.gl.glViewport(0, 0, maskW, maskH);
+                screen.screenMatrix.setToOrtho2D(0, 0, maskW, maskH);
+                screen.game.batch.setProjectionMatrix(screen.screenMatrix);
+
+                screen.game.batch.setColor(r * alpha, g * alpha, b * alpha, alpha);
+                screen.game.batch.draw(screen.shadowMaskFbo.getColorBufferTexture(), 0, 0, maskW, maskH, 0f, 0f, 1f, 1f);
+                screen.game.batch.flush();
+
+                screen.viewport.apply();
+                screen.game.batch.setProjectionMatrix(screen.camera.combined);
             }
-            screen.game.batch.flush();
+
             screen.game.batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
             screen.shadowFbo.end();
 
-            // (draw fish/turtles already has lily pads shadow on bodies)
-            blitShadowFbo(screen, 1f, 1f, 1f, 1f);
+            // blit fish/turtle layer (premultiplied) to screen
+            blitFbo(screen, screen.shadowFbo, 1f, 1f, 1f, 1f, true);
         }
 
-        // pass 3: draw water surface
+        // PASS 3: draw above water surface
         drawSingleTrigger(screen, screen.triggers.get(waterSurfaceIdx));
     }
 
-    private static void blitShadowFbo(DancingLineScreen screen, float r, float g, float b, float alpha) {
-        int fboW = screen.shadowFbo.getWidth();
-        int fboH = screen.shadowFbo.getHeight();
+    private static void blitFbo(DancingLineScreen screen, com.badlogic.gdx.graphics.glutils.FrameBuffer fbo,
+                                float r, float g, float b, float alpha, boolean isPremultiplied) {
+        int fboW = fbo.getWidth();
+        int fboH = fbo.getHeight();
         Gdx.gl.glViewport(0, 0, fboW, fboH);
         screen.screenMatrix.setToOrtho2D(0, 0, fboW, fboH);
         screen.game.batch.setProjectionMatrix(screen.screenMatrix);
 
+        if (isPremultiplied) {
+            screen.game.batch.setBlendFunction(GL20.GL_ONE, GL20.GL_ONE_MINUS_SRC_ALPHA);
+        } else {
+            screen.game.batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+        }
+
         screen.game.batch.setColor(r, g, b, alpha);
-        screen.game.batch.draw(screen.shadowFbo.getColorBufferTexture(), 0, 0, fboW, fboH, 0f, 0f, 1f, 1f);
+        screen.game.batch.draw(fbo.getColorBufferTexture(), 0, 0, fboW, fboH, 0f, 0f, 1f, 1f);
         screen.game.batch.flush();
 
+        screen.game.batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
         screen.game.batch.setColor(Color.WHITE);
         screen.viewport.apply();
         screen.game.batch.setProjectionMatrix(screen.camera.combined);

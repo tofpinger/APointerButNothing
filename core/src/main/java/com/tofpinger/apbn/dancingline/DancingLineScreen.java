@@ -34,6 +34,7 @@ public class DancingLineScreen extends ScreenAdapter {
 
     // Shadow frame buffer decl
     FrameBuffer shadowFbo;
+    FrameBuffer shadowMaskFbo;
     final Matrix4 screenMatrix = new Matrix4();
 
     // Camera & Viewport decl
@@ -224,6 +225,7 @@ float lineWidth = 16f;
         int bbW = Math.max(1, Gdx.graphics.getBackBufferWidth());
         int bbH = Math.max(1, Gdx.graphics.getBackBufferHeight());
         shadowFbo = new FrameBuffer(Pixmap.Format.RGBA8888, bbW, bbH, false);
+        shadowMaskFbo = new FrameBuffer(Pixmap.Format.RGBA8888, bbW, bbH, false);
 
         // Load recorded level data (OLD)
 //        if (!isRecorderOn) {
@@ -603,7 +605,9 @@ float lineWidth = 16f;
         viewport.update(width, height, false);
         if (width > 0 && height > 0) {
             if (shadowFbo != null) shadowFbo.dispose();
+            if (shadowMaskFbo != null) shadowMaskFbo.dispose();
             shadowFbo = new FrameBuffer(Pixmap.Format.RGBA8888, width, height, false);
+            shadowMaskFbo = new FrameBuffer(Pixmap.Format.RGBA8888, width, height, false);
         }
     }
 
@@ -627,6 +631,7 @@ float lineWidth = 16f;
         if (poyntingGlowTex != null) poyntingGlowTex.dispose();
 
         if (shadowFbo != null) shadowFbo.dispose();
+        if (shadowMaskFbo != null) shadowMaskFbo.dispose();
 
         stage.dispose();
     }

@@ -1,0 +1,30 @@
+28 individual RGBA PNG sprites from 3 sheets: 8 round, 14 varied green, 6 wide. Foliage uses green tones; original small blossom accents retained. Original proportions and resolution preserved; 12 px padding. No opaque sheet backgrounds included.
+
+01_Round_Trees/tree_01.png: 368x372, tiny hole pixels restored=0
+01_Round_Trees/tree_02.png: 368x355, tiny hole pixels restored=0
+01_Round_Trees/tree_03.png: 392x361, tiny hole pixels restored=0
+01_Round_Trees/tree_04.png: 351x340, tiny hole pixels restored=0
+01_Round_Trees/tree_05.png: 378x368, tiny hole pixels restored=0
+01_Round_Trees/tree_06.png: 361x331, tiny hole pixels restored=0
+01_Round_Trees/tree_07.png: 386x365, tiny hole pixels restored=0
+01_Round_Trees/tree_08.png: 374x364, tiny hole pixels restored=0
+02_Varied_Green_Trees/tree_01.png: 359x329, tiny hole pixels restored=1
+02_Varied_Green_Trees/tree_02.png: 370x335, tiny hole pixels restored=116
+02_Varied_Green_Trees/tree_03.png: 344x320, tiny hole pixels restored=23
+02_Varied_Green_Trees/tree_04.png: 371x332, tiny hole pixels restored=20
+02_Varied_Green_Trees/tree_05.png: 291x296, tiny hole pixels restored=19
+02_Varied_Green_Trees/tree_06.png: 297x285, tiny hole pixels restored=2
+02_Varied_Green_Trees/tree_07.png: 310x299, tiny hole pixels restored=14
+02_Varied_Green_Trees/tree_08.png: 301x275, tiny hole pixels restored=133
+02_Varied_Green_Trees/tree_09.png: 303x294, tiny hole pixels restored=27
+02_Varied_Green_Trees/tree_10.png: 302x317, tiny hole pixels restored=14
+02_Varied_Green_Trees/tree_11.png: 293x309, tiny hole pixels restored=82
+02_Varied_Green_Trees/tree_12.png: 308x315, tiny hole pixels restored=4
+02_Varied_Green_Trees/tree_13.png: 293x319, tiny hole pixels restored=169
+02_Varied_Green_Trees/tree_14.png: 322x310, tiny hole pixels restored=1
+03_Wide_Trees/tree_01.png: 602x375, tiny hole pixels restored=14
+03_Wide_Trees/tree_02.png: 585x369, tiny hole pixels restored=0
+03_Wide_Trees/tree_03.png: 613x340, tiny hole pixels restored=0
+03_Wide_Trees/tree_04.png: 609x388, tiny hole pixels restored=48
+03_Wide_Trees/tree_05.png: 596x347, tiny hole pixels restored=13
+03_Wide_Trees/tree_06.png: 607x382, tiny hole pixels restored=0

@@ -92,15 +92,46 @@ public class DLLevelLoader {
 
                     // color set
                     String texturePath = null;
-                    Color displayColor = Color.CORAL;
+                    Color displayColor = Color.CLEAR;
                     Color colorParam = null;
                     float floatParam = 0f;
+
+                    // camera init
+                    float targetCamZoom = 1.0f;
+                    float camZoomSpeed = 2.0f;
+                    float targetCamAngle = 0f;
+                    float camRotateSpeed = 2.0f;
+                    float startMusicTime = 0f;
 
                     // ripple init
                     boolean hasRipples = false;
 
                     // particle init
                     String particleName = "";
+
+                    // shadow init
+                    boolean castShadow = false;
+                    float shadowOffsetX = 32f;
+                    float shadowOffsetY = -40f;
+                    boolean isWaterSurface = false;
+                    boolean shadowUnderWater = false;
+
+                    // fog init
+                    float bottomAlpha = 0.50f;
+                    float topAlpha = 0.92f;
+                    float fogRadius = 240f;
+
+                    // animation init
+                    String animName = "";
+                    // (move)
+                    float moveSpeed = 0f;
+                    float moveDistance = 0f;
+                    boolean turnClockwise = true;
+
+                    // caustics init
+                    boolean isCaustics = false;
+                    float causticsSize = 360f;
+                    float causticsAlpha = 0.25f;
 
                     if (obj.has("properties")) {
                         for (JsonValue prop : obj.get("properties")) {
@@ -114,16 +145,56 @@ public class DLLevelLoader {
                                 texturePath = prop.getString("value");
                             } else if ("floatParam".equals(propName) || "value".equals(propName) || "speed".equals(propName) || "zoom".equals(propName)) {
                                 floatParam = prop.getFloat("value", 0f);
+                            } else if ("targetCamZoom".equals(propName)) {
+                                targetCamZoom = prop.getFloat("value", 1.0f);
+                            } else if ("camZoomSpeed".equals(propName)) {
+                                camZoomSpeed = prop.getFloat("value", 2.0f);
+                            } else if ("targetCamAngle".equals(propName)) {
+                                targetCamAngle = prop.getFloat("value", 0f);
+                            } else if ("camRotateSpeed".equals(propName)) {
+                                camRotateSpeed = prop.getFloat("value", 2.0f);
+                            } else if ("startMusicTime".equals(propName)) {
+                                startMusicTime = prop.getFloat("value", 0f);
                             } else if ("hasRipples".equals(propName)) {
                                 hasRipples = prop.getBoolean("value", false);
                             } else if ("particle".equals(propName) || "particleName".equals(propName)) {
                                 particleName = prop.getString("value", "");
+                            } else if ("castShadow".equals(propName)) {
+                                castShadow = prop.getBoolean("value", false);
+                            } else if ("shadowOffsetX".equals(propName)) {
+                                shadowOffsetX = prop.getFloat("value", 32f);
+                            } else if ("shadowOffsetY".equals(propName)) {
+                                shadowOffsetY = prop.getFloat("value", -40f);
+                            } else if ("bottomAlpha".equals(propName)) {
+                                bottomAlpha = prop.getFloat("value", 0.50f);
+                            } else if ("topAlpha".equals(propName)) {
+                                topAlpha = prop.getFloat("value", 0.92f);
+                            } else if ("fogRadius".equals(propName)) {
+                                fogRadius = prop.getFloat("value", 240f);
+                            } else if ("moveSpeed".equals(propName)) {
+                                moveSpeed = prop.getFloat("value", 0f);
+                            } else if ("moveDistance".equals(propName)) {
+                                moveDistance = prop.getFloat("value", 0f);
+                            } else if ("turnClockwise".equals(propName)) {
+                                turnClockwise = prop.getBoolean("value", true);
+                            } else if ("anim".equals(propName) || "animName".equals(propName)) {
+                                animName = prop.getString("value", "");
+                            } else if ("isWaterSurface".equals(propName)) {
+                                isWaterSurface = prop.getBoolean("value", false);
+                            } else if ("shadowUnderWater".equals(propName)) {
+                                shadowUnderWater = prop.getBoolean("value", false);
+                            } else if ("isCaustics".equals(propName)) {
+                                isCaustics = prop.getBoolean("value", false);
+                            } else if ("causticsSize".equals(propName)) {
+                                causticsSize = prop.getFloat("value", 360f);
+                            } else if ("causticsAlpha".equals(propName)) {
+                                causticsAlpha = prop.getFloat("value", 0.25f);
                             }
                         }
                     }
 
                     // if no colorParam, take displayColor as colorParam
-                    if (colorParam == null && !displayColor.equals(Color.CORAL)) {
+                    if (colorParam == null && !displayColor.equals(Color.CLEAR)) {
                         colorParam = displayColor;
                     }
 
@@ -134,10 +205,39 @@ public class DLLevelLoader {
                         float height = obj.getFloat("height", 30f);
                         float rotation = obj.getFloat("rotation", 0f);
 
+                        // parse gid to get flip
+                        boolean flipX = false;
+                        boolean flipY = false;
+                        if (obj.has("gid")) {
+                            long rawGid = obj.getLong("gid", 0L);
+                            flipX = (rawGid & 0x80000000L) != 0;
+                            flipY = (rawGid & 0x40000000L) != 0;
+                        }
+
                         float xGame = objX;
                         float yGame = mapHeight - objY;
 
                         trig = new DLTrigger(type, texturePath, xGame, yGame, width, height, -rotation);
+                        trig.flipX = flipX;
+                        trig.flipY = flipY;
+
+                        // if this trig has animation move
+                        if (moveSpeed > 0f) {
+                            trig.moveSpeed = moveSpeed;
+                            trig.moveDistance = moveDistance;
+                            trig.turnClockwise = turnClockwise;
+                            trig.isAnimating = (animName == null || animName.isEmpty());
+
+                            float rad = trig.rotation * MathUtils.degreesToRadians;
+                            float cx = trig.x + (width / 2f) * MathUtils.cos(rad) - (height / 2f) * MathUtils.sin(rad);
+                            float cy = trig.y + (width / 2f) * MathUtils.sin(rad) + (height / 2f) * MathUtils.cos(rad);
+
+                            trig.x = cx - width / 2f;
+                            trig.y = cy - height / 2f;
+                            trig.startX = trig.x;
+                            trig.startY = trig.y;
+                            trig.useCenterOrigin = true;
+                        }
 
                         if (type != DLTrigger.Type.DECORATION) {
                             float halfW = width / 2f;
@@ -186,8 +286,31 @@ public class DLLevelLoader {
                     trig.displayColor = displayColor;
                     trig.colorParam = colorParam;
                     trig.floatParam = floatParam;
+
+                    trig.targetCamZoom = targetCamZoom;
+                    trig.camZoomSpeed = camZoomSpeed;
+                    trig.targetCamAngle = targetCamAngle;
+                    trig.camRotateSpeed = camRotateSpeed;
+                    trig.startMusicTime = startMusicTime;
+
                     trig.hasRipples = hasRipples;
+
                     trig.particleName = particleName;
+
+                    trig.castShadow = castShadow;
+                    trig.shadowOffsetX = shadowOffsetX;
+                    trig.shadowOffsetY = shadowOffsetY;
+                    trig.isWaterSurface = isWaterSurface;
+                    trig.shadowUnderWater = shadowUnderWater;
+
+                    trig.bottomAlpha = bottomAlpha;
+                    trig.topAlpha = topAlpha;
+                    trig.fogRadius = fogRadius;
+                    trig.animName = animName;
+
+                    trig.isCaustics = isCaustics;
+                    trig.causticsSize = causticsSize;
+                    trig.causticsAlpha = causticsAlpha;
 
                     result.triggers.add(trig);
                 }

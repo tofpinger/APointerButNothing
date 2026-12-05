@@ -10,17 +10,14 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.ParticleEffect;
+import com.badlogic.gdx.graphics.g2d.ParticleEffectPool;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.graphics.g3d.particles.ParticleChannels;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.*;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.*;
 import com.badlogic.gdx.utils.viewport.FillViewport;
-import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.tofpinger.apbn.APointerButNothing;
 import space.earlygrey.shapedrawer.ShapeDrawer;
@@ -31,13 +28,27 @@ public class DancingLineScreen extends ScreenAdapter {
     public final APointerButNothing game;
 
     // ShapeDrawer decl
-    private ShapeDrawer drawer;
-    private Texture whitePixelTexture;
+    ShapeDrawer drawer;
+    Texture whitePixelTexture;
 
     // Camera & Viewport decl
-    private OrthographicCamera camera;
-    private Viewport viewport;
-    private Stage stage;
+    OrthographicCamera camera;
+    Viewport viewport;
+    Stage stage;
+
+    final Vector2 camTarget = new Vector2();
+//    float camFollowSpeedX = 0.9f;   // Rất thấp (0.7f - 1.2f): giữ khung hình đầm, ít lắc trái/phải
+//    float camFollowSpeedY = 4.5f;   // Đủ nhanh (4.0f - 5.5f): bám mượt theo nhịp tiến lên trên
+//    float camLookAheadY = 0f;      // Đẩy tâm camera lên trên đầu Line ~...px để thoáng tầm nhìn phía trước
+    float camFollowSpeed = 2.2f;
+
+    float currentCamZoom = 1.0f;
+    float targetCamZoom = 1.0f;
+    float camZoomSpeed = 2.0f;
+
+    float currentCamAngle = 0f;     // Độ (degrees): dương = xoay ngược chiều kim đồng hồ
+    float targetCamAngle = 0f;
+    float camRotateSpeed = 2.0f;
 
     // GameState decl
     public enum GameState {
@@ -47,22 +58,32 @@ public class DancingLineScreen extends ScreenAdapter {
         GAME_OVER
     }
     GameState state = GameState.READY;
+    private static final float VICTORY_HOLD_SECONDS = 2f;
+    private float victoryTime;
+    private boolean transitioned;
+
+    // Skin decl
+    DLSkin.Type currentSkin = DLSkin.Type.POYNTING;
+    final Array<DLSkin.PulseRing> pulseRings = new Array<>();
+    Texture poyntingGlowTex;
 
     // Line decl
     Vector2 headPos = new Vector2();
-    private float lineWidth = 16f;
-    private float halfWidth;
+//    private float lineWidth = 16f;
+float lineWidth = 16f;
+    float halfWidth;
     Color lineColor;
-//    float speed = 200f;
-    float speed = 100f;     // for quick test
+    float speed = 200f;
+//    float speed = 100f;     // for quick test
     float angle = 45f;
-    private boolean turnLeft = true;
-    private boolean isPlaying = false;
+    boolean turnLeft = true;
+    boolean isPlaying = false;
     Array<Array<Vector2>> lineSegments = new Array<>();
     Array<Vector2> currentSegment;
     boolean isJumping = false;
     boolean isDrowning = false;
-    float drownTimer = 0f;
+    boolean isFalling = false;
+    float dieTimer = 0f;
 
     // Road decl
     Color roadColor = Color.WHITE;
@@ -78,8 +99,8 @@ public class DancingLineScreen extends ScreenAdapter {
     // Triggers decl
     private Vector2 prevHeadPos = new Vector2();
     private Vector2 intersectPoint = new Vector2();
-    private Array<DLTrigger> triggers;
-    private boolean debugTriggers = false;
+    Array<DLTrigger> triggers;
+    boolean debugTriggers = false;
 
     // Finish point decl
     Vector2 finishPoint = new Vector2();
@@ -87,7 +108,7 @@ public class DancingLineScreen extends ScreenAdapter {
     // Ambient color overlay decl
     public static final Color DAY_COLOR = new Color(1f, 1f, 1f, 0f);
     public static final Color SUNSET_COLOR = new Color(0.95f, 0.45f, 0.2f, 0.35f);
-    public static final Color NIGHT_COLOR = new Color(0.06f, 0.09f, 0.22f, 0.70f);
+    public static final Color NIGHT_COLOR = new Color(0.06f, 0.09f, 0.22f, 0.65f);
     public static final Color CYBER_COLOR = new Color(0.4f, 0.05f, 0.6f, 0.50f);
 
     private final Color currentColor = new Color(DAY_COLOR);
@@ -95,16 +116,29 @@ public class DancingLineScreen extends ScreenAdapter {
     private float colorTransitionSpeed = 1.2f;
 
     // Ocean background decl
-    private Animation<TextureRegion> oceanAnimation;
-    private float oceanStateTime = 0f;
+    Animation<TextureRegion> oceanAnimation;
+    float oceanStateTime = 0f;
     private float oceanScale = 2.0f;
     boolean isOceanActive = false;
 
-    // Particle effect decl
-    ParticleEffect firefliesEffect;
-    boolean isParticleActive = false;
+    // Caustics decl
+    Animation<TextureRegion> causticsAnimation;
 
+    // Particle effect decl
     final ObjectMap<String, DLParticle> particles;
+    // (landing dust decl)
+    Pool<DLParticle> landingDustPool;
+    final Array<DLParticle> activeOneShotParticles = new Array<>();
+
+    // Fog decl
+    Texture fogRevealTex;
+    float currentBottomFogAlpha = 0f;
+    float targetBottomFogAlpha = 0f;
+    float currentTopFogAlpha = 0f;
+    float targetTopFogAlpha = 0f;
+    float currentFogRadius = 240f;
+    float targetFogRadius = 240f;
+    float fogTransitionSpeed = 1.5f;
 
     // Bgm & death sfx decl
     Music bgm;
@@ -113,6 +147,8 @@ public class DancingLineScreen extends ScreenAdapter {
     private String deathSoundPath = "audio/die_sound.wav";
     Sound waterSplashSound;
     private String waterSplashSoundPath = "audio/water_splash_sound.wav";
+    Sound skyFallSound;
+    private String skyFallSoundPath = "audio/sky_fall_sound.wav";
 
     // Recorder decl
     private boolean isRecorderOn = false;
@@ -124,6 +160,10 @@ public class DancingLineScreen extends ScreenAdapter {
 
     // Debug rendered
     boolean debugRendered = false;
+
+    // Debug with startPos
+    private final boolean enableStartPos = false;
+    private float startMusicTime = 0f;
 
     // Constructor
     public DancingLineScreen(final APointerButNothing game) {
@@ -184,7 +224,33 @@ public class DancingLineScreen extends ScreenAdapter {
         if (loadWaypoints.size > 0) {
             headPos = new Vector2(loadWaypoints.first());
         }
-//        prevHeadPos = new Vector2(headPos);
+
+        if (enableStartPos && triggers != null) {
+            for (DLTrigger trig : triggers) {
+                if (trig.type == DLTrigger.Type.START_POS) {
+                    if (trig.bounds != null) {     // if start pos is a rectangle
+                        Rectangle rect = trig.bounds.getBoundingRectangle();
+                        headPos.set(rect.x + rect.width / 2f, rect.y + rect.height / 2f);
+                    } else {                    // if start pos is a point
+                        headPos.set(trig.x, trig.y);
+                    }
+
+                    // line will take Rotation in Tiled
+                    if (trig.rotation != 0f) {
+                        angle = trig.rotation;
+                    }
+
+                    turnLeft = MathUtils.isEqual(angle % 360f, 45f, 1f);
+
+                    if (trig.startMusicTime > 0f) {
+                        startMusicTime = trig.startMusicTime;
+                    }
+
+                    trig.triggered = true;
+                    break; // take only the first start pos found
+                }
+            }
+        }
 
         currentSegment = new Array<>();
         currentSegment.add(new Vector2(headPos));
@@ -200,6 +266,7 @@ public class DancingLineScreen extends ScreenAdapter {
 
         // Background init
         bgColor = new Color(13/255f, 31/255f, 61/255f, 1f);
+//        bgColor = new Color(163/255f, 30/255f, 135/255f, 1f);
 
         // Ambient overlay init
         setEnvironmentColorInstant(NIGHT_COLOR);
@@ -213,12 +280,30 @@ public class DancingLineScreen extends ScreenAdapter {
         }
         oceanAnimation = new Animation<>(0.08f, oceanFrames, Animation.PlayMode.LOOP);
 
+        // Caustics init
+        Array<TextureRegion> caustFrames = new Array<>(16);
+        for (int i = 1; i <= 16; i++) {
+            String path = String.format("textures/dancingline/caustics/caust_%03d.png", i);
+            Texture tex = game.assets.get(path, Texture.class);
+            tex.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
+            tex.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+            caustFrames.add(new TextureRegion(tex));
+        }
+        causticsAnimation = new Animation<>(0.07f, caustFrames, Animation.PlayMode.LOOP); // .07f s/frame = 14.3 fps
+
         // Particle effect init
         particles = new ObjectMap<>();
-
-        // fireflies init
+        // (landing dust init)
+        final ParticleEffect dustTemplate = game.assets.get("particles/dancingline/landing_dust.p", ParticleEffect.class);
+        landingDustPool = new Pool<DLParticle>(4, 32) {
+            @Override
+            protected DLParticle newObject() {
+                return new DLParticle(dustTemplate);
+            }
+        };
+        // (fireflies init)
         particles.put("fireflies", new DLParticle(game.assets.get("particles/dancingline/fireflies.p", ParticleEffect.class)));
-        // other particles init
+        // (other particles init)
         if (triggers != null) {
             for (DLTrigger trig : triggers) {
                 if (trig.type == DLTrigger.Type.START_PARTICLE && trig.particleName != null && !trig.particleName.isEmpty()) {
@@ -234,12 +319,19 @@ public class DancingLineScreen extends ScreenAdapter {
         // (start fireflies from first)
         startParticle(this, "fireflies");
 
+        // Fog init
+        fogRevealTex = DLFog.createFogRevealTexture(this, 512);
+
+        // Skin init
+        poyntingGlowTex = DLSkin.createGlowTexture(128);
+
         // Bgm & death sfx init
         bgm = game.assets.get(musicPath, Music.class);
         bgm.setLooping(false);
         bgm.setVolume(1.0f);
         deathSound = game.assets.get(deathSoundPath, Sound.class);
         waterSplashSound = game.assets.get(waterSplashSoundPath, Sound.class);
+        skyFallSound = game.assets.get(skyFallSoundPath, Sound.class);
 
         // camera set
         camera.position.set(headPos.x, headPos.y, 0);
@@ -282,6 +374,13 @@ public class DancingLineScreen extends ScreenAdapter {
                     setTargetEnvironmentColor(NIGHT_COLOR, 1.0f);
                     return true;
                 }
+
+                if (keycode == Input.Keys.TAB) {
+                    currentSkin = (currentSkin == DLSkin.Type.NORMAL) ? DLSkin.Type.POYNTING : DLSkin.Type.NORMAL;
+                    pulseRings.clear();
+                    return true;
+                }
+
                 return false;
             }
         });
@@ -294,42 +393,47 @@ public class DancingLineScreen extends ScreenAdapter {
 
     @Override
     public void render(float delta) {
+        if (transitioned) return;
         updateAmbientColor(delta);
+
+        DLFog.updateFog(this, delta);
+
+        if (state == GameState.PLAYING) DLTrigger.updateMovingTriggers(this, delta);
+
+        DLSkin.updateSkin(this, delta);
+
+        oceanStateTime += delta;
 
         // headPos changes as trig angle changes
         if (state == GameState.PLAYING || state == GameState.VICTORY) {
 
             if (state == GameState.PLAYING) {
-//                if (headPos.dst(finishPoint) <= speed * 1.5f * delta) triggerVictory();
                 prevHeadPos.set(headPos);
             }
 
             headPos.x += speed * MathUtils.cosDeg(angle) * delta;
             headPos.y += speed * MathUtils.sinDeg(angle) * delta;
 
-            camera.update();
-
             if (state == GameState.PLAYING) {
-                camera.position.set(headPos.x, headPos.y, 0); // stick camera to headPos
-
-                if (isDrowning) {
-                    drownTimer -= delta;
-                    if (drownTimer <= 0f) {
+                if (isDrowning || isFalling) {
+                    dieTimer -= delta;
+                    if (dieTimer <= 0f) {
                         state = GameState.GAME_OVER;
                         speed = 0f;
                         if (bgm != null) bgm.stop();
-                        if (waterSplashSound != null) waterSplashSound.play(1f);
+                        if (isDrowning && waterSplashSound != null) waterSplashSound.play(1f);
+                        else if (isFalling && skyFallSound != null) skyFallSound.play(1f);
                     }
                 } else checkCollisions();
             }
             if (state == GameState.VICTORY) {
-                camera.position.set(finishPoint, 0);
-                if (headPos.dst(finishPoint) >= 300f) speed = 0f;
+                if (headPos.dst(finishPoint) >= 1000f) speed = 0f;
                 // Score?
             }
         }
 
-        camera.update();
+        // Update camera
+        updateCamera(delta);
 
         // Clear screen
         Gdx.gl.glClearColor(bgColor.r, bgColor.g, bgColor.b, bgColor.a);
@@ -338,9 +442,17 @@ public class DancingLineScreen extends ScreenAdapter {
         // Sync camera matrix with ShapeRenderer
         game.batch.setProjectionMatrix(camera.combined);
 
-        // Draw particle FIRST
+        // Update particle FIRST
         for (DLParticle p : particles.values()) {
             p.update(delta, camera.position.x, camera.position.y);
+        }
+        for (int idx = activeOneShotParticles.size - 1; idx >= 0; idx--) {
+            DLParticle p = activeOneShotParticles.get(idx);
+            p.update(delta, camera.position.x, camera.position.y);
+            if (p.isFinished()) {
+                landingDustPool.free(p);
+                activeOneShotParticles.removeIndex(idx);
+            }
         }
 
         // START DRAWING
@@ -348,6 +460,14 @@ public class DancingLineScreen extends ScreenAdapter {
 
         // Draw ocean
         drawTiledOcean(delta);
+
+        // Draw particle effect BELOW
+        for (DLParticle p : particles.values()) {
+            if (p.isBehind) p.draw(game.batch);
+        }
+
+        // Draw BOTTOM fog
+        DLFog.drawBottomFog(this);
 
         // Draw road (path)
         for (int i = 0; i < loadWaypoints.size - 1; ++i) {
@@ -363,83 +483,66 @@ public class DancingLineScreen extends ScreenAdapter {
         }
 
         // Draw triggers (obstacles and finish)
-        for (DLTrigger trig : triggers) {
-            if (trig.type == DLTrigger.Type.FINISH) {
-//                drawer.setColor(Color.GOLD);
+        int i = 0;
+        while (i < triggers.size) {
+            DLTrigger curr = triggers.get(i);
+
+            // Nếu là tấm phủ mặt nước: vẽ bóng của lá sen & cầu XUỐNG DƯỚI trước khi vẽ mặt nước
+            if (curr.isWaterSurface) {
+                for (int k = i + 1; k < triggers.size; k++) {
+                    DLTrigger surfaceObj = triggers.get(k);
+                    if (surfaceObj.castShadow && surfaceObj.shadowUnderWater && surfaceObj.type != DLTrigger.Type.FINISH) {
+                        DLTrigger.drawTriggerShadow(this, surfaceObj);
+                    }
+                }
+                DLTrigger.drawSingleTrigger(this, curr);
+                i++;
                 continue;
             }
 
-            if (trig.texturePath != null) {
-                Texture tex = game.assets.get(trig.texturePath, Texture.class);
-
-                // if it is sth on ocean
-                float bobY = 0f;
-                if (trig.hasRipples && isOceanActive) {
-                    bobY = MathUtils.sin(oceanStateTime * 2.5f + trig.ripplePhase) * 3f;
-                }
-
-                game.batch.draw(tex, trig.x, trig.y + bobY, 0f, 0f, trig.width, trig.height,
-                        1f, 1f, trig.rotation, 0, 0, tex.getWidth(), tex.getHeight(),
-                        false, false);
-            }
-
-            else if (trig.bounds != null) {
-                if (trig.type != DLTrigger.Type.OBSTACLE && trig.type != DLTrigger.Type.DECORATION && !debugTriggers) {
-                    continue;
-                }
-
-                drawer.setColor(trig.displayColor != null ? trig.displayColor : Color.CLEAR_WHITE);
-                Polygon p = trig.bounds;
-
-                if (trig.width > 0 && trig.height > 0) { // box
-                    drawer.filledRectangle(p.getX(), p.getY(),
-                        trig.width, trig.height,
-                        p.getRotation() * MathUtils.degreesToRadians);
-                } else { // polygon/triangle
-                    float[] verts = p.getTransformedVertices();
-                    if (verts.length == 6) {
-                        drawer.filledTriangle(verts[0], verts[1], verts[2], verts[3], verts[4], verts[5]);
+            // Các vật thể đổ bóng thông thường (không phải bóng chìm dưới nước)
+            if (curr.castShadow && !curr.shadowUnderWater && curr.type != DLTrigger.Type.FINISH) {
+                int groupEnd = i;
+                while (groupEnd < triggers.size) {
+                    DLTrigger next = triggers.get(groupEnd);
+                    boolean isDrawn = next.texturePath != null
+                        || next.type == DLTrigger.Type.OBSTACLE
+                        || next.type == DLTrigger.Type.DECORATION;
+                    if (isDrawn && (!next.castShadow || next.shadowUnderWater || next.type == DLTrigger.Type.FINISH)) {
+                        break;
                     }
+                    groupEnd++;
                 }
-            }
 
-//            if (!debugRendered) {
-//                Gdx.app.log("DEBUG_RENDER", "Đang vẽ Trigger tại: X=" + trig.bounds.getX() + ", Y=" + trig.bounds.getY());
-//            }
-        }
+                for (int j = i; j < groupEnd; j++) {
+                    DLTrigger.drawTriggerShadow(this, triggers.get(j));
+                }
+                for (int j = i; j < groupEnd; j++) {
+                    DLTrigger.drawSingleTrigger(this, triggers.get(j));
+                }
 
-        // Draw line trace through all segments
-        drawer.setColor(lineColor);
-        for (Array<Vector2> segment : lineSegments) {
-            for (int i = 0; i < segment.size - 1; ++i) {
-                drawer.line(segment.get(i), segment.get(i + 1), lineWidth);
-            }
-            for (int i = 0; i < segment.size; i++) {
-                Vector2 p = segment.get(i);
-                drawer.filledRectangle(p.x - halfWidth, p.y - halfWidth, lineWidth, lineWidth, 45f * MathUtils.degreesToRadians);
+                i = groupEnd;
+            } else {
+                DLTrigger.drawSingleTrigger(this, curr);
+                i++;
             }
         }
-        // Connect from the last segment to the curr headPos
-        if (!isJumping && !isDrowning && currentSegment != null && currentSegment.size > 0) {
-            drawer.line(currentSegment.peek(), headPos, lineWidth);
+
+        // Draw oneshot particles (landing dust) BELOW skin
+        for (int idx = 0; idx < activeOneShotParticles.size; idx++) {
+            activeOneShotParticles.get(idx).draw(game.batch);
         }
 
-        // Draw small squares at waypoints (do not draw if drowned)
-        if (!isDrowning) {
-            drawer.setColor(lineColor);
-            drawer.filledRectangle(headPos.x - halfWidth, headPos.y - halfWidth, lineWidth, lineWidth, angle * MathUtils.degreesToRadians);
-        }
+        // Draw skin
+        DLSkin.draw(this);
 
-        // Draw line head (small circle)
-        if (!(isDrowning && state == GameState.GAME_OVER)) {
-            drawer.setColor(lineColor);
-            drawer.filledRectangle(headPos.x - halfWidth, headPos.y - halfWidth, lineWidth, lineWidth, angle * MathUtils.degreesToRadians);
-        }
-
-        // Draw particle effects (yes AFFECTED by ambient overlay)
+        // Draw particle effects ABOVE (yes AFFECTED by ambient overlay)
         for (DLParticle p : particles.values()) {
-            p.draw(game.batch);
+            if (!p.isBehind) p.draw(game.batch);
         }
+
+        // Draw TOP fog
+        DLFog.drawTopRevealFog(this);
 
         // Draw ambient overlay
         drawAmbientOverlay();
@@ -454,13 +557,14 @@ public class DancingLineScreen extends ScreenAdapter {
             saveLevelToJson();
         }
 
+        // Wait for the completed level's finish animation before the interlude.
         if (state == GameState.VICTORY) {
-            camera.position.set(finishPoint.x, finishPoint.y, 0);
-        } else {
-            camera.position.set(headPos.x, headPos.y, 0);
+            victoryTime += delta;
+            if (victoryTime >= VICTORY_HOLD_SECONDS && speed == 0f) {
+                transitioned = true;
+                game.showHorizonInterlude();
+            }
         }
-
-        camera.update();
 
 //        debugRendered = true;
     }
@@ -471,12 +575,31 @@ public class DancingLineScreen extends ScreenAdapter {
     }
 
     @Override
+    public void hide() {
+        if (bgm != null) bgm.stop();
+        if (Gdx.input.getInputProcessor() == stage) Gdx.input.setInputProcessor(null);
+    }
+
+    @Override
     public void dispose() {
+        hide();
         for (DLParticle p : particles.values()) {
             p.dispose();
         }
+        activeOneShotParticles.clear();
+        if (landingDustPool != null) {
+            while (landingDustPool.getFree() > 0) {
+                landingDustPool.obtain().dispose();
+            }
+            landingDustPool.clear();
+        }
+
+        if (fogRevealTex != null) fogRevealTex.dispose();
 
         if (whitePixelTexture != null) whitePixelTexture.dispose();
+
+        if (poyntingGlowTex != null) poyntingGlowTex.dispose();
+
         stage.dispose();
     }
 
@@ -487,6 +610,14 @@ public class DancingLineScreen extends ScreenAdapter {
         game.assets.load(musicPath, Music.class);
         game.assets.load(deathSoundPath, Sound.class);
         game.assets.load(waterSplashSoundPath, Sound.class);
+        game.assets.load(skyFallSoundPath, Sound.class);
+
+        // Load skin textures
+        for (DLSkin.Type skinType : DLSkin.Type.values()) {
+            if (skinType.hasCustomHead() && !game.assets.isLoaded(skinType.headTexturePath)) {
+                game.assets.load(skinType.headTexturePath, Texture.class);
+            }
+        }
 
         // Load all textures
         if (triggers != null) {
@@ -501,6 +632,12 @@ public class DancingLineScreen extends ScreenAdapter {
         for (int i = 1; i <= 21; i++) {
             String oceanFramePath = String.format("textures/dancingline/ocean/ocean%02d.png", i);
             game.assets.load(oceanFramePath, Texture.class);
+        }
+
+        // Load caustics
+        for (int i = 1; i <= 16; i++) {
+            String causticsFramePath = String.format("textures/dancingline/caustics/caust_%03d.png", i);
+            game.assets.load(causticsFramePath, Texture.class);
         }
 
         // Load particle effects
@@ -520,7 +657,35 @@ public class DancingLineScreen extends ScreenAdapter {
             }
         }
 
+        // (landing dust load)
+        game.assets.load("particles/dancingline/landing_dust.p", ParticleEffect.class, param);
+
         game.assets.finishLoading();
+    }
+
+    private void updateCamera(float delta) {
+        float alphaZoom = 1f - (float) Math.exp(-camZoomSpeed * delta);
+        currentCamZoom = MathUtils.lerp(currentCamZoom, targetCamZoom, alphaZoom);
+        camera.zoom = currentCamZoom;
+
+        float alphaRot = 1f - (float) Math.exp(-camRotateSpeed * delta);
+        currentCamAngle = MathUtils.lerp(currentCamAngle, targetCamAngle, alphaRot);
+        camera.up.set(0f, 1f, 0f);
+        camera.rotate(currentCamAngle);
+
+        if (state == GameState.PLAYING) {
+            camTarget.set(headPos);
+        } else if (state == GameState.VICTORY) {
+            camTarget.set(finishPoint);
+        } else {
+            camera.update();
+            return;
+        }
+
+        float lerpAlpha = 1f - (float) Math.exp(-camFollowSpeed * delta);
+        camera.position.x = MathUtils.lerp(camera.position.x, camTarget.x, lerpAlpha);
+        camera.position.y = MathUtils.lerp(camera.position.y, camTarget.y, lerpAlpha);
+        camera.update();
     }
 
     private void updateAmbientColor(float delta) {
@@ -532,8 +697,13 @@ public class DancingLineScreen extends ScreenAdapter {
     private void drawAmbientOverlay() {
         if (currentColor.a <= 0.01f) return;
 
-        float width = camera.viewportWidth * camera.zoom;
-        float height = camera.viewportHeight * camera.zoom;
+        float cos = Math.abs(MathUtils.cosDeg(currentCamAngle));
+        float sin = Math.abs(MathUtils.sinDeg(currentCamAngle));
+        float viewW = camera.viewportWidth * camera.zoom;
+        float viewH = camera.viewportHeight * camera.zoom;
+
+        float width = viewW * cos + viewH * sin;
+        float height = viewW * sin + viewH * cos;
         float x = camera.position.x - width / 2f;
         float y = camera.position.y - height / 2f;
 
@@ -556,17 +726,14 @@ public class DancingLineScreen extends ScreenAdapter {
     private void drawTiledOcean(float delta) {
         if (!isOceanActive || oceanAnimation == null) return;
 
-        oceanStateTime += delta;
         TextureRegion currentFrame = oceanAnimation.getKeyFrame(oceanStateTime, true);
 
         float tileW = currentFrame.getRegionWidth() * oceanScale;
         float tileH = currentFrame.getRegionHeight() * oceanScale;
 
-        // Tạo dòng chảy ngầm trôi chéo nhẹ để tăng cảm giác biển động
         float driftX = (oceanStateTime * 25f) % tileW;
         float driftY = (oceanStateTime * 15f) % tileH;
 
-        // Tính biên vùng nhìn hiện tại của Camera
         float viewW = camera.viewportWidth * camera.zoom;
         float viewH = camera.viewportHeight * camera.zoom;
         float camLeft = camera.position.x - viewW / 2f;
@@ -574,7 +741,6 @@ public class DancingLineScreen extends ScreenAdapter {
         float camRight = camLeft + viewW;
         float camTop = camBottom + viewH;
 
-        // Dùng MathUtils.floor để làm tròn chuẩn ngay cả khi tọa độ map bị âm
         float startX = MathUtils.floor((camLeft + driftX) / tileW) * tileW - driftX;
         float startY = MathUtils.floor((camBottom + driftY) / tileH) * tileH - driftY;
 
@@ -585,9 +751,16 @@ public class DancingLineScreen extends ScreenAdapter {
         }
     }
 
+    public void spawnLandingDust(float x, float y) {
+        if (landingDustPool == null) return;
+        DLParticle dust = landingDustPool.obtain();
+        dust.playAt(x, y);
+        activeOneShotParticles.add(dust);
+    }
+
     public void checkCollisions() {
         for (DLTrigger trig : triggers) {
-            if (trig.bounds == null || trig.type == DLTrigger.Type.DECORATION) {
+            if (trig.bounds == null || trig.type == DLTrigger.Type.DECORATION || trig.type == DLTrigger.Type.START_POS) {
                 continue;
             }
 
@@ -667,6 +840,9 @@ public class DancingLineScreen extends ScreenAdapter {
         if (state == GameState.READY) {
             state = GameState.PLAYING;
             bgm.play();
+            if (startMusicTime > 0f) {
+                bgm.setPosition(startMusicTime);
+            }
             return;
         }
         // VICTORY or GAMEOVER
@@ -674,6 +850,9 @@ public class DancingLineScreen extends ScreenAdapter {
 
         // Add waypoint to Array
         addWaypoint(headPos);
+
+        // Skin action changes according to skin
+        DLSkin.onPivotEvent(this);
 
         // Add waypoint to Recorder
         if (isRecorderOn) recorderData.waypoints.add(new Vector2(headPos));

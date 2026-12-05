@@ -84,8 +84,8 @@ timeline0: 0.0
 active: true
 lowMin: 0.0
 lowMax: 0.0
-highMin: 45.0
-highMax: 45.0
+highMin: 22.5
+highMax: 22.5
 relative: false
 scalingCount: 1
 scaling0: 1.0
@@ -147,13 +147,13 @@ highMax: 1.0
 relative: false
 scalingCount: 4
 scaling0: 0.0
-scaling1: 0.8644073
-scaling2: 0.610169
+scaling1: 0.55932206
+scaling2: 0.35593116
 scaling3: 0.0
 timelineCount: 4
 timeline0: 0.0
-timeline1: 0.18055576
-timeline2: 0.7777782
+timeline1: 0.18749958
+timeline2: 0.7847218
 timeline3: 1.0
 - Options - 
 attached: false

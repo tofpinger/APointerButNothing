@@ -1,5 +1,6 @@
 package com.tofpinger.apbn;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.assets.AssetManager;
@@ -15,8 +16,12 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
-import com.tofpinger.apbn.dancingline.*;
+import com.tofpinger.apbn.dancingline.DancingLineScreen;
+import com.tofpinger.apbn.ending.EpilogueScreen;
+import com.tofpinger.apbn.interlude.HorizonInterludeScreen;
 import com.tofpinger.apbn.spacetouhou.SpaceTouhouScreen;
+
+import java.util.Locale;
 
 public class APointerButNothing extends Game {
     public static final int V_WIDTH = 1280;
@@ -36,18 +41,46 @@ public class APointerButNothing extends Game {
 
 //        DLLevelConverter.convertOldLevelToTiled("levels/sunnyrain.json", "levels/sunnyrain_tiled.json");
 
-        this.safeSetScreen(new DancingLineScreen(this));
+        String requestedScreen = System.getProperty("apbn.screen", "")
+                .trim().toLowerCase(Locale.ROOT);
+        if (requestedScreen.isEmpty() && Boolean.getBoolean("apbn.previewEnding")) {
+            safeSetScreen(new EpilogueScreen(true));
+        } else if (requestedScreen.isEmpty() && Boolean.getBoolean("apbn.previewInterlude")) {
+            safeSetScreen(new HorizonInterludeScreen(true, this::startSpaceTouhou));
+        } else {
+            switch (requestedScreen.isEmpty() ? "intro" : requestedScreen) {
+                case "intro":
+                case "opening":
+                    safeSetScreen(new SplashScreen(this));
+                    break;
+                case "dancingline":
+                case "dancing-line":
+                    startDancingLine();
+                    break;
+                case "interlude":
+                    safeSetScreen(new HorizonInterludeScreen(true, null));
+                    break;
+                case "spacetouhou":
+                case "space-touhou":
+                    startSpaceTouhou();
+                    break;
+                default:
+                    Gdx.app.error("APBN", "Màn khởi chạy không hợp lệ: " + requestedScreen
+                            + ". Dùng intro, dancingline, interlude hoặc spacetouhou.");
+                    safeSetScreen(new SplashScreen(this));
+                    break;
+            }
+        }
     }
 
     @Override
     public void dispose() {
         super.dispose();
 
-        batch.dispose();
-        assets.dispose();
-        if (this.getScreen() != null) {
-            this.getScreen().dispose();
-        }
+        if (getScreen() != null) getScreen().dispose();
+        if (font != null) font.dispose();
+        if (batch != null) batch.dispose();
+        if (assets != null) assets.dispose();
     }
 
     public void queueAssets() {
@@ -74,6 +107,22 @@ public class APointerButNothing extends Game {
         caviar24Params.fontParameters.characters = FreeTypeFontGenerator.DEFAULT_CHARS + VI_LOWER_CHARS + VI_UPPER_CHARS;
 
         assets.load("caviar_24.ttf", BitmapFont.class, caviar24Params);
+    }
+
+    public void startDancingLine() {
+        safeSetScreen(new DancingLineScreen(this));
+    }
+
+    public void showHorizonInterlude() {
+        safeSetScreen(new HorizonInterludeScreen(false, this::startSpaceTouhou));
+    }
+
+    public void startSpaceTouhou() {
+        safeSetScreen(new SpaceTouhouScreen(this));
+    }
+
+    public void showEpilogue() {
+        safeSetScreen(new EpilogueScreen(false));
     }
 
     public void safeSetScreen(final Screen newScreen) {

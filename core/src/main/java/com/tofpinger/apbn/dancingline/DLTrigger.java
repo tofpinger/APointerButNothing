@@ -1,5 +1,6 @@
 package com.tofpinger.apbn.dancingline;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
@@ -429,18 +430,68 @@ public class DLTrigger {
         }
     }
 
-    // (shadow?)
-    public static void drawTriggerShadow(DancingLineScreen screen, DLTrigger trig) {
+    // (shadow old)
+//    public static void drawTriggerShadow(DancingLineScreen screen, DLTrigger trig) {
+//        if (trig.texturePath != null) {
+//            Texture tex = screen.game.assets.get(trig.texturePath, Texture.class);
+//            float bobY = trig.hasRipples ? MathUtils.sin(screen.oceanStateTime * 2.5f + trig.ripplePhase) * 3f : 0f;
+//            float originX = trig.useCenterOrigin ? trig.width / 2f : 0f;
+//            float originY = trig.useCenterOrigin ? trig.height / 2f : 0f;
+//
+//            float alphaScale = (trig.displayColor != null) ? trig.displayColor.a : 1f;
+//            if (alphaScale <= 0.005f) return;
+//
+//            screen.game.batch.setColor(0.04f, 0.12f, 0.16f, 0.28f * alphaScale);
+//            screen.game.batch.draw(
+//                tex,
+//                trig.x + trig.shadowOffsetX, trig.y + trig.shadowOffsetY + bobY,
+//                originX, originY,
+//                trig.width, trig.height,
+//                1f, 1f,
+//                trig.rotation,
+//                0, 0, tex.getWidth(), tex.getHeight(),
+//                trig.flipX, trig.flipY
+//            );
+//            screen.game.batch.setColor(Color.WHITE);
+//        } else if (trig.bounds != null) {
+//            if (trig.type != Type.OBSTACLE && trig.type != Type.DECORATION && !screen.debugTriggers) {
+//                return;
+//            }
+//            screen.drawer.setColor(SOLID_WATER_SHADOW);
+//            Polygon p = trig.bounds;
+//            if (trig.width > 0 && trig.height > 0) {
+//                screen.drawer.filledRectangle(
+//                    p.getX() + trig.shadowOffsetX, p.getY() + trig.shadowOffsetY,
+//                    trig.width, trig.height,
+//                    p.getRotation() * MathUtils.degreesToRadians
+//                );
+//            } else {
+//                p.translate(trig.shadowOffsetX, trig.shadowOffsetY);
+//                float[] verts = p.getTransformedVertices();
+//                if (verts.length >= 6) {
+//                    screen.drawer.filledPolygon(verts);
+//                }
+//                p.translate(-trig.shadowOffsetX, -trig.shadowOffsetY);
+//            }
+//        }
+//    }
+
+    // (shadow with FBO)
+    // Đổ bóng vào FBO với màu mặt nạ truyền vào (mặc định 1,1,1,1 khi gom mặt nạ phẳng)
+    public static void drawTriggerShadow(DancingLineScreen screen, DLTrigger trig,
+                                         float r, float g, float b, float alpha) {
+        float alphaScale = (trig.displayColor != null && !trig.displayColor.equals(Color.CLEAR))
+            ? trig.displayColor.a
+            : 1f;
+        if (alphaScale <= 0.005f) return;
+
         if (trig.texturePath != null) {
             Texture tex = screen.game.assets.get(trig.texturePath, Texture.class);
             float bobY = trig.hasRipples ? MathUtils.sin(screen.oceanStateTime * 2.5f + trig.ripplePhase) * 3f : 0f;
             float originX = trig.useCenterOrigin ? trig.width / 2f : 0f;
             float originY = trig.useCenterOrigin ? trig.height / 2f : 0f;
 
-            float alphaScale = (trig.displayColor != null) ? trig.displayColor.a : 1f;
-            if (alphaScale <= 0.005f) return;
-
-            screen.game.batch.setColor(0.04f, 0.12f, 0.16f, 0.28f * alphaScale);
+            screen.game.batch.setColor(r, g, b, alpha * alphaScale);
             screen.game.batch.draw(
                 tex,
                 trig.x + trig.shadowOffsetX, trig.y + trig.shadowOffsetY + bobY,
@@ -456,7 +507,7 @@ public class DLTrigger {
             if (trig.type != Type.OBSTACLE && trig.type != Type.DECORATION && !screen.debugTriggers) {
                 return;
             }
-            screen.drawer.setColor(SOLID_WATER_SHADOW);
+            screen.drawer.setColor(r, g, b, alpha * alphaScale);
             Polygon p = trig.bounds;
             if (trig.width > 0 && trig.height > 0) {
                 screen.drawer.filledRectangle(
@@ -473,6 +524,125 @@ public class DLTrigger {
                 p.translate(-trig.shadowOffsetX, -trig.shadowOffsetY);
             }
         }
+    }
+
+    // Dùng cho các vật thể trên cạn (cây cối, khối hộp, ếch ngồi trên lá bèo...)
+    public static void drawShadowMaskPass(DancingLineScreen screen, int startIdx, int endIdx,
+                                          float r, float g, float b, float alpha) {
+        boolean hasAnyShadow = false;
+        for (int j = startIdx; j < endIdx; j++) {
+            DLTrigger t = screen.triggers.get(j);
+            if (t.castShadow && !t.shadowUnderWater && t.type != Type.FINISH) {
+                hasAnyShadow = true;
+                break;
+            }
+        }
+        if (!hasAnyShadow) return;
+
+        screen.game.batch.flush();
+        screen.shadowFbo.begin();
+        Gdx.gl.glClearColor(0f, 0f, 0f, 0f);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        screen.viewport.apply();
+
+        for (int j = startIdx; j < endIdx; j++) {
+            DLTrigger t = screen.triggers.get(j);
+            if (t.castShadow && !t.shadowUnderWater && t.type != Type.FINISH) {
+                drawTriggerShadow(screen, t, 1f, 1f, 1f, 1f);
+            }
+        }
+        screen.game.batch.flush();
+        screen.shadowFbo.end();
+
+        blitShadowFbo(screen, r, g, b, alpha);
+    }
+
+    // Xử lý trọn gói cụm hồ nước:
+// [underWaterStart, waterSurfaceIdx): sinh vật bơi dưới nước (cá, rùa)
+// waterSurfaceIdx: tấm mặt nước (isWaterSurface)
+// (waterSurfaceIdx, waterGroupEnd): vật nổi trên mặt nước (bèo, cầu)
+    public static void drawWaterScenePass(DancingLineScreen screen, int underWaterStart, int waterSurfaceIdx,
+                                          int waterGroupEnd, float r, float g, float b, float alpha) {
+        // PASS 1: Gom bóng của TẤT CẢ (cá + rùa + bèo) thành 1 mảng phẳng duy nhất trên đáy hồ
+        boolean hasBottomShadow = false;
+        for (int j = underWaterStart; j < waterGroupEnd; j++) {
+            DLTrigger t = screen.triggers.get(j);
+            if (t.castShadow && t.shadowUnderWater && t.type != Type.FINISH) {
+                hasBottomShadow = true;
+                break;
+            }
+        }
+        if (hasBottomShadow) {
+            screen.game.batch.flush();
+            screen.shadowFbo.begin();
+            Gdx.gl.glClearColor(0f, 0f, 0f, 0f);
+            Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+            screen.viewport.apply();
+
+            for (int j = underWaterStart; j < waterGroupEnd; j++) {
+                DLTrigger t = screen.triggers.get(j);
+                if (t.castShadow && t.shadowUnderWater && t.type != Type.FINISH) {
+                    drawTriggerShadow(screen, t, 1f, 1f, 1f, 1f);
+                }
+            }
+            screen.game.batch.flush();
+            screen.shadowFbo.end();
+
+            blitShadowFbo(screen, r, g, b, alpha);
+        }
+
+        // PASS 2: Vẽ sinh vật dưới nước & chiếu bóng của vật nổi (bèo) CHỈ lên thân sinh vật
+        if (underWaterStart < waterSurfaceIdx) {
+            screen.game.batch.flush();
+            screen.shadowFbo.begin();
+            Gdx.gl.glClearColor(0f, 0f, 0f, 0f);
+            Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+            screen.viewport.apply();
+
+            // 2a. Vẽ cá, rùa vào FBO
+            for (int j = underWaterStart; j < waterSurfaceIdx; j++) {
+                drawSingleTrigger(screen, screen.triggers.get(j));
+            }
+            screen.game.batch.flush();
+
+            // 2b. Khóa vùng vẽ theo alpha của cá/rùa (GL_DST_ALPHA) để bóng bèo không tràn xuống đáy hồ
+            screen.game.batch.setBlendFunctionSeparate(
+                GL20.GL_DST_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA,
+                GL20.GL_ZERO, GL20.GL_ONE
+            );
+            for (int j = waterSurfaceIdx + 1; j < waterGroupEnd; j++) {
+                DLTrigger t = screen.triggers.get(j);
+                if (t.castShadow && t.shadowUnderWater && t.type != Type.FINISH) {
+                    // Nhân trước RGB với alpha (premultiplied) để khớp công thức GL_DST_ALPHA
+                    drawTriggerShadow(screen, t, r * alpha, g * alpha, b * alpha, alpha);
+                }
+            }
+            screen.game.batch.flush();
+            screen.game.batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+            screen.shadowFbo.end();
+
+            // Dán lớp cá/rùa (đã có bóng bèo in trên lưng) lên màn hình
+            blitShadowFbo(screen, 1f, 1f, 1f, 1f);
+        }
+
+        // PASS 3: Vẽ tấm phủ mặt nước đè lên đáy hồ và cá/rùa
+        drawSingleTrigger(screen, screen.triggers.get(waterSurfaceIdx));
+    }
+
+    private static void blitShadowFbo(DancingLineScreen screen, float r, float g, float b, float alpha) {
+        int fboW = screen.shadowFbo.getWidth();
+        int fboH = screen.shadowFbo.getHeight();
+        Gdx.gl.glViewport(0, 0, fboW, fboH);
+        screen.screenMatrix.setToOrtho2D(0, 0, fboW, fboH);
+        screen.game.batch.setProjectionMatrix(screen.screenMatrix);
+
+        screen.game.batch.setColor(r, g, b, alpha);
+        screen.game.batch.draw(screen.shadowFbo.getColorBufferTexture(), 0, 0, fboW, fboH, 0f, 0f, 1f, 1f);
+        screen.game.batch.flush();
+
+        screen.game.batch.setColor(Color.WHITE);
+        screen.viewport.apply();
+        screen.game.batch.setProjectionMatrix(screen.camera.combined);
     }
 
     // particle methods

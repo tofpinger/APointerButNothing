@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.ParticleEffect;
 import com.badlogic.gdx.graphics.g2d.ParticleEffectPool;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.graphics.glutils.FrameBuffer;
 import com.badlogic.gdx.math.*;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
@@ -30,6 +31,10 @@ public class DancingLineScreen extends ScreenAdapter {
     // ShapeDrawer decl
     ShapeDrawer drawer;
     Texture whitePixelTexture;
+
+    // Shadow frame buffer decl
+    FrameBuffer shadowFbo;
+    final Matrix4 screenMatrix = new Matrix4();
 
     // Camera & Viewport decl
     OrthographicCamera camera;
@@ -215,6 +220,11 @@ float lineWidth = 16f;
         TextureRegion whiteRegion = new TextureRegion(whitePixelTexture);
         drawer = new ShapeDrawer(game.batch, whiteRegion);
 
+        // Shadow frame buffer init
+        int bbW = Math.max(1, Gdx.graphics.getBackBufferWidth());
+        int bbH = Math.max(1, Gdx.graphics.getBackBufferHeight());
+        shadowFbo = new FrameBuffer(Pixmap.Format.RGBA8888, bbW, bbH, false);
+
         // Load recorded level data (OLD)
 //        if (!isRecorderOn) {
 //            Json json = new Json();
@@ -378,18 +388,18 @@ float lineWidth = 16f;
                     return true;
                 }
 
-                if (keycode == Input.Keys.NUM_1) {
-                    DLTrigger.setTargetEnvironmentColor(DancingLineScreen.this, DAY_COLOR, 1.0f);
-                    return true;
-                }
-                if (keycode == Input.Keys.NUM_2) {
-                    DLTrigger.setTargetEnvironmentColor(DancingLineScreen.this, SUNSET_COLOR, 1.0f);
-                    return true;
-                }
-                if (keycode == Input.Keys.NUM_3) {
-                    DLTrigger.setTargetEnvironmentColor(DancingLineScreen.this, NIGHT_COLOR, 1.0f);
-                    return true;
-                }
+//                if (keycode == Input.Keys.NUM_1) {
+//                    DLTrigger.setTargetEnvironmentColor(DancingLineScreen.this, DAY_COLOR, 1.0f);
+//                    return true;
+//                }
+//                if (keycode == Input.Keys.NUM_2) {
+//                    DLTrigger.setTargetEnvironmentColor(DancingLineScreen.this, SUNSET_COLOR, 1.0f);
+//                    return true;
+//                }
+//                if (keycode == Input.Keys.NUM_3) {
+//                    DLTrigger.setTargetEnvironmentColor(DancingLineScreen.this, NIGHT_COLOR, 1.0f);
+//                    return true;
+//                }
 
                 if (keycode == Input.Keys.TAB) {
                     currentSkin = (currentSkin == DLSkin.Type.NORMAL) ? DLSkin.Type.POYNTING : DLSkin.Type.NORMAL;
@@ -499,25 +509,35 @@ float lineWidth = 16f;
 //                            45f * MathUtils.degreesToRadians);
 //        }
 
-        // Draw triggers (obstacles and finish)
+        // Draw triggers
         int i = 0;
         while (i < triggers.size) {
             DLTrigger curr = triggers.get(i);
 
-            // Nếu là tấm phủ mặt nước: vẽ bóng của lá sen & cầu XUỐNG DƯỚI trước khi vẽ mặt nước
-            if (curr.isWaterSurface) {
-                for (int k = i + 1; k < triggers.size; k++) {
-                    DLTrigger surfaceObj = triggers.get(k);
-                    if (surfaceObj.castShadow && surfaceObj.shadowUnderWater && surfaceObj.type != DLTrigger.Type.FINISH) {
-                        DLTrigger.drawTriggerShadow(this, surfaceObj);
+            // 1. Gặp cụm hồ nước (bắt đầu từ sinh vật dưới nước hoặc từ chính tấm mặt nước)
+            if (curr.isWaterSurface || (curr.shadowUnderWater && curr.type != DLTrigger.Type.FINISH)) {
+                int waterSurfaceIdx = -1;
+                for (int k = i; k < triggers.size; k++) {
+                    if (triggers.get(k).isWaterSurface) {
+                        waterSurfaceIdx = k;
+                        break;
                     }
                 }
-                DLTrigger.drawSingleTrigger(this, curr);
-                i++;
-                continue;
+
+                if (waterSurfaceIdx != -1) {
+                    int waterGroupEnd = waterSurfaceIdx + 1;
+                    while (waterGroupEnd < triggers.size && !triggers.get(waterGroupEnd).isWaterSurface) {
+                        waterGroupEnd++;
+                    }
+
+                    DLTrigger.drawWaterScenePass(this, i, waterSurfaceIdx, waterGroupEnd, 0.04f, 0.12f, 0.16f, 0.28f);
+                    // Nhảy thẳng qua mặt nước để vòng lặp tiếp tục vẽ lá bèo nổi & ếch phía trên
+                    i = waterSurfaceIdx + 1;
+                    continue;
+                }
             }
 
-            // Các vật thể đổ bóng thông thường (không phải bóng chìm dưới nước)
+            // 2. Các vật thể đổ bóng thông thường (trên cạn, hoặc ếch ngồi trên lá bèo)
             if (curr.castShadow && !curr.shadowUnderWater && curr.type != DLTrigger.Type.FINISH) {
                 int groupEnd = i;
                 while (groupEnd < triggers.size) {
@@ -531,9 +551,7 @@ float lineWidth = 16f;
                     groupEnd++;
                 }
 
-                for (int j = i; j < groupEnd; j++) {
-                    DLTrigger.drawTriggerShadow(this, triggers.get(j));
-                }
+                DLTrigger.drawShadowMaskPass(this, i, groupEnd, 0.04f, 0.12f, 0.16f, 0.28f);
                 for (int j = i; j < groupEnd; j++) {
                     DLTrigger.drawSingleTrigger(this, triggers.get(j));
                 }
@@ -583,6 +601,10 @@ float lineWidth = 16f;
     @Override
     public void resize(int width, int height) {
         viewport.update(width, height, false);
+        if (width > 0 && height > 0) {
+            if (shadowFbo != null) shadowFbo.dispose();
+            shadowFbo = new FrameBuffer(Pixmap.Format.RGBA8888, width, height, false);
+        }
     }
 
     @Override
@@ -603,6 +625,8 @@ float lineWidth = 16f;
         if (whitePixelTexture != null) whitePixelTexture.dispose();
 
         if (poyntingGlowTex != null) poyntingGlowTex.dispose();
+
+        if (shadowFbo != null) shadowFbo.dispose();
 
         stage.dispose();
     }

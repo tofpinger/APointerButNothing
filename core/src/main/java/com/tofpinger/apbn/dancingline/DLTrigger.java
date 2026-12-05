@@ -169,6 +169,7 @@ public class DLTrigger {
                     screen.finishPoint = new Vector2(screen.headPos);
                     screen.addWaypoint(new Vector2(screen.headPos));
                     screen.angle = 90f;
+                    DLSkin.onPivotEvent(screen);
                 }
                 trig.triggered = true;
                 break;

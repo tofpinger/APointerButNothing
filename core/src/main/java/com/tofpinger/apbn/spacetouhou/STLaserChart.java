@@ -11,8 +11,12 @@ final class STLaserChart {
 
     static final float PHASE_11_START = 112.321f;
     static final float TECHNO_START = 122.719f;
-    static final float PHASE_11_END = STBossEntrance.START_TIME;
-    private static final float PRESSURE_START = 131.831f;
+    static final float FUNNEL_START = 117.346f;
+    static final float PHASE_11_END = STTransitions.BOSS_START_TIME;
+    static final float RIGHT_PRESSURE_END = 133.356f;
+    static final float LEFT_PRESSURE_END = 137.411f;
+    private static final float RIGHT_PRESSURE_START = 131.831f;
+    private static final float LEFT_PRESSURE_START = 135.006f;
     private static final float BEAM_WIDTH = 26f;
     private static final float PRESSURE_WIDTH = 32f;
     private static final float DROP_BEAM_WIDTH = 36f;
@@ -116,7 +120,7 @@ final class STLaserChart {
         // The 48 px pitch closes the passed lanes and guides the player above
         // y=217 and into x=505..775 before the first rectangular wave arrives.
         float releaseTime = 119.871f;
-        float[] floor = {117.346f, 117.616f, 117.881f, 118.151f};
+        float[] floor = {FUNNEL_START, 117.616f, 117.881f, 118.151f};
         for (int row = 0; row < floor.length; row++) {
             float y = 48f + row * 48f;
             addPulseBeam(cues, floor[row], releaseTime, -80f, y, 1360f, y);
@@ -195,17 +199,17 @@ final class STLaserChart {
     private static void appendPressureSequence(List<float[]> cues) {
         // The old downward-stripe passage now starts the right / left / centre
         // sequence. Pair adjacent rays on rapid attacks to accelerate the front.
-        float[] right = {PRESSURE_START, 132.051f, 132.191f, 132.376f, 132.516f,
+        float[] right = {RIGHT_PRESSURE_START, 132.051f, 132.191f, 132.376f, 132.516f,
                          132.631f, 132.756f, 132.846f, 132.971f, 133.101f, 133.236f};
-        addSidePressure(cues, right, 133.356f, true);
+        addSidePressure(cues, right, RIGHT_PRESSURE_END, true);
 
         // Short accents fill the musical space while the player crosses back.
         // The previous bank has released before these active rails appear.
         addHorizontalChord(cues, 133.861f, 0.12f, 96f, 224f, 3);
 
-        float[] left = {135.006f, 135.256f, 135.516f, 135.771f, 136.021f,
+        float[] left = {LEFT_PRESSURE_START, 135.256f, 135.516f, 135.771f, 136.021f,
                         136.276f, 136.531f, 136.656f, 136.911f, 137.161f, 137.291f};
-        addSidePressure(cues, left, 137.411f, false);
+        addSidePressure(cues, left, LEFT_PRESSURE_END, false);
 
         addVerticalChord(cues, 137.801f, 0.12f, 288f, 352f, 3);
         addHorizontalChord(cues, 138.181f, 0.12f, 144f, 224f, 3);

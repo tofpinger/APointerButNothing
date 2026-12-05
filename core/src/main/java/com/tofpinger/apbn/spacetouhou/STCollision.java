@@ -19,13 +19,13 @@ public class STCollision {
         SpaceTouhouScreen screen) {
         checkPlayerBulletsVsEnemies(bulletPool, activeBullets, enemyPool, activeEnemies, screen);
         checkEnemyBulletsVsPlayer(player, bulletPool, activeBullets, screen);
-        checkEnemiesVsPlayer(player, enemyPool, activeEnemies, screen);
+        checkEnemiesVsPlayer(player, activeEnemies, screen);
     }
 
     // Đạn người chơi trúng tàu địch.
     // Mỗi viên chỉ tính một hit; báo điểm, hiệu ứng hạ tàu và trả đối tượng chết về pool.
 
-    public static void checkPlayerBulletsVsEnemies(Pool<STBullet> bulletPool, Array<STBullet> activeBullets,
+    private static void checkPlayerBulletsVsEnemies(Pool<STBullet> bulletPool, Array<STBullet> activeBullets,
         Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
         SpaceTouhouScreen screen) {
         for (int i = activeBullets.size - 1; i >= 0; --i) {
@@ -85,10 +85,10 @@ public class STCollision {
     }
 
     // Người chơi va vào tàu địch.
-    // Trừ sát thương tiếp xúc; thiên thạch nhỏ bị phá, còn các tàu khác tiếp tục tồn tại.
+    // Trừ sát thương tiếp xúc và bật khoảng bất tử tạm thời cho người chơi.
 
     private static void checkEnemiesVsPlayer(STPlayerShip player,
-        Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
+        Array<STEnemy> activeEnemies,
         SpaceTouhouScreen screen) {
         if (player.isInvincible()) return;
 
@@ -100,13 +100,6 @@ public class STCollision {
                 screen.takeDamage(CONTACT_DAMAGE);
                 player.triggerInvincibility();
 
-                if (e.type == STEnemy.EnemyType.METEOR_SMALL) {
-                    e.alive = false;
-                    screen.onEnemyDestroyed(e);
-                    activeEnemies.removeIndex(i);
-                    enemyPool.free(e);
-                }
-
                 break;
             }
         }
@@ -115,7 +108,7 @@ public class STCollision {
     // Phép kiểm tra hai hitbox tròn.
     // So sánh bình phương khoảng cách tâm với tổng bán kính để tránh phải lấy căn bậc hai.
 
-    public static boolean isCircleColliding(float x1, float y1, float r1, float x2, float y2, float r2) {
+    private static boolean isCircleColliding(float x1, float y1, float r1, float x2, float y2, float r2) {
         float dx = x1 - x2;
         float dy = y1 - y2;
         float dist2 = dx*dx + dy*dy;

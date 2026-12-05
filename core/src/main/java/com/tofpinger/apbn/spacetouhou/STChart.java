@@ -100,7 +100,7 @@ final class STChart {
         {98.580f, RAID_END, 185f, BEAT_SECONDS / 2f},
         {STLaserChart.PHASE_11_START, STLaserChart.PHASE_11_END, 0f, 0f}
     };
-    // Chỉ số câu đầu ứng với phase 1–11; boss là phase 12 trong STBossEntrance.
+    // Chỉ số câu đầu ứng với phase 1–11; boss là phase 12 trong STTransitions.
     private static final int[] PHASE_FIRST_PHRASE = {0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
     // Các nốt nhấn của từng câu, tính bằng giây nhạc.
     // createShotTimes chia thêm nhịp giữa các nốt khi cần bắn liên tục; các câu đo riêng giữ nguyên cue.
@@ -316,6 +316,13 @@ final class STChart {
         {86.348f, 87.882f, 750f, 800f, 330f, -80f, 32f},
         {86.348f, 87.882f, 530f, 800f, 950f, -80f, 32f},
     });
+    // Hồi máu có lịch riêng: [giây nhạc, làn x], độc lập với vị trí người chơi và việc tàu còn sống.
+    // Giữ năm item cũ, thêm ba item ở cuối phase 10 và hai mốc của trận boss; mỗi item hồi 20 HP.
+    private static final float[][] HEALTH_CUES = {
+        {9.691f, 640f}, {48.613f, 640f}, {60.813f, 640f},
+        {69.833f, 640f}, {88.496f, 640f}, {105.826f, 640f},
+        {STTransitions.BOSS_READY_TIME, 860f}, {160.363f, 420f}
+    };
     // Dữ liệu tiến trình của lần chơi hiện tại.
     // Dùng pool và danh sách của screen; chỉ số next đánh dấu cue tiếp theo, ships giữ tàu theo slot.
 
@@ -330,6 +337,7 @@ final class STChart {
     private final int[] nextShot = new int[PHASES.length];
     private int nextLaserCue;
     private int nextFieldLaser;
+    private int nextHealthCue;
     private TextureRegion straightRegion, patternRegion;
 
     // Khởi tạo và đặt lại tiến trình chart.
@@ -354,6 +362,7 @@ final class STChart {
         Arrays.fill(nextShot, 0);
         nextLaserCue = 0;
         nextFieldLaser = 0;
+        nextHealthCue = 0;
         // Skip earlier phrases and warnings without replaying them or creating old enemies.
         for (int phase = 0; phase < PHASES.length; phase++) {
             if (PHASES[phase][0] < startTime) {
@@ -363,13 +372,14 @@ final class STChart {
         }
         while (nextLaserCue < LASER_CUES.length && LASER_CUES[nextLaserCue][0] < startTime) nextLaserCue++;
         while (nextFieldLaser < FIELD_LASERS.length && FIELD_LASERS[nextFieldLaser][0] < startTime) nextFieldLaser++;
+        while (nextHealthCue < HEALTH_CUES.length && HEALTH_CUES[nextHealthCue][0] < startTime) nextHealthCue++;
     }
 
     static float phaseStartTime(int phase) {
         if (phase == 0) return 0f;
-        if (phase == STBossEntrance.PHASE) return STBossEntrance.START_TIME;
+        if (phase == STTransitions.BOSS_PHASE) return STTransitions.BOSS_START_TIME;
         if (phase < 1 || phase > PHASE_FIRST_PHRASE.length) {
-            throw new IllegalArgumentException("Test phase must be 0 (full song) or 1.." + STBossEntrance.PHASE);
+            throw new IllegalArgumentException("Test phase must be 0 (full song) or 1.." + STTransitions.BOSS_PHASE);
         }
         return PHASES[PHASE_FIRST_PHRASE[phase - 1]][0];
     }
@@ -390,13 +400,13 @@ final class STChart {
                 nextSpawn[phase]++;
                 if (musicSeconds - entryTime > 1f) continue;
                 spawnShip(phase, member, shipSlot(phase, member), musicSeconds);
-                if ((phase == 2 || phase == 7 || phase == 8 || phase == 9 || phase == 11) && member == 0) spawnHealthPickup(640f);
             }
             updateMovement(phase, musicSeconds);
             updateShots(phase, musicSeconds, playerPosition);
         }
         updateShipLasers(musicSeconds, playerPosition);
         updateFieldLasers(musicSeconds);
+        updateHealthPickups(musicSeconds);
     }
 
     // Tạo tàu từ dữ liệu đội hình.
@@ -677,9 +687,13 @@ final class STChart {
     // Vật phẩm hồi máu từ chart.
     // Tạo item ở làn được chỉ định, có giới hạn cách mép; screen xử lý rơi, nhặt và cộng HP.
 
-    private void spawnHealthPickup(float x) {
-        pickups.add(new STHealthPickup(MathUtils.clamp(x, 40f, APointerButNothing.V_WIDTH - 40f),
-            APointerButNothing.V_HEIGHT + 20f));
+    private void updateHealthPickups(float musicSeconds) {
+        while (nextHealthCue < HEALTH_CUES.length && musicSeconds >= HEALTH_CUES[nextHealthCue][0]) {
+            float[] cue = HEALTH_CUES[nextHealthCue++];
+            if (musicSeconds - cue[0] > LATE_WINDOW) continue;
+            pickups.add(new STHealthPickup(MathUtils.clamp(cue[1], 40f, APointerButNothing.V_WIDTH - 40f),
+                APointerButNothing.V_HEIGHT + 20f));
+        }
     }
 
     // Tạo mốc bắn và đọc dữ liệu nhạc.

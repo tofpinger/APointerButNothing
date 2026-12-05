@@ -8,6 +8,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Pool;
 import com.tofpinger.apbn.APointerButNothing;
 import java.util.Random;
+import space.earlygrey.shapedrawer.ShapeDrawer;
 
 /** Quản lý tàu địch dùng pool: cấu hình, di chuyển, bắn đạn, laser và hành vi boss. */
 public class STEnemy implements Pool.Poolable {
@@ -15,8 +16,6 @@ public class STEnemy implements Pool.Poolable {
     // EnemyType chọn cấu hình ban đầu; các enum còn lại chọn kiểu bắn, lượt boss và giai đoạn tàu laser.
 
     public enum EnemyType {
-        METEOR_SMALL,
-        METEOR_BIG,
         SHIP_SPIRAL,
         SHIP_RING,
         SHIP_STRAIGHT,
@@ -37,8 +36,6 @@ public class STEnemy implements Pool.Poolable {
     // HP, điểm thưởng và thông số mặc định.
     // Một viên đạn người chơi gây 1 HP; điểm hạ tàu được cộng thêm ngoài điểm từng hit.
 
-    static final int METEOR_SMALL_HP = 10, METEOR_SMALL_SCORE = 5_000;
-    static final int METEOR_BIG_HP = 35, METEOR_BIG_SCORE = 10_000;
     static final int STRAIGHT_HP = 24, STRAIGHT_SCORE = 30_000;
     static final int RING_HP = 40, RING_SCORE = 60_000;
     static final int SPIRAL_HP = 45, SPIRAL_SCORE = 70_000;
@@ -157,17 +154,16 @@ public class STEnemy implements Pool.Poolable {
         restDuration = DEFAULT_REST_DURATION;
     }
 
-    // Shared initialization used by the spawn helpers below.
-    public static STEnemy spawnEnemy(
+    // Khởi tạo chung cho ba kiểu tàu; các hàm bên dưới đặt họa tiết bắn tương ứng.
+    private static STEnemy spawnEnemy(
         Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
         float startX, float startY, float vx, float vy,
         EnemyType type, TextureRegion enemyRegion,
-        int hp, int scoreValue, float hitboxRadius,
-        float scaleX, float scaleY, float rotation, float rotationSpeed,
+        int hp, int scoreValue, float hitboxScale,
         float fireRate, float bulletSpeed,
         float bulletScaleX, float bulletScaleY,
-        int bulletNum, int bulletArmNum, float bulletAngleStep, float bulletSumAngle, float bulletAngle,
-        int burstCount, int maxBurst, float restTimer, float restDuration) {
+        int bulletNum, int bulletArmNum, float bulletAngleStep, float bulletSumAngle,
+        int maxBurst, float restDuration) {
         STEnemy e = enemyPool.obtain();
 
         e.pos.set(startX, startY);
@@ -181,17 +177,14 @@ public class STEnemy implements Pool.Poolable {
 
         e.hp = hp;
         e.scoreValue = scoreValue;
-        e.hitboxRadius = hitboxRadius;
+        e.hitboxRadius = e.width * hitboxScale;
 
-        e.scaleX = scaleX;
-        e.scaleY = scaleY;
-        e.rotation = rotation;
-        e.rotationSpeed = rotationSpeed;
+        e.scaleX = e.scaleY = 1f;
+        e.rotation = e.rotationSpeed = 0f;
 
         e.fireRate = fireRate;
         e.shootTimer = 0f;
         e.spiralAngle = 0f;
-        e.firingPattern = defaultFiringPattern(type);
 
         e.bulletSpeed = bulletSpeed;
         e.bulletScaleX = bulletScaleX;
@@ -200,153 +193,60 @@ public class STEnemy implements Pool.Poolable {
         e.bulletArmNum = bulletArmNum;
         e.bulletAngleStep = bulletAngleStep;
         e.bulletSumAngle = bulletSumAngle;
-        e.bulletAngle = bulletAngle;
+        e.bulletAngle = 0f;
 
-        e.burstCount = burstCount;
+        e.burstCount = 0;
         e.maxBurst = maxBurst;
-        e.restTimer = restTimer;
+        e.restTimer = 0f;
         e.restDuration = restDuration;
 
         activeEnemies.add(e);
         return e;
     }
 
-    // Spawn with the default settings for an enemy type.
-    public static STEnemy spawnEnemy(Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
-        float startX, float startY, float vx, float vy,
-        EnemyType type, TextureRegion enemyRegion) {
-        return spawnEnemy(
-            enemyPool, activeEnemies, startX, startY, vx, vy, type, enemyRegion,
-            DEFAULT_MAX_BURST, DEFAULT_REST_DURATION
-        );
-    }
-
-    public static STEnemy spawnEnemy(Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
-        float startX, float startY, float vx, float vy,
-        EnemyType type, TextureRegion enemyRegion,
-        int maxBurst, float restDuration) {
-        float width = (enemyRegion != null) ? enemyRegion.getRegionWidth() : 48f;
-
-        // default
-        int hp = 1;
-        int score = 100;
-        float hitbox = width * 0.35f;
-        float rotSpeed = 0f;
-        float fireRate = 1.5f;
-        float bulletSpeed = 200f;
-        int armNum = 4;
-        float angleStep = 15f;
-
-        switch (type) {
-            case METEOR_BIG:
-                hp = METEOR_BIG_HP;
-                score = METEOR_BIG_SCORE;
-                hitbox = width * 0.4f;
-                rotSpeed = MathUtils.random(-90f, 90f);
-                break;
-
-            case METEOR_SMALL:
-                hp = METEOR_SMALL_HP;
-                score = METEOR_SMALL_SCORE;
-                hitbox = width * 0.35f;
-                rotSpeed = MathUtils.random(-180f, 180f);
-                break;
-
-            case SHIP_STRAIGHT:
-                hp = STRAIGHT_HP;
-                score = STRAIGHT_SCORE;
-                fireRate = 1.2f;
-                bulletSpeed = 250f;
-                break;
-
-            case SHIP_RING:
-                hp = RING_HP;
-                score = RING_SCORE;
-                fireRate = 1.5f;
-                bulletSpeed = 220f;
-                break;
-
-            case SHIP_SPIRAL:
-                hp = SPIRAL_HP;
-                score = SPIRAL_SCORE;
-                fireRate = 0.08f;
-                bulletSpeed = 200f;
-                armNum = 4;
-                angleStep = 15f;
-                break;
-
-            case BOSS:
-                hp = 100;
-                score = 10000;
-                fireRate = 0.05f;
-                bulletSpeed = 220f;
-                armNum = 6;
-                angleStep = 10f;
-                break;
-        }
-
-        return spawnEnemy(
-            enemyPool, activeEnemies,
-            startX, startY, vx, vy,
-            type, enemyRegion,
-            hp, score, hitbox,
-            1f, 1f, 0f, rotSpeed,          // scaleX, scaleY, rotation, rotationSpeed
-            fireRate, bulletSpeed,
-            0.6f, 0.6f,                     // bulletScaleX, bulletScaleY
-            15, armNum, angleStep, 360f, 0f, // bulletNum, bulletArmNum, bulletAngleStep, bulletSumAngle, bulletAngle
-            0, maxBurst, 0f, restDuration
-        );
-    }
-
-    // Single-shot ships
+    // Tàu bắn đơn.
     public static STEnemy spawnSingleEnemy(
         Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
         float startX, float startY, float vx, float vy,
         EnemyType type, TextureRegion enemyRegion,
         float fireRate, float bulletSpeed, float bulletScaleX, float bulletScaleY,
         int maxBurst, float restDuration) {
-        float width = (enemyRegion != null) ? enemyRegion.getRegionWidth() : 48f;
-
         STEnemy e = spawnEnemy(
             enemyPool, activeEnemies,
             startX, startY, vx, vy,
             type, enemyRegion,
-            STRAIGHT_HP, STRAIGHT_SCORE, width * 0.35f, // hp, scoreValue, hitboxRadius
-            1f, 1f, 0f, 0f,                  // scaleX, scaleY, rotation, rotationSpeed
+            STRAIGHT_HP, STRAIGHT_SCORE, 0.35f,
             fireRate, bulletSpeed,
             bulletScaleX, bulletScaleY,
-            1, 1, 0f, 360f, 0f,              // bulletNum, bulletArmNum, bulletAngleStep, bulletSumAngle, bulletAngle
-            0, maxBurst, 0f, restDuration
+            1, 1, 0f, 360f,
+            maxBurst, restDuration
         );
         e.firingPattern = FiringPattern.SINGLE;
         return e;
     }
 
-    // Ring and fan ships
+    // Tàu bắn vòng và quạt.
     public static STEnemy spawnRingEnemy(
         Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
         float startX, float startY, float vx, float vy,
         EnemyType type, TextureRegion enemyRegion,
         float fireRate, float bulletSpeed, float bulletScaleX, float bulletScaleY,
         int bulletNum, float bulletSumAngle, int maxBurst, float restDuration) {
-        float width = (enemyRegion != null) ? enemyRegion.getRegionWidth() : 48f;
-
         STEnemy e = spawnEnemy(
             enemyPool, activeEnemies,
             startX, startY, vx, vy,
             type, enemyRegion,
-            RING_HP, RING_SCORE, width * 0.4f, // hp, scoreValue, hitboxRadius
-            1f, 1f, 0f, 0f,                  // scaleX, scaleY, rotation, rotationSpeed
+            RING_HP, RING_SCORE, 0.4f,
             fireRate, bulletSpeed,
             bulletScaleX, bulletScaleY,
-            bulletNum, 1, 0f, bulletSumAngle, 0f, // bulletNum, bulletArmNum, bulletAngleStep, bulletSumAngle, bulletAngle
-            0, maxBurst, 0f, restDuration
+            bulletNum, 1, 0f, bulletSumAngle,
+            maxBurst, restDuration
         );
         e.firingPattern = FiringPattern.RING;
         return e;
     }
 
-    // Spiral ships
+    // Tàu bắn xoắn.
     public static STEnemy spawnSpiralEnemy(
         Pool<STEnemy> enemyPool, Array<STEnemy> activeEnemies,
         float startX, float startY, float vx, float vy,
@@ -354,35 +254,18 @@ public class STEnemy implements Pool.Poolable {
         float fireRate, float bulletSpeed, float bulletScaleX, float bulletScaleY,
         int bulletArmNum, float bulletAngleStep, float bulletSumAngle,
         int maxBurst, float restDuration) {
-        float width = (enemyRegion != null) ? enemyRegion.getRegionWidth() : 48f;
-
         STEnemy e = spawnEnemy(
             enemyPool, activeEnemies,
             startX, startY, vx, vy,
             type, enemyRegion,
-            SPIRAL_HP, SPIRAL_SCORE, width * 0.4f, // hp, scoreValue, hitboxRadius
-            1f, 1f, 0f, 0f,                  // scaleX, scaleY, rotation, rotationSpeed
+            SPIRAL_HP, SPIRAL_SCORE, 0.4f,
             fireRate, bulletSpeed,
             bulletScaleX, bulletScaleY,
-            15, bulletArmNum, bulletAngleStep, bulletSumAngle, 0f, // bulletNum, bulletArmNum, bulletAngleStep, bulletSumAngle, bulletAngle
-            0, maxBurst, 0f, restDuration
+            15, bulletArmNum, bulletAngleStep, bulletSumAngle,
+            maxBurst, restDuration
         );
         e.firingPattern = FiringPattern.SPIRAL;
         return e;
-    }
-
-    private static FiringPattern defaultFiringPattern(EnemyType type) {
-        switch (type) {
-            case SHIP_STRAIGHT:
-                return FiringPattern.SINGLE;
-            case SHIP_RING:
-            case BOSS:
-                return FiringPattern.RING;
-            case SHIP_SPIRAL:
-                return FiringPattern.SPIRAL;
-            default:
-                return FiringPattern.NONE;
-        }
     }
 
     // Cấu hình quạt đạn ngắm vào người chơi.
@@ -852,5 +735,106 @@ public class STEnemy implements Pool.Poolable {
                 e.scaleX, e.scaleY,
                 e.rotation);
         }
+    }
+}
+
+/** Một tia laser cố định gồm cảnh báo, gây sát thương và tắt dần. */
+final class STLaser {
+    // Thông số và dữ liệu hình học của tia.
+    // Hai đầu tia và độ rộng cố định; tuổi tia quyết định đang cảnh báo, hoạt động hay tắt dần.
+
+    public static final int DAMAGE = 15;
+    static final float WARNING_SECONDS = 0.8f;
+    static final float DEFAULT_FADE_DURATION = 0.35f;
+
+    public final float x1, y1, x2, y2;
+    public final float width;
+    private final float warningDuration, activeDuration, fadeDuration;
+    private float age;
+
+    // Khởi tạo và vòng đời tia laser.
+    // Lưu hai đầu tia, độ rộng và thời lượng cảnh báo, hoạt động, tắt dần; update chỉ tăng tuổi tia.
+
+    public STLaser(float x1, float y1, float x2, float y2, float width,
+        float warningDuration, float activeDuration) {
+        this(x1, y1, x2, y2, width, warningDuration, activeDuration, DEFAULT_FADE_DURATION);
+    }
+
+    STLaser(float x1, float y1, float x2, float y2, float width,
+        float warningDuration, float activeDuration, float fadeDuration) {
+        this.x1 = x1;
+        this.y1 = y1;
+        this.x2 = x2;
+        this.y2 = y2;
+        this.width = width;
+        this.warningDuration = warningDuration;
+        this.activeDuration = activeDuration;
+        this.fadeDuration = fadeDuration;
+    }
+
+    public void update(float delta) {
+        age += delta;
+    }
+
+    public void cancel() {
+        age = warningDuration + activeDuration + fadeDuration;
+    }
+
+    public boolean isActive() {
+        return age >= warningDuration && age < warningDuration + activeDuration;
+    }
+
+    public boolean isFinished() {
+        return age >= warningDuration + activeDuration + fadeDuration;
+    }
+
+    // Va chạm khi tia đang hoạt động.
+    // Tìm điểm gần nhất trên đoạn laser và so khoảng cách với nửa độ rộng cộng bán kính người chơi.
+
+    public boolean hits(float x, float y, float radius) {
+        if (!isActive()) return false;
+        float dx = x2 - x1, dy = y2 - y1;
+        float length2 = dx * dx + dy * dy;
+        float t = length2 == 0f ? 0f : Math.max(0f, Math.min(1f,
+            ((x - x1) * dx + (y - y1) * dy) / length2));
+        float distanceX = x - (x1 + t * dx), distanceY = y - (y1 + t * dy);
+        float reach = width / 2f + radius;
+        return distanceX * distanceX + distanceY * distanceY <= reach * reach;
+    }
+
+    // Vẽ cảnh báo và tia thật bằng ShapeDrawer.
+    // Cảnh báo là vùng mờ; tia thật ghép các lớp sáng và đầu tròn để không lộ đường nối ở giữa.
+
+    public void draw(ShapeDrawer shapes) {
+        if (age < warningDuration) {
+            float pulse = 0.22f + 0.12f * (float)Math.sin(age * 15f);
+            // Many rapid wave previews overlap; keep the lit front readable.
+            if (activeDuration <= 0.12f && fadeDuration < DEFAULT_FADE_DURATION) pulse *= 0.25f;
+            drawLayer(shapes, width, 1f, 0.08f, 0.08f, pulse);
+        } else {
+            float alpha = isActive() ? 1f : Math.max(0f,
+                1f - (age - warningDuration - activeDuration) / fadeDuration);
+            // Each layer has a bright core and thin outer glow with matching round ends.
+            drawLayer(shapes, width + 6f, 1f, 0.02f, 0.02f, alpha * 0.16f);
+            drawLayer(shapes, width, 0.82f, 0.015f, 0.02f, alpha);
+            drawLayer(shapes, width * 0.72f, 1f, 0.34f, 0.28f, alpha);
+            drawLayer(shapes, width * 0.34f, 1f, 0.94f, 0.9f, alpha);
+        }
+    }
+
+    private void drawLayer(ShapeDrawer shapes, float layerWidth,
+        float red, float green, float blue, float alpha) {
+        shapes.setColor(red, green, blue, alpha);
+        float radius = layerWidth / 2f;
+        if (x1 == x2 && y1 == y2) {
+            shapes.filledCircle(x1, y1, radius);
+            return;
+        }
+        shapes.line(x1, y1, x2, y2, layerWidth);
+        float direction = MathUtils.atan2(y2 - y1, x2 - x1);
+        // Only the outward semicircles are filled, so transparent caps never
+        // overlap the beam and leave a darker seam during warning or fade.
+        shapes.sector(x1, y1, radius, direction + MathUtils.HALF_PI, MathUtils.PI);
+        shapes.sector(x2, y2, radius, direction - MathUtils.HALF_PI, MathUtils.PI);
     }
 }

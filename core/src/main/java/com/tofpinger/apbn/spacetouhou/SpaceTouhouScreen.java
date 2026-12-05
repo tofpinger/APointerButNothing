@@ -29,6 +29,10 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.tofpinger.apbn.APointerButNothing;
+import com.tofpinger.apbn.progress.Chapter;
+import com.tofpinger.apbn.ui.GameMenu;
+import com.tofpinger.apbn.ui.MenuView;
+import com.tofpinger.apbn.ui.ControlHints;
 import space.earlygrey.shapedrawer.DefaultSideEstimator;
 import space.earlygrey.shapedrawer.ShapeDrawer;
 
@@ -37,7 +41,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     // Thiết lập màn chơi và thông số có thể chỉnh.
     // Gồm trạng thái, phase thử, thời gian hướng dẫn, pool, asset, vũ khí và quy tắc tính điểm.
 
-    public enum GameState { PAUSED, RUNNING, ENDING, GAME_OVER, FAILED, COMPLETE }
+    public enum GameState { RUNNING, ENDING, GAME_OVER, FAILED, COMPLETE }
     // 0 = cả bài; 1..12 = nhảy đến phase tương ứng; phase 12 là đoạn boss xuất hiện.
     private int testStartPhase = 0;
     private static final float INTRO_END = 3f;
@@ -67,12 +71,13 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     private ShaderProgram deathShader;
     private final BitmapFont caviar24;
     private Texture hudPixel;
+    private final GameMenu gameMenu;
+    private float failureDelay;
 
     // Trạng thái đang chạy, đồng hồ nhạc và combo.
-    // Lưu trạng thái để pause/resume, kết quả nhạc và tiến độ chuỗi bắn trúng giữa các frame.
+    // Kết quả nhạc và tiến độ chuỗi bắn trúng; GameMenu quản lý tạm dừng và màn thua.
 
     private GameState state;
-    private GameState pausedState;
     private Music bgm;
     private boolean musicFinished;
     private float stageTime;
@@ -99,10 +104,9 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     private final Array<STDeathEffect> deathEffects = new Array<>();
 
     // Đoạn xuất hiện boss và đoạn kết.
-    // Tách phần trình diễn khỏi chiến đấu; bossDefeated ghi nhận boss đã thực sự bị hạ hay chưa.
+    // STTransitions quản lý cả intro/outro; bossDefeated ghi nhận boss đã thực sự bị hạ hay chưa.
 
-    private final STBossEntrance bossEntrance = new STBossEntrance();
-    private final STEnding ending = new STEnding();
+    private final STTransitions transitions = new STTransitions();
     private boolean bossDefeated;
 
     // HP, vật phẩm hồi máu và các thành phần HUD.
@@ -118,17 +122,15 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     private Label comboLabel;
     private Label hitScoreLabel;
     private Label healthLabel;
-    private Label statusLabel;
     private ProgressBar healthBar;
     private SpriteDrawable healthFill;
-    private Table controlsPanel;
+    private ControlHints controlsPanel;
 
     // Nền sao, hố trắng và hiệu ứng toàn màn hình.
-    // Nền sao dùng dữ liệu vị trí riêng; STWhiteHole và STBackgroundEffects quản lý các lớp vẽ tương ứng.
+    // STBackground giữ sao, lớp phủ và lịch hiệu ứng; STWhiteHole cùng nhóm quản lý galaxy.
 
-    private final float[][] stars = new float[85][3];
     private final STWhiteHole whiteHole = new STWhiteHole();
-    private STBackgroundEffects backgroundEffects;
+    private STBackground background;
 
     // Vòng đời màn chơi và asset.
     // Khởi tạo, bắt đầu lại, tạm dừng, đổi kích thước và giải phóng tài nguyên của screen.
@@ -171,6 +173,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         };
 
         chart = new STChart(enemyPool, activeEnemies, bulletPool, activeBullets, lasers, pickups);
+        gameMenu = new GameMenu(game, Chapter.SPACE_TOUHOU, this::restartLevel);
     }
 
     @Override
@@ -190,19 +193,18 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         healthPulseTime = 0f;
         pickups.clear();
         healFlash = 0f;
-        resetStars();
+        background.resetStars();
         score = 0;
         addScore(0);
         resetHitCombo();
         bossDefeated = false;
         whiteHole.reset();
-        ending.reset();
-        backgroundEffects.reset();
+        failureDelay = 0f;
         playerShootTimer = 0f;
         state = GameState.RUNNING;
-        pausedState = GameState.RUNNING;
         musicFinished = false;
         stageTime = STChart.phaseStartTime(testStartPhase);
+        background.reset(stageTime);
         controlsPanel.setVisible(stageTime < INTRO_END);
 
         // Âm thanh vũ khí của người chơi.
@@ -217,7 +219,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         deathEffects.clear();
 
         bossRegion = new TextureRegion(game.assets.get(BOSS_SHIP_TEXTURE, Texture.class));
-        bossEntrance.reset(bossRegion);
+        transitions.reset(bossRegion);
         chart.reset(
             new TextureRegion(game.assets.get("textures/ships/enemies/enemyBlue2.png", Texture.class)),
             new TextureRegion(game.assets.get("textures/ships/enemies/enemyBlack1.png", Texture.class)),
@@ -237,36 +239,36 @@ public class SpaceTouhouScreen extends ScreenAdapter {
             bgm.setVolume(0.7f);
         }
 
-        Gdx.input.setInputProcessor(hudStage);
+        gameMenu.attach(hudStage, bgm);
     }
 
     @Override
     public void render(float delta) {
-        handleInput();
+        if (gameMenu.renderIfOpen(delta)) return;
+        delta = gameMenu.gameplayDelta(delta);
         delta = Math.min(delta, 1f / 30f);
         if (state == GameState.RUNNING) updateGameplay(delta);
         else if (state == GameState.ENDING) updateEnding(delta);
-        if (state != GameState.PAUSED) updateDeathEffects(delta);
+        else if (state == GameState.GAME_OVER) background.update(delta, stageTime, 0f);
+        updateDeathEffects(delta);
         updateHUD();
         drawGameplay();
         drawHUD();
         drawScreenEffects();
-        ending.drawLight(game.batch, shapes, gameViewport, edgeViewport);
+        transitions.drawLight(game.batch, shapes, gameViewport, edgeViewport);
+        updateFailureMenu(delta);
+        gameMenu.afterRender();
+        if (state == GameState.COMPLETE) game.completeChapter(Chapter.SPACE_TOUHOU);
     }
 
     @Override
     public void pause() {
-        if (state == GameState.RUNNING || state == GameState.ENDING) {
-            pausedState = state;
-            state = GameState.PAUSED;
-            bgm.pause();
-        }
+        gameMenu.requestPause();
     }
 
     @Override
     public void hide() {
-        if (bgm != null) bgm.stop();
-        Gdx.input.setInputProcessor(null);
+        gameMenu.hide();
     }
 
     @Override
@@ -275,23 +277,26 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         gameViewport.update(width, height, true);
         hudViewport.update(width, height, true);
         edgeViewport.update(width, height, true);
+        gameMenu.resize(width, height);
     }
 
     @Override
     public void dispose() {
+        gameMenu.dispose();
         if (bgm != null) {
             bgm.stop();
             bgm.setOnCompletionListener(null);
         }
         hudPixel.dispose();
-        backgroundEffects.dispose();
+        background.dispose();
         deathShader.dispose();
-        ending.dispose();
+        transitions.dispose();
         whiteHole.dispose();
         hudStage.dispose();
     }
 
     public void queueAssets() {
+        MenuView.queueAssets(game);
         game.assets.load(PLAYER_SHIP_TEXTURE, Texture.class);
         game.assets.load(BOSS_SHIP_TEXTURE, Texture.class);
         game.assets.load("textures/ships/enemies/enemyBlue2.png", Texture.class);
@@ -325,8 +330,8 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         circleDetail.setMinimumSides(16);
         shapes = new ShapeDrawer(game.batch, new TextureRegion(hudPixel), circleDetail);
         shapes.setDefaultSnap(false);
-        backgroundEffects = new STBackgroundEffects();
-        deathShader = STDeathEffect.createShader();
+        background = new STBackground();
+        deathShader = STShaders.createSilhouette();
     }
 
     private void setupHUD() {
@@ -367,71 +372,25 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         top.add(scorePanel).expandX().right().top();
         hudStage.addActor(top);
 
-        Table status = new Table();
-        status.setFillParent(true);
-        status.center();
-        statusLabel = new Label("", style);
-        status.add(statusLabel).center();
-        hudStage.addActor(status);
-
-        controlsPanel = new Table();
-        controlsPanel.setBackground(new TextureRegionDrawable(hudPixel).tint(new Color(0.025f, 0.04f, 0.07f, 0.7f)));
-        controlsPanel.pad(7f, 11f, 7f, 1f);
-        addControl("WASD", "Di chuyển");
-        addControl("SPACE", "Bắn");
-        addControl("SHIFT", "Tăng tốc");
-        addControl("P", "Tạm dừng");
-        addControl("R", "Chơi lại");
+        controlsPanel = new ControlHints(caviar24, hudPixel)
+            .addHint("WASD", "Di chuyển")
+            .addHint("SPACE", "Bắn")
+            .addHint("SHIFT", "Tăng tốc")
+            .addHint("P", "Tạm dừng")
+            .addHint("R", "Chơi lại");
         Table anchor = new Table();
         anchor.setFillParent(true);
         anchor.top().padTop(70f);
         anchor.add(controlsPanel);
         hudStage.addActor(anchor);
-
-        resetStars();
-    }
-
-    private void addControl(String key, String description) {
-        Label.LabelStyle keyStyle = new Label.LabelStyle(caviar24, new Color(0.75f, 0.95f, 1f, 1f));
-        keyStyle.background = new TextureRegionDrawable(hudPixel).tint(new Color(0.12f, 0.19f, 0.25f, 1f));
-        Label cap = new Label(key, keyStyle);
-        cap.setAlignment(com.badlogic.gdx.utils.Align.center);
-        cap.setFontScale(0.8f);
-        controlsPanel.add(cap).minWidth(key.length() > 2 ? 64f : 26f).height(26f).padRight(5f);
-        Label text = new Label(description, new Label.LabelStyle(caviar24, Color.WHITE));
-        text.setFontScale(0.78f);
-        controlsPanel.add(text).padRight(10f);
     }
 
     // Điều khiển và cập nhật chiến đấu.
     // Đọc phím, lấy thời gian nhạc rồi cập nhật tàu, đạn, va chạm, laser và hồi máu.
 
-    private void handleInput() {
-        if (Gdx.input.isKeyJustPressed(Input.Keys.R)) show();
-        if (Gdx.input.isKeyJustPressed(Input.Keys.P) || Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
-            if (state == GameState.RUNNING || state == GameState.ENDING) pause();
-            else if (state == GameState.PAUSED) {
-                state = pausedState;
-                bgm.play();
-            }
-        }
-        handleBackgroundPreview();
-    }
-
-    private void handleBackgroundPreview() {
-        if (state != GameState.RUNNING || stageTime < INTRO_END) return;
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F1)) backgroundEffects.toggleLayer(STBackgroundEffects.DARKEN, 0.65f, 0.8f);
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F2)) backgroundEffects.toggleLayer(STBackgroundEffects.GRAIN, 0.65f, 0.5f);
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F3)) backgroundEffects.toggleLayer(STBackgroundEffects.VIGNETTE, 0.75f, 0.8f);
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F4)) backgroundEffects.toggleLayer(STBackgroundEffects.SCANLINES, 0.6f, 0.5f);
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F5)) backgroundEffects.toggleLayer(STBackgroundEffects.LIGHT_BANDS, 0.8f, 1.2f);
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F6)) backgroundEffects.toggleLayer(STBackgroundEffects.BEAT_GLOW, 0.75f, 1f);
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F7)) backgroundEffects.toggleLayer(STBackgroundEffects.GLITCH, 0.5f, 0.4f);
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F8)) backgroundEffects.flash(0.7f, 0.5f);
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F9)) backgroundEffects.clear(0.6f);
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F10)) backgroundEffects.shake(0.7f, 0.4f);
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F11)) backgroundEffects.toggleLayer(STBackgroundEffects.MONO, 1f, 0.5f);
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F12)) backgroundEffects.toggleLayer(STBackgroundEffects.COOL_FILTER, 0.8f, 0.5f);
+    private void restartLevel() {
+        show();
+        gameMenu.requestCountdown();
     }
 
     private void updateGameplay(float delta) {
@@ -439,10 +398,11 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         updateHitCombo(delta);
 
         // background update
-        updateStars(delta);
+        background.updateStars(delta);
         whiteHole.update(delta, score, bossDefeated, stageTime);
+        background.updateChart(stageTime);
         updateBossEntrance();
-        backgroundEffects.update(delta, stageTime, whiteHole.musicPulse());
+        background.update(delta, stageTime, whiteHole.musicPulse());
 
         // player update
         player.update(delta);
@@ -458,12 +418,12 @@ public class SpaceTouhouScreen extends ScreenAdapter {
 
         if (state == GameState.RUNNING) updatePickups(delta);
         updateHUDAnimations(delta);
-        if (state == GameState.RUNNING && ending.begin(stageTime, score, bossDefeated, player)) beginEnding();
+        if (state == GameState.RUNNING && transitions.beginEnding(stageTime, score, bossDefeated, player)) beginEnding();
     }
 
     private void updateMusicClock() {
-        stageTime = musicFinished ? STEnding.TRACK_DURATION
-            : Math.min(STEnding.TRACK_DURATION, Math.max(stageTime, bgm.getPosition()));
+        stageTime = musicFinished ? STTransitions.TRACK_DURATION
+            : Math.min(STTransitions.TRACK_DURATION, Math.max(stageTime, bgm.getPosition()));
     }
 
     private void handlePlayerShooting(float delta) {
@@ -509,67 +469,69 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     }
 
     // Giới thiệu boss và chuyển sang chiến đấu.
-    // Đọc cue của STBossEntrance, phát các hiệu ứng nền và tạo boss đúng lúc bóng sáng kết thúc.
+    // Đọc cue của STTransitions, phát các hiệu ứng nền và tạo boss đúng lúc bóng sáng kết thúc.
 
     private void updateBossEntrance() {
-        bossEntrance.update(stageTime);
-        if (bossEntrance.takeStartCue()) {
-            backgroundEffects.clear(0.25f);
-            backgroundEffects.setLayer(STBackgroundEffects.VIGNETTE, 0.55f, 0.4f);
-            backgroundEffects.setLayer(STBackgroundEffects.DARKEN, 0.25f, 0.4f);
-            backgroundEffects.setLayer(STBackgroundEffects.LIGHT_BANDS, 0.55f, 0.5f);
-            backgroundEffects.setLayer(STBackgroundEffects.BEAT_GLOW, 0.65f, 0.5f);
-            backgroundEffects.setLayer(STBackgroundEffects.GRAIN, 0.25f, 0.4f);
+        transitions.updateEntrance(stageTime);
+        if (transitions.takeBossStartCue()) {
+            background.clear(0.25f);
+            background.setLayer(STBackground.VIGNETTE, 0.55f, 0.4f);
+            background.setLayer(STBackground.DARKEN, 0.25f, 0.4f);
+            background.setLayer(STBackground.LIGHT_BANDS, 0.55f, 0.5f);
+            background.setLayer(STBackground.BEAT_GLOW, 0.65f, 0.5f);
+            background.setLayer(STBackground.GRAIN, 0.25f, 0.4f);
         }
-        if (bossEntrance.takeRevealCue()) {
-            backgroundEffects.flash(0.75f, STBossEntrance.READY_TIME - STBossEntrance.REVEAL_TIME);
-            backgroundEffects.shake(0.4f, 0.28f);
+        if (transitions.takeBossRevealCue()) {
+            background.flash(0.75f, STTransitions.BOSS_READY_TIME - STTransitions.BOSS_REVEAL_TIME);
+            background.shake(0.4f, 0.28f);
         }
-        if (bossEntrance.isVisible() && stageTime >= STBossEntrance.REVEAL_TIME) {
-            float accent = MathUtils.clamp(1f - (stageTime - STBossEntrance.REVEAL_TIME) / 0.28f, 0f, 1f);
-            backgroundEffects.setLayer(STBackgroundEffects.GLITCH, accent * 0.3f, 0f);
+        if (transitions.isBossVisible()) {
+            // Glitch xuyên suốt lúc tạo hình, cường độ dao động nhưng không tắt giữa chừng.
+            float distortion = 0.46f + 0.1f * MathUtils.sin((stageTime - STTransitions.BOSS_START_TIME) * 37f);
+            background.setLayer(STBackground.GLITCH, distortion, 0f);
         }
-        if (bossEntrance.takeFinishCue()) {
+        if (transitions.takeBossReadyCue()) {
             spawnBoss();
-            backgroundEffects.clear(0.6f);
+            background.clear(0.6f);
+            background.setLayer(STBackground.GLITCH, 0f, 0f);
         }
     }
 
     private void spawnBoss() {
         STEnemy boss = STEnemy.spawnRingEnemy(enemyPool, activeEnemies,
-            STBossEntrance.X, STBossEntrance.Y, 0f, 0f, STEnemy.EnemyType.BOSS, bossRegion,
+            STTransitions.BOSS_X, STTransitions.BOSS_Y, 0f, 0f, STEnemy.EnemyType.BOSS, bossRegion,
             0.55f, 155f, 1.1f, 1.1f, 24, 360f, 4, 1.25f);
         boss.scoreValue = 10000;
-        boss.scaleX = STBossEntrance.SIZE / boss.width;
-        boss.scaleY = STBossEntrance.SIZE / boss.height;
+        boss.scaleX = STTransitions.BOSS_SIZE / boss.width;
+        boss.scaleY = STTransitions.BOSS_SIZE / boss.height;
         boss.hitboxRadius *= 1.45f;
         boss.useBoss();
     }
 
     // Đoạn kết theo nhạc.
-    // Dừng chiến đấu, giao chuyển động cho STEnding và giữ khung trắng để nối cảnh sau.
+    // Dừng chiến đấu, giữ đạn cũ bay tiếp, giao chuyển động cho STTransitions và giữ khung trắng để nối cảnh sau.
 
     private void beginEnding() {
         state = GameState.ENDING;
         resetHitCombo();
-        bulletPool.freeAll(activeBullets);
-        activeBullets.clear();
         lasers.clear();
         pickups.clear();
-        backgroundEffects.clear(0.45f);
+        background.clear(0.45f);
         updateEnding(0f);
     }
 
     private void updateEnding(float delta) {
         updateMusicClock();
-        ending.update(stageTime, player);
-        updateStars(delta);
+        transitions.updateEnding(stageTime, player);
+        background.updateStars(delta);
+        // Đạn giữ nguyên vận tốc và tự về pool khi ra ngoài màn hình; đoạn kết không kiểm tra va chạm.
+        STBullet.updateBullets(bulletPool, activeBullets, delta);
         whiteHole.update(delta, score, bossDefeated, stageTime);
-        whiteHole.setDissolve(ending.dissolveProgress());
-        backgroundEffects.update(delta, stageTime, whiteHole.musicPulse());
+        whiteHole.setDissolve(transitions.dissolveProgress());
+        background.update(delta, stageTime, whiteHole.musicPulse());
         updateHUDAnimations(delta);
-        if (ending.isFinished()) {
-            state = ending.isSuccessful() ? GameState.COMPLETE : GameState.FAILED;
+        if (transitions.isFinished()) {
+            state = transitions.isSuccessful() ? GameState.COMPLETE : GameState.FAILED;
             bgm.stop();
         }
     }
@@ -587,6 +549,8 @@ public class SpaceTouhouScreen extends ScreenAdapter {
             displayedHealth = 0f;
             healthBar.setValue(0f);
             state = GameState.GAME_OVER;
+            // Để bóng tàu tan rõ ràng, cho bộ lọc đang chạy dịu xuống dù nhạc đã dừng.
+            background.clear(0.3f);
             bgm.pause();
         }
     }
@@ -605,6 +569,19 @@ public class SpaceTouhouScreen extends ScreenAdapter {
             STDeathEffect effect = deathEffects.get(i);
             effect.update(delta);
             if (effect.isFinished()) deathEffects.removeIndex(i);
+        }
+    }
+
+    // Chờ tàu tan hết khi hết HP; thất bại cuối bài chỉ mở menu sau khi hố đã tan.
+    private void updateFailureMenu(float delta) {
+        if (state == GameState.GAME_OVER) {
+            failureDelay += delta;
+            if (failureDelay >= 1.5f) gameMenu.requestFailure("Điểm: " + String.format("%07d", score));
+        } else if (state == GameState.FAILED) {
+            String reason = score < STWhiteHole.SCORE_TARGET
+                ? "Chưa đủ " + String.format("%,d", STWhiteHole.SCORE_TARGET) + " điểm"
+                : "Chưa hạ được boss";
+            gameMenu.requestFailure(reason);
         }
     }
 
@@ -669,7 +646,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     }
 
     // Cập nhật HUD và vẽ khung hình.
-    // Nội suy HP, đổi nhãn trạng thái rồi vẽ thế giới, HUD và bộ lọc toàn màn hình.
+    // Nội suy HP, cập nhật hướng dẫn rồi vẽ thế giới, HUD và bộ lọc toàn màn hình.
 
     private void updateHUDAnimations(float delta) {
         displayedHealth = MathUtils.lerp(displayedHealth, player.getHealth(), Math.min(1f, delta * 10f));
@@ -680,22 +657,17 @@ public class SpaceTouhouScreen extends ScreenAdapter {
 
     private void updateHUD() {
         int playerHealth = player.getHealth();
-        controlsPanel.setVisible(stageTime < INTRO_END && state == GameState.RUNNING);
-        controlsPanel.getColor().a = 0.82f * MathUtils.clamp((INTRO_END - stageTime) / 0.6f, 0f, 1f);
+        controlsPanel.updateVisibility(stageTime, INTRO_END);
+        controlsPanel.setVisible(controlsPanel.isVisible() && state == GameState.RUNNING);
         healthBar.setValue(playerHealth == 0 ? 0f : displayedHealth);
         STPlayerShip.healthColor(healthColor, playerHealth, healthPulseTime);
         healthFill.getSprite().setColor(healthColor);
         healthLabel.setColor(healthColor);
         healthLabel.setText(playerHealth + "%" + (healFlash > 0f && playerHealth > 0 ? "  +" + healedAmount + "%" : ""));
-        String message = state == GameState.PAUSED ? "Tạm dừng - P để tiếp tục"
-            : state == GameState.GAME_OVER ? "Hết máu - R để thử lại"
-            : state == GameState.FAILED ? "Chưa mở được lối thoát - R để thử lại" : "";
-        statusLabel.setText(message);
-        statusLabel.setVisible(!message.isEmpty());
     }
 
     private float trackProgress() {
-        return MathUtils.clamp(stageTime / STEnding.TRACK_DURATION, 0f, 1f);
+        return MathUtils.clamp(stageTime / STTransitions.TRACK_DURATION, 0f, 1f);
     }
 
     private void drawGameplay() {
@@ -703,8 +675,8 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         gameViewport.apply();
         game.batch.setProjectionMatrix(gameCamera.combined);
-        float shakeX = backgroundEffects.shakeX();
-        float shakeY = backgroundEffects.shakeY();
+        float shakeX = background.shakeX();
+        float shakeY = background.shakeY();
         whiteHole.draw(game.batch, hudPixel, player.width, player.height, gameViewport, shakeX, shakeY);
         // Move the view without changing gameplay positions or collision geometry.
         gameCamera.position.add(shakeX, shakeY, 0f);
@@ -715,10 +687,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         game.batch.setColor(Color.WHITE);
         game.batch.begin();
         shapes.update();
-        for (float[] star : stars) {
-            shapes.setColor(1f, 1f, 1f, 0.25f + star[2] * 0.3f);
-            shapes.filledCircle(star[0], star[1], star[2]);
-        }
+        background.drawStars(shapes);
         // Draw white silhouettes with the original sprite alpha, then restore the world shader.
         if (deathEffects.notEmpty()) {
             ShaderProgram previousShader = game.batch.getShader();
@@ -730,13 +699,13 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         for (STHealthPickup pickup : pickups) pickup.draw(shapes);
         STBullet.drawParticles(activeBullets, shapes);
         game.batch.setColor(Color.WHITE);
-        if (ending.isStarted()) ending.drawPlayer(game.batch, playerRegion, player);
+        if (transitions.isEnding()) transitions.drawPlayer(game.batch, playerRegion, player);
         else player.draw(game.batch);
-        game.batch.setColor(1f, 1f, 1f, ending.combatOpacity());
+        game.batch.setColor(1f, 1f, 1f, transitions.combatOpacity());
         STEnemy.drawEnemies(activeEnemies, game.batch);
         game.batch.setColor(Color.WHITE);
-        bossEntrance.draw(game.batch, deathShader);
-        if (!ending.isStarted()) player.drawHitbox(shapes);
+        transitions.drawBossEntrance(game.batch, deathShader);
+        if (!transitions.isEnding()) player.drawHitbox(shapes);
         game.batch.end();
         gameCamera.position.sub(shakeX, shakeY, 0f);
         gameCamera.update();
@@ -744,7 +713,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
 
     private void drawHUD() {
         hudViewport.apply();
-        float shakeX = backgroundEffects.shakeX(), shakeY = backgroundEffects.shakeY();
+        float shakeX = background.shakeX(), shakeY = background.shakeY();
         hudViewport.getCamera().position.add(shakeX, shakeY, 0f);
         hudViewport.getCamera().update();
         hudStage.draw();
@@ -771,37 +740,16 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     }
 
     private void drawScreenEffects() {
-        if (!backgroundEffects.hasScreenEffect()) return;
+        if (!background.hasScreenEffect()) return;
         edgeViewport.apply();
         game.batch.setProjectionMatrix(edgeViewport.getCamera().combined);
         float width = edgeViewport.getWorldWidth(), height = edgeViewport.getWorldHeight();
-        backgroundEffects.applyScreenFilters(game.batch, width, height);
+        background.applyScreenFilters(game.batch, width, height);
         game.batch.begin();
         shapes.update();
-        backgroundEffects.draw(game.batch, shapes, width, height);
+        background.draw(game.batch, shapes, width, height);
         game.batch.end();
         game.batch.setColor(Color.WHITE);
-    }
-
-    // Nền sao chuyển động liên tục.
-    // Tạo vị trí sao ban đầu và cuộn vòng qua mép màn hình để nền không bị reset giật.
-
-    private void resetStars() {
-        java.util.Random random = new java.util.Random(2026);
-        for (float[] star : stars) {
-            star[0] = random.nextFloat() * APointerButNothing.V_WIDTH;
-            star[1] = random.nextFloat() * APointerButNothing.V_HEIGHT;
-            star[2] = 0.5f + random.nextFloat();
-        }
-    }
-
-    private void updateStars(float delta) {
-        for (float[] star : stars) {
-            float radius = star[2];
-            float wrapSpan = APointerButNothing.V_HEIGHT + radius * 2f;
-            star[1] -= 12f * radius * delta;
-            while (star[1] < -radius) star[1] += wrapSpan;
-        }
     }
 
 }

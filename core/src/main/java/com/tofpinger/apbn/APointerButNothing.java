@@ -5,18 +5,17 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
-import com.badlogic.gdx.audio.Music;
-import com.badlogic.gdx.audio.Sound;
-import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
-import com.tofpinger.apbn.dancingline.*;
+import com.tofpinger.apbn.dancingline.DancingLineScreen;
+import com.tofpinger.apbn.progress.Chapter;
+import com.tofpinger.apbn.progress.GameProgress;
 import com.tofpinger.apbn.spacetouhou.SpaceTouhouScreen;
+import com.tofpinger.apbn.ui.MainMenuScreen;
 
 public class APointerButNothing extends Game {
     public static final int V_WIDTH = 1280;
@@ -25,29 +24,33 @@ public class APointerButNothing extends Game {
     public SpriteBatch batch;
     public AssetManager assets;
     public BitmapFont font;
+    public GameProgress progress;
+    private Chapter activeChapter;
+    private boolean chapterCompleted;
 
     @Override
     public void create() {
         batch = new SpriteBatch();
-        font = new BitmapFont();
         assets = new AssetManager();
 
         queueAssets();
+        font = assets.get("caviar_24.ttf", BitmapFont.class);
+        progress = new GameProgress();
 
 //        DLLevelConverter.convertOldLevelToTiled("levels/sunnyrain.json", "levels/sunnyrain_tiled.json");
 
-        this.safeSetScreen(new DancingLineScreen(this));
+        openMainMenu();
     }
 
     @Override
     public void dispose() {
         super.dispose();
 
-        batch.dispose();
-        assets.dispose();
         if (this.getScreen() != null) {
             this.getScreen().dispose();
         }
+        assets.dispose();
+        batch.dispose();
     }
 
     public void queueAssets() {
@@ -82,5 +85,33 @@ public class APointerButNothing extends Game {
         if (oldScreen != null) {
             oldScreen.dispose();
         }
+    }
+
+    // Điều hướng tập trung: menu chỉ chọn phần, asset gameplay vẫn do từng Screen nạp.
+    public void openMainMenu() {
+        activeChapter = null;
+        chapterCompleted = false;
+        safeSetScreen(new MainMenuScreen(this));
+    }
+
+    public void openChapter(Chapter chapter) {
+        if (!progress.isUnlocked(chapter)) return;
+        Screen next = switch (chapter) {
+            case DANCING_LINE -> new DancingLineScreen(this);
+            case SPACE_TOUHOU -> new SpaceTouhouScreen(this);
+            case ROOM, HORIZON, EPILOGUE -> throw new IllegalArgumentException("Chương này chưa có Screen.");
+        };
+        safeSetScreen(next);
+        progress.start(chapter);
+        activeChapter = chapter;
+        chapterCompleted = false;
+    }
+
+    // Screen gọi cuối render, sau hoạt cảnh thắng, để không dispose tài nguyên giữa lúc đang vẽ.
+    public void completeChapter(Chapter chapter) {
+        if (chapter != activeChapter || chapterCompleted) return;
+        chapterCompleted = true;
+        Chapter next = progress.complete(chapter);
+        if (next != null) openChapter(next);
     }
 }

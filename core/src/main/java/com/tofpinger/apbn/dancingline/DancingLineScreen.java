@@ -16,10 +16,15 @@ import com.badlogic.gdx.math.*;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.*;
-import com.badlogic.gdx.utils.viewport.FillViewport;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.tofpinger.apbn.APointerButNothing;
+import com.tofpinger.apbn.progress.Chapter;
+import com.tofpinger.apbn.ui.GameMenu;
+import com.tofpinger.apbn.ui.MenuView;
+import com.tofpinger.apbn.ui.ControlHints;
 import space.earlygrey.shapedrawer.ShapeDrawer;
 
 import static com.tofpinger.apbn.dancingline.DLTrigger.startParticle;
@@ -58,6 +63,11 @@ public class DancingLineScreen extends ScreenAdapter {
         GAME_OVER
     }
     GameState state = GameState.READY;
+    private final GameMenu gameMenu;
+    private float failureDelay;
+    private final ControlHints controlsPanel;
+    private float controlsFade = 1f;
+    private static final float CONTROLS_FADE_DURATION = 0.7f;
 
     // Skin decl
     DLSkin.Type currentSkin = DLSkin.Type.POYNTING;
@@ -159,7 +169,7 @@ float lineWidth = 16f;
     boolean debugRendered = false;
 
     // Debug with startPos
-    private final boolean enableStartPos = true;
+    private final boolean enableStartPos = false;
     private float startMusicTime = 0f;
 
     // Constructor
@@ -205,8 +215,18 @@ float lineWidth = 16f;
 
         // Camera & Viewport init
         camera = new OrthographicCamera();
-        viewport = new FillViewport(APointerButNothing.V_WIDTH, APointerButNothing.V_HEIGHT, camera);
-        stage = new Stage(viewport, game.batch);
+        viewport = new FitViewport(APointerButNothing.V_WIDTH, APointerButNothing.V_HEIGHT, camera);
+        stage = new Stage(new FitViewport(APointerButNothing.V_WIDTH, APointerButNothing.V_HEIGHT), game.batch);
+        controlsPanel = new ControlHints(game.font, whitePixelTexture)
+            .addHint("SPACE", "Bắt đầu")
+            .addHint("TAB", "Đổi skin")
+            .addHint("P", "Tạm dừng")
+            .addHint("R", "Chơi lại");
+        Table controlsAnchor = new Table();
+        controlsAnchor.setFillParent(true);
+        controlsAnchor.top().padTop(24f);
+        controlsAnchor.add(controlsPanel);
+        stage.addActor(controlsAnchor);
 
 //        Gdx.app.log("DEBUG_LOAD", "===> Tổng số triggers nạp được: " + triggers.size);
 //        for (int i = 0; i < triggers.size; i++) {
@@ -350,10 +370,6 @@ float lineWidth = 16f;
 
             @Override
             public boolean keyDown(InputEvent event, int keycode) {
-                if (keycode == Input.Keys.R || keycode == Input.Keys.ESCAPE) {
-                    restartLevel();
-                    return true;
-                }
                 if (keycode == Input.Keys.UP || keycode == Input.Keys.SPACE) {
                     handleAction();
                     return true;
@@ -381,15 +397,18 @@ float lineWidth = 16f;
                 return false;
             }
         });
+        gameMenu = new GameMenu(game, Chapter.DANCING_LINE, this::restartLevel);
     }
 
     @Override
     public void show() {
-        Gdx.input.setInputProcessor(stage);
+        gameMenu.attach(stage, bgm);
     }
 
     @Override
     public void render(float delta) {
+        if (gameMenu.renderIfOpen(delta)) return;
+        delta = gameMenu.gameplayDelta(delta);
         updateAmbientColor(delta);
 
         DLFog.updateFog(this, delta);
@@ -432,10 +451,12 @@ float lineWidth = 16f;
         updateCamera(delta);
 
         // Clear screen
-        Gdx.gl.glClearColor(bgColor.r, bgColor.g, bgColor.b, bgColor.a);
+        // Xóa cả viền ngoài bằng màu đen rồi vẽ nền trong khung 16:9.
+        Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         // Sync camera matrix with ShapeRenderer
+        viewport.apply(false);
         game.batch.setProjectionMatrix(camera.combined);
 
         // Update particle FIRST
@@ -453,6 +474,10 @@ float lineWidth = 16f;
 
         // START DRAWING
         game.batch.begin();
+        drawer.setColor(bgColor);
+        float backgroundSize = (camera.viewportWidth + camera.viewportHeight) * camera.zoom;
+        drawer.filledRectangle(camera.position.x - backgroundSize / 2f,
+            camera.position.y - backgroundSize / 2f, backgroundSize, backgroundSize);
 
         // Draw ocean
         drawTiledOcean(delta);
@@ -546,6 +571,10 @@ float lineWidth = 16f;
         game.batch.end();
 
         // Draw other UI/Actor components
+        if (state != GameState.READY) controlsFade = Math.max(0f, controlsFade - delta / CONTROLS_FADE_DURATION);
+        controlsPanel.getColor().a = 0.82f * controlsFade;
+        controlsPanel.setVisible(controlsFade > 0f && (state == GameState.READY || state == GameState.PLAYING));
+        stage.getViewport().apply();
         stage.act(delta);
         stage.draw();
 
@@ -554,15 +583,39 @@ float lineWidth = 16f;
         }
 
 //        debugRendered = true;
+        if (state == GameState.GAME_OVER) {
+            failureDelay += delta;
+            if (failureDelay >= 0.6f) gameMenu.requestFailure("");
+        }
+        gameMenu.afterRender();
+        // Chờ line chạy hết đoạn thắng rồi mới bàn giao sang phần kế tiếp.
+        if (state == GameState.VICTORY && headPos.dst(finishPoint) >= 1000f) {
+            game.completeChapter(Chapter.DANCING_LINE);
+        }
     }
 
     @Override
     public void resize(int width, int height) {
+        if (width <= 0 || height <= 0) return;
         viewport.update(width, height, false);
+        stage.getViewport().update(width, height, true);
+        gameMenu.resize(width, height);
+    }
+
+    @Override
+    public void pause() {
+        gameMenu.requestPause();
+    }
+
+    @Override
+    public void hide() {
+        gameMenu.hide();
     }
 
     @Override
     public void dispose() {
+        if (bgm != null) bgm.stop();
+        gameMenu.dispose();
         for (DLParticle p : particles.values()) {
             p.dispose();
         }
@@ -586,6 +639,7 @@ float lineWidth = 16f;
     /* ================== METHODS =========================== */
 
     public void queueAssets() {
+        MenuView.queueAssets(game);
         // Load DancingLineScreen assets
         game.assets.load(musicPath, Music.class);
         game.assets.load(deathSoundPath, Sound.class);
@@ -858,6 +912,9 @@ float lineWidth = 16f;
     private void restartLevel() {
         if (bgm != null) bgm.stop();
 
-        game.safeSetScreen(new DancingLineScreen(game));
+        DancingLineScreen next = new DancingLineScreen(game);
+        game.safeSetScreen(next);
+        next.handleAction();
+        next.gameMenu.requestCountdown();
     }
 }

@@ -26,6 +26,7 @@ public final class MenuView extends InputAdapter implements Disposable {
     private static final String TITLE_FONT = "menu-title.ttf";
     private static final String ITEM_FONT = "menu-item.ttf";
     private static final String SMALL_FONT = "menu-small.ttf";
+    private static final String COUNTDOWN_FONT = "menu-countdown.ttf";
     private static final Color WHITE = new Color(0.94f, 0.95f, 0.94f, 1f);
     private static final Color MUTED = new Color(0.55f, 0.59f, 0.64f, 1f);
     private static final Color DISABLED = new Color(0.29f, 0.32f, 0.36f, 1f);
@@ -39,6 +40,7 @@ public final class MenuView extends InputAdapter implements Disposable {
     private final BitmapFont titleFont;
     private final BitmapFont itemFont;
     private final BitmapFont smallFont;
+    private final BitmapFont countdownFont;
 
     private String title = "";
     private String subtitle = "";
@@ -57,6 +59,7 @@ public final class MenuView extends InputAdapter implements Disposable {
         titleFont = game.assets.get(TITLE_FONT, BitmapFont.class);
         itemFont = game.assets.get(ITEM_FONT, BitmapFont.class);
         smallFont = game.assets.get(SMALL_FONT, BitmapFont.class);
+        countdownFont = game.assets.get(COUNTDOWN_FONT, BitmapFont.class);
         Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         pixmap.setColor(Color.WHITE);
         pixmap.fill();
@@ -151,8 +154,10 @@ public final class MenuView extends InputAdapter implements Disposable {
         viewport.apply();
         game.batch.setProjectionMatrix(viewport.getCamera().combined);
         game.batch.begin();
-        drawText(titleFont, Integer.toString(number), 640f, 360f + titleFont.getCapHeight() * 0.8f,
-            WHITE, 1.6f, alpha);
+        String digit = Integer.toString(number);
+        layout.setText(countdownFont, digit);
+        drawText(countdownFont, digit, 640f, 360f + layout.height * 0.5f,
+            WHITE, 1f, alpha);
         game.batch.end();
         game.batch.setColor(Color.WHITE);
     }
@@ -270,19 +275,22 @@ public final class MenuView extends InputAdapter implements Disposable {
 
     // Screen gọi phương thức này trong queueAssets() của nó, trước khi tạo menu.
     public static void queueAssets(APointerButNothing game) {
-        queueFont(game, TITLE_FONT, 66);
-        queueFont(game, ITEM_FONT, 29);
-        queueFont(game, SMALL_FONT, 24);
+        queueFont(game, TITLE_FONT, 66, 0f);
+        queueFont(game, ITEM_FONT, 29, 0f);
+        queueFont(game, SMALL_FONT, 24, 0f);
+        queueFont(game, COUNTDOWN_FONT, 64, 1.5f);
     }
 
-    private static void queueFont(APointerButNothing game, String name, int size) {
+    private static void queueFont(APointerButNothing game, String name, int size, float strokeWidth) {
         if (game.assets.isLoaded(name, BitmapFont.class)) return;
         FreetypeFontLoader.FreeTypeFontLoaderParameter params = new FreetypeFontLoader.FreeTypeFontLoaderParameter();
         params.fontFileName = "fonts/caviar_dreams_vi.ttf";
         params.fontParameters.size = size;
+        params.fontParameters.borderWidth = strokeWidth;
+        params.fontParameters.borderColor = Color.WHITE;
         params.fontParameters.minFilter = Texture.TextureFilter.Linear;
         params.fontParameters.magFilter = Texture.TextureFilter.Linear;
-        params.fontParameters.characters = FreeTypeFontGenerator.DEFAULT_CHARS
+        params.fontParameters.characters = COUNTDOWN_FONT.equals(name) ? "123" : FreeTypeFontGenerator.DEFAULT_CHARS
             + "àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ"
             + "ÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴĐ·";
         game.assets.load(name, BitmapFont.class, params);

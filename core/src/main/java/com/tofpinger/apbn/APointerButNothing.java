@@ -125,5 +125,6 @@ public class APointerButNothing extends Game {
         chapterCompleted = true;
         Chapter next = progress.complete(chapter);
         if (next != null) openChapter(next);
+        else openMainMenu();
     }
 }

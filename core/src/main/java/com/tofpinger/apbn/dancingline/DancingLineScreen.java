@@ -841,7 +841,5 @@ float lineWidth = 16f;
 
         DancingLineScreen next = new DancingLineScreen(game);
         game.safeSetScreen(next);
-        next.handleAction();
-        next.gameMenu.requestCountdown();
     }
 }

@@ -203,7 +203,6 @@ public final class DialogueRenderer implements Disposable {
     private static final Color ACCESS_DENIED_RED = new Color(1f, 51f / 255f, 51f / 255f, 1f);
     private static final float WARNING_TEXT_SCALE = 0.82f;
     private static final float WARNING_OVERLAY_ALPHA = 0.12f;
-    private static final float TEXT_SHADOW_OFFSET = 1.6f;
 
     /** Khối chữ bám mép trên của vùng an toàn. */
     public static final int ANCHOR_TOP = 0;
@@ -227,8 +226,8 @@ public final class DialogueRenderer implements Disposable {
     public static final float TYPEWRITER_READ_SECONDS = 1f;
     private static final float MAX_TYPEWRITER_DELTA_SECONDS = 0.1f;
     private static final float DIALOGUE_BOX_ALPHA = 0.52f;
-    private static final float DIALOGUE_BOX_PADDING_Y = 14f;
-    private static final float DIALOGUE_BOX_PADDING_X = 18f;
+    private static final float DIALOGUE_BOX_PADDING_Y = 8f;
+    private static final float DIALOGUE_BOX_PADDING_X = 10f;
     private static final float DIALOGUE_WIDTH_RATIO = 0.70f;
 
     private final AssetCatalog assets;
@@ -420,21 +419,6 @@ public final class DialogueRenderer implements Disposable {
         if (visibleGlyphs == layout.glyphCount) typewriterComplete = true;
         if (visibleGlyphs > 0) {
             BitmapFontCache cache = font.getCache();
-            if (!isWarning(id, LINES.get(id))) {
-                float shadow = TEXT_SHADOW_OFFSET * zoom;
-                cache.setText(layout, x - shadow, y);
-                cache.setColors(0f, 0f, 0f, 0.9f);
-                cache.draw(batch, 0, visibleGlyphs);
-                cache.setText(layout, x + shadow, y);
-                cache.setColors(0f, 0f, 0f, 0.9f);
-                cache.draw(batch, 0, visibleGlyphs);
-                cache.setText(layout, x, y - shadow);
-                cache.setColors(0f, 0f, 0f, 0.9f);
-                cache.draw(batch, 0, visibleGlyphs);
-                cache.setText(layout, x, y + shadow);
-                cache.setColors(0f, 0f, 0f, 0.9f);
-                cache.draw(batch, 0, visibleGlyphs);
-            }
             cache.setText(layout, x, y);
             cache.setColors(typewriterColor);
             cache.draw(batch, 0, visibleGlyphs);
@@ -616,10 +600,11 @@ public final class DialogueRenderer implements Disposable {
         return text;
     }
 
-    /** Hộp thoại gọn theo khối chữ, không tiêu đề hay đường trang trí. */
+    /** Nền bám sát chiều rộng chữ thật, giữ căn giữa trong vùng xuống dòng. */
     private void drawDialogueBox(SpriteBatch batch, float x, float topY, float textWidth) {
         float paddingX = DIALOGUE_BOX_PADDING_X * zoom;
         float paddingY = DIALOGUE_BOX_PADDING_Y * zoom;
+        float boxX = x + (textWidth - layout.width) * 0.5f - paddingX;
         int src = batch.getBlendSrcFunc(), dst = batch.getBlendDstFunc();
         int srcAlpha = batch.getBlendSrcFuncAlpha(), dstAlpha = batch.getBlendDstFuncAlpha();
         boolean blending = batch.isBlendingEnabled();
@@ -629,8 +614,8 @@ public final class DialogueRenderer implements Disposable {
         dialogueBoxRenderer.setProjectionMatrix(dialogueBoxProjection);
         dialogueBoxRenderer.begin(ShapeRenderer.ShapeType.Filled);
         dialogueBoxRenderer.setColor(0f, 0f, 0f, DIALOGUE_BOX_ALPHA);
-        dialogueBoxRenderer.rect(x - paddingX, topY - layout.height - paddingY,
-                textWidth + paddingX * 2f, layout.height + paddingY * 2f);
+        dialogueBoxRenderer.rect(boxX, topY - layout.height - paddingY,
+                layout.width + paddingX * 2f, layout.height + paddingY * 2f);
         dialogueBoxRenderer.end();
         Gdx.gl.glBlendFuncSeparate(src, dst, srcAlpha, dstAlpha);
         if (!blending) Gdx.gl.glDisable(GL20.GL_BLEND);

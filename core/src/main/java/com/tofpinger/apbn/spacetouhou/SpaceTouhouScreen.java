@@ -578,8 +578,8 @@ public class SpaceTouhouScreen extends ScreenAdapter {
             if (failureDelay >= 1.5f) gameMenu.requestFailure("Điểm: " + String.format("%07d", score));
         } else if (state == GameState.FAILED) {
             String reason = score < STWhiteHole.SCORE_TARGET
-                ? "Chưa đủ " + String.format("%,d", STWhiteHole.SCORE_TARGET) + " điểm"
-                : "Chưa hạ được boss";
+                ? "Vẫn còn gì đấy đang cản chúng ta...? Hố trắng sao?!"
+                : "Cánh cổng vẫn còn bị phong ấn bởi...";
             gameMenu.requestFailure(reason);
         }
     }

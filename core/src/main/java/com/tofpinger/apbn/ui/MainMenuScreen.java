@@ -85,21 +85,21 @@ public final class MainMenuScreen extends ScreenAdapter {
             game.openChapter(chapter);
             return;
         }
-        menu.show(chapter.title, "Chơi từ đầu phần này và đổi điểm tiếp tục sang đây.",
+        menu.show(chapter.title, "",
             false, this::showChapters,
             new MenuItem("Quay lại", this::showChapters),
             new MenuItem("Bắt đầu chương", () -> game.openChapter(chapter)));
     }
 
     private void confirmNewGame() {
-        menu.show("Bắt đầu lại?", "Điểm tiếp tục sẽ trở về đầu. Các phần đã hoàn thành vẫn được ghi nhớ.",
+        menu.show("Bắt đầu lại?", "",
             false, this::showMain,
             new MenuItem("Quay lại", this::showMain),
             new MenuItem("Chơi mới", () -> game.openChapter(Chapter.firstAvailable())));
     }
 
     private void confirmQuit() {
-        menu.show("Thoát game?", "Bạn có thể tiếp tục từ phần đã lưu trong lần mở sau.",
+        menu.show("Thoát game?", "",
             false, this::showMain,
             new MenuItem("Ở lại", this::showMain),
             new MenuItem("Thoát", () -> Gdx.app.exit()));

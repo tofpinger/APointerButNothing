@@ -42,16 +42,16 @@ public class DancingLineScreen extends ScreenAdapter {
     Stage stage;
 
     final Vector2 camTarget = new Vector2();
-//    float camFollowSpeedX = 0.9f;   // Rất thấp (0.7f - 1.2f): giữ khung hình đầm, ít lắc trái/phải
-//    float camFollowSpeedY = 4.5f;   // Đủ nhanh (4.0f - 5.5f): bám mượt theo nhịp tiến lên trên
-//    float camLookAheadY = 0f;      // Đẩy tâm camera lên trên đầu Line ~...px để thoáng tầm nhìn phía trước
+//    float camFollowSpeedX = 0.9f;
+//    float camFollowSpeedY = 4.5f;
+//    float camLookAheadY = 0f;           // px
     float camFollowSpeed = 2.2f;
 
     float currentCamZoom = 1.0f;
     float targetCamZoom = 1.0f;
     float camZoomSpeed = 2.0f;
 
-    float currentCamAngle = 0f;     // Độ (degrees): dương = xoay ngược chiều kim đồng hồ
+    float currentCamAngle = 0f;     // if > 0 counterclockwise
     float targetCamAngle = 0f;
     float camRotateSpeed = 2.0f;
 
@@ -514,7 +514,7 @@ float lineWidth = 16f;
         while (i < triggers.size) {
             DLTrigger curr = triggers.get(i);
 
-            // 1. Gặp cụm hồ nước (bắt đầu từ sinh vật dưới nước hoặc từ chính tấm mặt nước)
+            // (underwater fish and turtle, and the water surface)
             if (curr.isWaterSurface || (curr.shadowUnderWater && curr.type != DLTrigger.Type.FINISH)) {
                 int waterSurfaceIdx = -1;
                 for (int k = i; k < triggers.size; k++) {
@@ -531,13 +531,13 @@ float lineWidth = 16f;
                     }
 
                     DLTrigger.drawWaterScenePass(this, i, waterSurfaceIdx, waterGroupEnd, 0.04f, 0.12f, 0.16f, 0.28f);
-                    // Nhảy thẳng qua mặt nước để vòng lặp tiếp tục vẽ lá bèo nổi & ếch phía trên
+                    // skip to lily pads and frogs
                     i = waterSurfaceIdx + 1;
                     continue;
                 }
             }
 
-            // 2. Các vật thể đổ bóng thông thường (trên cạn, hoặc ếch ngồi trên lá bèo)
+            // (terrestrial obj and frogs)
             if (curr.castShadow && !curr.shadowUnderWater && curr.type != DLTrigger.Type.FINISH) {
                 int groupEnd = i;
                 while (groupEnd < triggers.size) {

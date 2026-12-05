@@ -11085,60 +11085,6 @@
                 {
                  "gid":156,
                  "height":92.6454,
-                 "id":1771,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"animName",
-                         "type":"string",
-                         "value":"kois"
-                        }, 
-                        {
-                         "name":"castShadow",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"moveDistance",
-                         "type":"float",
-                         "value":0
-                        }, 
-                        {
-                         "name":"moveSpeed",
-                         "type":"float",
-                         "value":25
-                        }, 
-                        {
-                         "name":"shadowOffsetX",
-                         "type":"float",
-                         "value":6
-                        }, 
-                        {
-                         "name":"shadowOffsetY",
-                         "type":"float",
-                         "value":-8
-                        }, 
-                        {
-                         "name":"shadowUnderWater",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p4\/04_Individual_Fish\/koi_blue.png"
-                        }],
-                 "rotation":28.1022982278359,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":88.1418,
-                 "x":397.213679750813,
-                 "y":-8519.73841262428
-                }, 
-                {
-                 "gid":156,
-                 "height":92.6454,
                  "id":1772,
                  "name":"",
                  "opacity":1,
@@ -11189,8 +11135,7 @@
                  "width":88.1418,
                  "x":310.272481864178,
                  "y":-9237.24733472912
-                },
-            
+                }, 
                 {
                  "gid":160,
                  "height":101.492,
@@ -11244,7 +11189,8 @@
                  "width":98.2749,
                  "x":1226.62012575758,
                  "y":-7968.92781818182
-                }, 
+                },
+            
                 {
                  "gid":160,
                  "height":101.492,
@@ -11298,60 +11244,6 @@
                  "width":98.2749,
                  "x":266.203282512385,
                  "y":-8381.1750416669
-                }, 
-                {
-                 "gid":157,
-                 "height":96.5057,
-                 "id":1775,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"animName",
-                         "type":"string",
-                         "value":"kois"
-                        }, 
-                        {
-                         "name":"castShadow",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"moveDistance",
-                         "type":"float",
-                         "value":0
-                        }, 
-                        {
-                         "name":"moveSpeed",
-                         "type":"float",
-                         "value":25
-                        }, 
-                        {
-                         "name":"shadowOffsetX",
-                         "type":"float",
-                         "value":6
-                        }, 
-                        {
-                         "name":"shadowOffsetY",
-                         "type":"float",
-                         "value":-8
-                        }, 
-                        {
-                         "name":"shadowUnderWater",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p4\/04_Individual_Fish\/koi_bronze.png"
-                        }],
-                 "rotation":0,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":93.7713,
-                 "x":1160.87192575758,
-                 "y":-8472.61648636363
                 }, 
                 {
                  "gid":160,
@@ -12272,60 +12164,6 @@
                  "y":-9536.951
                 }, 
                 {
-                 "gid":159,
-                 "height":85.0001,
-                 "id":1793,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"animName",
-                         "type":"string",
-                         "value":"kois"
-                        }, 
-                        {
-                         "name":"castShadow",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"moveDistance",
-                         "type":"float",
-                         "value":0
-                        }, 
-                        {
-                         "name":"moveSpeed",
-                         "type":"float",
-                         "value":25
-                        }, 
-                        {
-                         "name":"shadowOffsetX",
-                         "type":"float",
-                         "value":6
-                        }, 
-                        {
-                         "name":"shadowOffsetY",
-                         "type":"float",
-                         "value":-8
-                        }, 
-                        {
-                         "name":"shadowUnderWater",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p4\/04_Individual_Fish\/koi_gold.png"
-                        }],
-                 "rotation":59.4119073905559,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":82.9349,
-                 "x":542.312694285732,
-                 "y":-8551.07058040876
-                }, 
-                {
                  "gid":158,
                  "height":93.902,
                  "id":1794,
@@ -12432,60 +12270,6 @@
                  "width":56.1833,
                  "x":781.90835,
                  "y":-8593.2254
-                }, 
-                {
-                 "gid":161,
-                 "height":82.4508,
-                 "id":1796,
-                 "name":"",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"animName",
-                         "type":"string",
-                         "value":"kois"
-                        }, 
-                        {
-                         "name":"castShadow",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"moveDistance",
-                         "type":"float",
-                         "value":0
-                        }, 
-                        {
-                         "name":"moveSpeed",
-                         "type":"float",
-                         "value":25
-                        }, 
-                        {
-                         "name":"shadowOffsetX",
-                         "type":"float",
-                         "value":6
-                        }, 
-                        {
-                         "name":"shadowOffsetY",
-                         "type":"float",
-                         "value":-8
-                        }, 
-                        {
-                         "name":"shadowUnderWater",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"texture",
-                         "type":"string",
-                         "value":"textures\/dancingline\/p4\/04_Individual_Fish\/koi_orange_white.png"
-                        }],
-                 "rotation":16.461194859117,
-                 "type":"DECORATION",
-                 "visible":true,
-                 "width":56.1833,
-                 "x":383.377901872965,
-                 "y":-7758.87536744321
                 }, 
                 {
                  "gid":161,
@@ -12768,7 +12552,7 @@
                         }],
                  "rotation":0,
                  "type":"DECORATION",
-                 "visible":true,
+                 "visible":false,
                  "width":2484,
                  "x":-469.333333333333,
                  "y":-10399.6969696969
@@ -14656,8 +14440,7 @@
                  "width":209.06,
                  "x":1267.0645,
                  "y":-9229.802
-                },
-            
+                }, 
                 {
                  "gid":40,
                  "height":128.619,
@@ -14763,7 +14546,8 @@
                  "width":136.439,
                  "x":1368.4105,
                  "y":-9617.00866666667
-                }, 
+                },
+            
                 {
                  "gid":43,
                  "height":178.058,
@@ -16398,8 +16182,7 @@
                  "width":41.4292388107265,
                  "x":401.408038377527,
                  "y":-11839.953133314
-                },
-            
+                }, 
                 {
                  "gid":63,
                  "height":41.049154050995,
@@ -16475,7 +16258,8 @@
                  "width":42.5695,
                  "x":625.16375,
                  "y":-10656.67995
-                }, 
+                },
+            
                 {
                  "gid":52,
                  "height":36.4881,
@@ -18254,8 +18038,7 @@
                  "width":101.333666666667,
                  "x":3199.21178787879,
                  "y":-16213.5181818182
-                },
-            
+                }, 
                 {
                  "gid":82,
                  "height":121.666666666664,
@@ -18331,7 +18114,8 @@
                  "width":142.318181818182,
                  "x":3165.80681818182,
                  "y":-15871.4753787879
-                }, 
+                },
+            
                 {
                  "gid":86,
                  "height":112.500000000002,
@@ -20377,8 +20161,7 @@
                  "width":163.390340033182,
                  "x":51.0323317324276,
                  "y":-1531.83716666667
-                },
-            
+                }, 
                 {
                  "gid":135,
                  "height":161.956420070089,
@@ -20454,7 +20237,8 @@
                  "width":389.299336160969,
                  "x":1122.15853948111,
                  "y":-1621.41371000824
-                }, 
+                },
+            
                 {
                  "gid":146,
                  "height":444.149070809078,
@@ -22576,8 +22360,7 @@
                  "width":221.414634146341,
                  "x":1402.33333333333,
                  "y":-10083.7012195122
-                },
-            
+                }, 
                 {
                  "gid":40,
                  "height":164.451,
@@ -22693,7 +22476,8 @@
                  "width":136.439,
                  "x":1282.35244771076,
                  "y":-9914.17589319393
-                }, 
+                },
+            
                 {
                  "gid":43,
                  "height":203.725,

@@ -396,7 +396,7 @@ public class DLTrigger {
                     p.getRotation() * MathUtils.degreesToRadians);
 
 
-                // 2. Nếu có bật isCaustics, phủ thêm lớp vân tụ quang hòa trộn Additive lên trên
+                // if isCaustics = true draw additive caustics
                 if (screen.isCausticsActive && trig.isCaustics && screen.causticsAnimation != null) {
                     TextureRegion currentFrame = screen.causticsAnimation.getKeyFrame(screen.oceanStateTime, true);
                     Texture caustTex = currentFrame.getTexture();
@@ -477,7 +477,7 @@ public class DLTrigger {
 //    }
 
     // (shadow with FBO)
-    // Đổ bóng vào FBO với màu mặt nạ truyền vào (mặc định 1,1,1,1 khi gom mặt nạ phẳng)
+    // draw shadow FBO with mask (default white)
     public static void drawTriggerShadow(DancingLineScreen screen, DLTrigger trig,
                                          float r, float g, float b, float alpha) {
         float alphaScale = (trig.displayColor != null && !trig.displayColor.equals(Color.CLEAR))
@@ -526,7 +526,7 @@ public class DLTrigger {
         }
     }
 
-    // Dùng cho các vật thể trên cạn (cây cối, khối hộp, ếch ngồi trên lá bèo...)
+    // for terrestrial obj
     public static void drawShadowMaskPass(DancingLineScreen screen, int startIdx, int endIdx,
                                           float r, float g, float b, float alpha) {
         boolean hasAnyShadow = false;
@@ -557,13 +557,13 @@ public class DLTrigger {
         blitShadowFbo(screen, r, g, b, alpha);
     }
 
-    // Xử lý trọn gói cụm hồ nước:
+    // for part 4 (water scene)
 // [underWaterStart, waterSurfaceIdx): sinh vật bơi dưới nước (cá, rùa)
 // waterSurfaceIdx: tấm mặt nước (isWaterSurface)
 // (waterSurfaceIdx, waterGroupEnd): vật nổi trên mặt nước (bèo, cầu)
     public static void drawWaterScenePass(DancingLineScreen screen, int underWaterStart, int waterSurfaceIdx,
                                           int waterGroupEnd, float r, float g, float b, float alpha) {
-        // PASS 1: Gom bóng của TẤT CẢ (cá + rùa + bèo) thành 1 mảng phẳng duy nhất trên đáy hồ
+        // pass 1: fish, turtles, lily pads
         boolean hasBottomShadow = false;
         for (int j = underWaterStart; j < waterGroupEnd; j++) {
             DLTrigger t = screen.triggers.get(j);
@@ -591,7 +591,7 @@ public class DLTrigger {
             blitShadowFbo(screen, r, g, b, alpha);
         }
 
-        // PASS 2: Vẽ sinh vật dưới nước & chiếu bóng của vật nổi (bèo) CHỈ lên thân sinh vật
+        // pass 2: shadow ONLY on obj bodies
         if (underWaterStart < waterSurfaceIdx) {
             screen.game.batch.flush();
             screen.shadowFbo.begin();
@@ -599,13 +599,13 @@ public class DLTrigger {
             Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
             screen.viewport.apply();
 
-            // 2a. Vẽ cá, rùa vào FBO
+            // (fish, turtles)
             for (int j = underWaterStart; j < waterSurfaceIdx; j++) {
                 drawSingleTrigger(screen, screen.triggers.get(j));
             }
             screen.game.batch.flush();
 
-            // 2b. Khóa vùng vẽ theo alpha của cá/rùa (GL_DST_ALPHA) để bóng bèo không tràn xuống đáy hồ
+            // (avoid shadow in this pass not go to bottom)
             screen.game.batch.setBlendFunctionSeparate(
                 GL20.GL_DST_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA,
                 GL20.GL_ZERO, GL20.GL_ONE
@@ -613,7 +613,7 @@ public class DLTrigger {
             for (int j = waterSurfaceIdx + 1; j < waterGroupEnd; j++) {
                 DLTrigger t = screen.triggers.get(j);
                 if (t.castShadow && t.shadowUnderWater && t.type != Type.FINISH) {
-                    // Nhân trước RGB với alpha (premultiplied) để khớp công thức GL_DST_ALPHA
+                    // premultiplied rgb with alpha to match GL_DST_ALPHA
                     drawTriggerShadow(screen, t, r * alpha, g * alpha, b * alpha, alpha);
                 }
             }
@@ -621,11 +621,11 @@ public class DLTrigger {
             screen.game.batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
             screen.shadowFbo.end();
 
-            // Dán lớp cá/rùa (đã có bóng bèo in trên lưng) lên màn hình
+            // (draw fish/turtles already has lily pads shadow on bodies)
             blitShadowFbo(screen, 1f, 1f, 1f, 1f);
         }
 
-        // PASS 3: Vẽ tấm phủ mặt nước đè lên đáy hồ và cá/rùa
+        // pass 3: draw water surface
         drawSingleTrigger(screen, screen.triggers.get(waterSurfaceIdx));
     }
 
@@ -869,7 +869,7 @@ public class DLTrigger {
         float total = screen.transFadeIn + screen.transHold + screen.transFadeOut;
 
         if (screen.transitionTimer <= screen.transFadeIn) {
-            // Pha 1: Sương dâng lên với màu nền cũ
+            // phase 1: fog w/ old bg color
             float t = screen.transitionTimer / screen.transFadeIn;
             screen.transitionColor.set(
                 screen.transStartColor.r,
@@ -878,7 +878,7 @@ public class DLTrigger {
                 Interpolation.sineIn.apply(t)
             );
         } else if (screen.transitionTimer <= screen.transFadeIn + screen.transHold) {
-            // Pha 2: Sương giữ kín 100% và chuyển sắc dần sang màu nền mới
+            // phase 2: fog holds and transition to new bg color
             float t = (screen.transHold > 0f) ? (screen.transitionTimer - screen.transFadeIn) / screen.transHold : 1f;
             float smoothT = Interpolation.sine.apply(MathUtils.clamp(t, 0f, 1f));
             screen.transitionColor.r = MathUtils.lerp(screen.transStartColor.r, screen.transEndColor.r, smoothT);
@@ -886,7 +886,7 @@ public class DLTrigger {
             screen.transitionColor.b = MathUtils.lerp(screen.transStartColor.b, screen.transEndColor.b, smoothT);
             screen.transitionColor.a = 1f;
         } else if (screen.transitionTimer <= total) {
-            // Pha 3: Sương tan dần với màu nền mới
+            // phase 3: fog slowly disappears
             float t = (screen.transitionTimer - screen.transFadeIn - screen.transHold) / screen.transFadeOut;
             screen.transitionColor.set(
                 screen.transEndColor.r,

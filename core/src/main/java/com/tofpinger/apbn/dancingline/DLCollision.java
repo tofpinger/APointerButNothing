@@ -50,22 +50,21 @@ public class DLCollision {
         Vector2 v1 = new Vector2();
         Vector2 v2 = new Vector2();
 
-        // Xử lý bẫy 1: Nếu p1 (prevHeadPos) đã bị lọt vào trong poly,
-        // ta giả lập một điểm startPoint lùi về phía sau theo hướng di chuyển để tìm lại mặt trước
+        // if p1 (prevHeadPos) smh got into poly then simulate a startPoint backwards to find the front face
         Vector2 startPoint = p1;
         if (poly.contains(p1.x, p1.y)) {
-            Vector2 backDir = new Vector2(p1).sub(p2).nor(); // Vector hướng lùi
-            startPoint = new Vector2(p1).mulAdd(backDir, 100f); // Lùi lại 100px
+            Vector2 backDir = new Vector2(p1).sub(p2).nor();
+            startPoint = new Vector2(p1).mulAdd(backDir, 100f); // backwards 100px
         }
 
-        // Duyệt qua tất cả các cạnh để tìm điểm giao cắt GẦN startPoint NHẤT
+        // iterate thru all edges to find nearest startPoint
         for (int i = 0; i < verts.length; i += 2) {
             v1.set(verts[i], verts[i + 1]);
             v2.set(verts[(i + 2) % verts.length], verts[(i + 3) % verts.length]);
 
             if (Intersector.intersectSegments(startPoint, p2, v1, v2, tempHit)) {
                 float dst2 = startPoint.dst2(tempHit);
-                // Chỉ giữ lại điểm cắt ở gần startPoint nhất (Mặt trước tường)
+                // keep only the intersect point nearest to startPoint
                 if (dst2 < minDst2) {
                     minDst2 = dst2;
                     if (closestHit == null) closestHit = new Vector2();

@@ -91,7 +91,7 @@ public class DLLevelLoader {
                     try {
                         type = DLTrigger.Type.valueOf(typeStr.toUpperCase());
                     } catch (IllegalArgumentException e) {
-                        type = DLTrigger.Type.OBSTACLE; // Fallback nếu gán sai tên type
+                        type = DLTrigger.Type.OBSTACLE;
                     }
 
                     // color set

@@ -75,7 +75,7 @@ public class DLSkin {
 
     private static float skinAnimTime = 0f;
 
-    /** Tạo texture quầng sáng tròn chuyển sắc mượt để vẽ glow */
+    // halo texture for glows
     public static Texture createGlowTexture(int size) {
         Pixmap pixmap = new Pixmap(size, size, Pixmap.Format.RGBA8888);
         float center = size / 2f;
@@ -89,7 +89,7 @@ public class DLSkin {
                 float alpha = 0f;
                 if (dist < 1f) {
                     float falloff = 1f - dist;
-                    alpha = falloff * falloff; // Suy giảm bậc hai cho quầng sáng êm, không lộ viền đĩa
+                    alpha = falloff * falloff; // quadratic for smoooooth
                 }
                 pixmap.setColor(1f, 1f, 1f, alpha);
                 pixmap.drawPixel(x, y);
@@ -169,7 +169,7 @@ public class DLSkin {
     private static void drawPoynting(DancingLineScreen screen) {
         Color activeColor = getActiveColor(screen);
 
-        // 1a. Pass 1: Vẽ lớp glow mềm dưới chân dot trail (1 lần bật Additive cho toàn bộ trail)
+        // pass 1: glows under dot trail (additive on)
         if (screen.poyntingGlowTex != null) {
             Color glow = (screen.currentSkin.glowColor != null) ? screen.currentSkin.glowColor : activeColor;
             screen.game.batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
@@ -178,10 +178,10 @@ public class DLSkin {
             screen.game.batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
         }
 
-        // 1b. Pass 2: Vẽ các chấm tròn sắc nét đè lên tâm glow
+        // pass 2: draw circle on glows
         drawPoyntingTrail(screen, activeColor, false);
 
-        // 2. Vẽ các vòng xung nhịp khi tap
+        // draw pulse rings when tap
         screen.drawer.setColor(activeColor);
         for (PulseRing ring : screen.pulseRings) {
             float radius = ring.getCurrentRadius();
@@ -190,7 +190,7 @@ public class DLSkin {
             }
         }
 
-        // 3. Vẽ hào quang + đầu mũi tên Poynting (giữ nguyên như cũ)
+        // draw halo and Poynting
         if (!((screen.isDrowning || screen.isFalling) && screen.state == DancingLineScreen.GameState.GAME_OVER)) {
             Texture headTex = screen.game.assets.get(screen.currentSkin.headTexturePath, Texture.class);
             float size = screen.currentSkin.headSize;

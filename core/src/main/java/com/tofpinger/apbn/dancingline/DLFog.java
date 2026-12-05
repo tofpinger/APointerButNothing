@@ -11,8 +11,8 @@ public class DLFog {
         pixmap.setBlending(Pixmap.Blending.None);
 
         float center = size / 2f;
-        float maxRadius = center - 4f; // Chừa viền 4px alpha = 1 tuyệt đối
-        float innerRatio = 0.42f;      // Bán kính vùng lõi trong suốt hoàn toàn
+        float maxRadius = center - 4f; // 4px border alpha=1
+        float innerRatio = 0.42f;      // the inner radius (transparent)
 
         for (int y = 0; y < size; y++) {
             for (int x = 0; x < size; x++) {
@@ -27,7 +27,7 @@ public class DLFog {
                     alpha = 1f;
                 } else {
                     float t = (distRatio - innerRatio) / (1f - innerRatio);
-                    alpha = t * t * (3f - 2f * t); // Smoothstep để viền sương tan tự nhiên
+                    alpha = t * t * (3f - 2f * t); // Smoothstep
                 }
 
                 pixmap.setColor(1f, 1f, 1f, alpha);
@@ -67,7 +67,7 @@ public class DLFog {
         float halfSize = screen.currentFogRadius / 0.42f;
         float quadSize = halfSize * 2f;
 
-        // Tâm vùng quang sương bám theo đầu Line (nhích lên 60px để kịp nhìn trước khúc cua)
+        // origin of fog following line head (60px ahead to preview turn point)
         float cx = screen.headPos.x;
         float cy = screen.headPos.y + 60f;
 
@@ -84,7 +84,7 @@ public class DLFog {
         screen.game.batch.setColor(1f, 1f, 1f, screen.currentTopFogAlpha);
         screen.game.batch.draw(screen.fogRevealTex, fogLeft, fogBottom, quadSize, quadSize);
 
-        // Lấp kín 4 dải bao quanh khung texture (không chồng lấn để giữ nguyên độ mờ đồng nhất)
+        // lap kin 4 dai quanh texture (no overlap)
         if (fogTop < camTop) {
             screen.game.batch.draw(screen.whitePixelTexture, camLeft, fogTop, camRight - camLeft, camTop - fogTop);
         }

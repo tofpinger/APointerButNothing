@@ -17,6 +17,10 @@ public class DLLevelLoader {
     }
 
     public static Color parseTiledColor(String tiledHex) {
+        if (tiledHex == null || tiledHex.isEmpty()) {
+            return new Color(Color.CLEAR);
+        }
+
         if (tiledHex.startsWith("#")) {
             tiledHex = tiledHex.substring(1);
         }
@@ -87,12 +91,13 @@ public class DLLevelLoader {
                     try {
                         type = DLTrigger.Type.valueOf(typeStr.toUpperCase());
                     } catch (IllegalArgumentException e) {
-                        type = DLTrigger.Type.OBSTACLE; // Fallback nếu gán sai tên type
+                        type = DLTrigger.Type.OBSTACLE;
                     }
 
                     // color set
                     String texturePath = null;
-                    Color displayColor = Color.CLEAR;
+                    boolean hasCustomColor = false;
+                    Color displayColor = new Color(Color.CLEAR);
                     Color colorParam = null;
                     float floatParam = 0f;
 
@@ -133,12 +138,24 @@ public class DLLevelLoader {
                     float causticsSize = 360f;
                     float causticsAlpha = 0.25f;
 
+                    // scene transition init
+                    Color startColor = null;
+                    Color endColor = null;
+                    float fadeInDuration = 0.6f;
+                    float holdDuration = 0.15f;
+                    float fadeOutDuration = 0.8f;
+
+                    // change obj color init
+                    String objName = obj.getString("name", "");
+                    String targetName = "";
+
                     if (obj.has("properties")) {
                         for (JsonValue prop : obj.get("properties")) {
                             String propName = prop.getString("name", "");
 
                             if ("color".equals(propName)) {
                                 displayColor = parseTiledColor(prop.getString("value"));
+                                hasCustomColor = true;
                             } else if ("colorParam".equals(propName)) {
                                 colorParam = parseTiledColor(prop.getString("value"));
                             } else if ("texture".equals(propName)) {
@@ -189,6 +206,18 @@ public class DLLevelLoader {
                                 causticsSize = prop.getFloat("value", 360f);
                             } else if ("causticsAlpha".equals(propName)) {
                                 causticsAlpha = prop.getFloat("value", 0.25f);
+                            } else if ("fadeInDuration".equals(propName)) {
+                                fadeInDuration = prop.getFloat("value", 0.6f);
+                            } else if ("holdDuration".equals(propName)) {
+                                holdDuration = prop.getFloat("value", 0.15f);
+                            } else if ("fadeOutDuration".equals(propName)) {
+                                fadeOutDuration = prop.getFloat("value", 0.8f);
+                            } else if ("startColor".equals(propName)) {
+                                startColor = parseTiledColor(prop.getString("value"));
+                            } else if ("endColor".equals(propName)) {
+                                endColor = parseTiledColor(prop.getString("value"));
+                            } else if ("targetName".equals(propName)) {
+                                targetName = prop.getString("value", "");
                             }
                         }
                     }
@@ -249,6 +278,10 @@ public class DLLevelLoader {
 
                             trig.bounds = DLTrigger.createBox(type, centerX, centerY, width, height, -rotation).bounds;
                         }
+
+                        if (!hasCustomColor) {
+                            displayColor = new Color(Color.WHITE);
+                        }
                     }
 
                     else if (obj.has("polygon")) {// polygon?
@@ -283,7 +316,7 @@ public class DLLevelLoader {
                         trig = DLTrigger.createBox(type, centerX, centerY, width, height, -rotation);
                     }
 
-                    trig.displayColor = displayColor;
+                    trig.displayColor = new Color(displayColor);
                     trig.colorParam = colorParam;
                     trig.floatParam = floatParam;
 
@@ -311,6 +344,18 @@ public class DLLevelLoader {
                     trig.isCaustics = isCaustics;
                     trig.causticsSize = causticsSize;
                     trig.causticsAlpha = causticsAlpha;
+
+                    trig.startColor = startColor;
+                    trig.endColor = endColor;
+                    trig.fadeInDuration = fadeInDuration;
+                    trig.holdDuration = holdDuration;
+                    trig.fadeOutDuration = fadeOutDuration;
+
+                    trig.name = objName;
+                    trig.targetName = targetName;
+                    if (trig.displayColor != null) {
+                        trig.initialDisplayColor.set(trig.displayColor);
+                    }
 
                     result.triggers.add(trig);
                 }

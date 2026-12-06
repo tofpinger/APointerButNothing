@@ -372,8 +372,8 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         hudStage.addActor(top);
 
         controlsPanel = new ControlHints(caviar24, hudPixel)
-            .addHint("WASD", "Di chuyển")
-            .addHint("SPACE", "Bắn")
+            .addHint("WASD / ARROWS", "Di chuyển")
+            .addHint("SPACE / CLICK", "Bắn")
             .addHint("SHIFT", "Tăng tốc")
             .addHint("P", "Tạm dừng")
             .addHint("R", "Chơi lại");

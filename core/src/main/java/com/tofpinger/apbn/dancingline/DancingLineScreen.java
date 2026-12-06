@@ -155,6 +155,11 @@ float lineWidth = 16f;
     float transHold = 0.15f;
     float transFadeOut = 0.8f;
 
+    // Entry & Exit white fog decl
+    private float entryWhiteAlpha = 1.0f;   // Mở đầu: trắng đục 100%
+    private float entryFadeSpeed = 0.8f;    // Tan hết sau ~1.25 giây
+    private float exitWhiteAlpha = 0.0f;    // Kết thúc: bắt đầu từ trong suốt
+
     // Particle effect decl
     final ObjectMap<String, DLParticle> particles;
     // (landing dust decl)
@@ -248,7 +253,7 @@ float lineWidth = 16f;
         viewport = new FitViewport(APointerButNothing.V_WIDTH, APointerButNothing.V_HEIGHT, camera);
         stage = new Stage(new FitViewport(APointerButNothing.V_WIDTH, APointerButNothing.V_HEIGHT), game.batch);
         controlsPanel = new ControlHints(game.font, whitePixelTexture)
-            .addHint("SPACE", "Bắt đầu")
+            .addHint("SPACE / UP / CLICK", "Bắt đầu")
             .addHint("TAB", "Đổi skin")
             .addHint("P", "Tạm dừng")
             .addHint("R", "Chơi lại");
@@ -440,6 +445,12 @@ float lineWidth = 16f;
     public void render(float delta) {
         if (gameMenu.renderIfOpen(delta)) return;
         delta = gameMenu.gameplayDelta(delta);
+
+        // white fog when starting chapter
+        if (entryWhiteAlpha > 0f) {
+            entryWhiteAlpha = Math.max(0f, entryWhiteAlpha - entryFadeSpeed * delta);
+        }
+
         DLTrigger.updateAmbientColor(this, delta);
         DLTrigger.updateSceneTransition(this, delta);
 
@@ -474,7 +485,9 @@ float lineWidth = 16f;
                 } else DLCollision.checkCollisions(this);
             }
             if (state == GameState.VICTORY) {
-                if (headPos.dst(finishPoint) >= 1000f) speed = 0f;
+                float distAfterFinish = headPos.dst(finishPoint);
+                exitWhiteAlpha = MathUtils.clamp((distAfterFinish - 400f) / 600f, 0f, 1f);
+                if (distAfterFinish >= 1000f) speed = 0f;
                 // Score?
             }
         }
@@ -558,6 +571,19 @@ float lineWidth = 16f;
 
         // Draw scene transition
         DLTrigger.drawSceneTransition(this);
+
+        // Draw entry/exit white fog
+        float whiteFogAlpha = Math.max(entryWhiteAlpha, exitWhiteAlpha);
+        if (whiteFogAlpha > 0f) {
+            drawer.setColor(1f, 1f, 1f, whiteFogAlpha);
+            float coverSize = (camera.viewportWidth + camera.viewportHeight) * camera.zoom * 2f;
+            drawer.filledRectangle(
+                camera.position.x - coverSize / 2f,
+                camera.position.y - coverSize / 2f,
+                coverSize,
+                coverSize
+            );
+        }
 
         game.batch.end();
 

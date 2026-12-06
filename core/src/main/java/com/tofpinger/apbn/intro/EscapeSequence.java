@@ -18,7 +18,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
  *
  * Hoạt động khi flow ở POYNTING_REVEAL, SWAP_DENIED, ROOM_RETURN hoặc WINDOW_INTRO.
  * Chuyển POYNTING_REVEAL -> SWAP_DENIED khi bắt đầu ACCESS DENIED, rồi SWAP_DENIED -> ROOM_RETURN
- * sau phần lời kể trong cảnh cận. Chỉ điều khiển PoyntingCursor (vị trí, lật hình) sau khi
+ * sau phần lời kể trong cảnh cận. Chỉ điều khiển PoyntingCursor (vị trí lơ lửng) sau khi
  * FlowerPuzzle.isFinished(); việc vẽ Poynting vẫn do IntroScreen đảm nhiệm.
  *
  * Thứ tự mỗi khung hình: flow.update, interaction.update, flower.update, escape.update(delta); vẽ
@@ -29,7 +29,7 @@ public final class EscapeSequence {
     public enum Step {
         /** Chờ cánh cuối mờ hẳn và lõi lóe sáng (FlowerPuzzle.isFinished). */
         WAIT_FLOWER(null, DialogueRenderer.ANCHOR_BOTTOM, 0f, false),
-        /** Poynting giữ yên, nhìn người chơi, chưa có thoại. */
+        /** Poynting lơ lửng tại chỗ, chưa có thoại. */
         TREMBLE(null, DialogueRenderer.ANCHOR_BOTTOM, EscapeSequence.TREMBLE_SECONDS, false),
         RESCUED_1(DialogueRenderer.POYNTING_RESCUED_1, DialogueRenderer.ANCHOR_BOTTOM, -1f, false),
         RESCUED_2(DialogueRenderer.POYNTING_RESCUED_2, DialogueRenderer.ANCHOR_BOTTOM, -1f, false),
@@ -39,6 +39,8 @@ public final class EscapeSequence {
         SWAP_TOUCH(DialogueRenderer.POYNTING_SWAP_TOUCH_ME, DialogueRenderer.ANCHOR_BOTTOM, 0f, true),
         ACCESS_DENIED(DialogueRenderer.SYSTEM_ACCESS_DENIED, DialogueRenderer.ANCHOR_CENTER,
                 EscapeSequence.ACCESS_DENIED_SECONDS, false),
+        /** Nhịp nghỉ ngắn để hình và nhạc hồi phục trước khi Poynting kể tiếp. */
+        RECOVERY(null, DialogueRenderer.ANCHOR_BOTTOM, EscapeSequence.RECOVERY_SECONDS, false),
         STORY_ADMIN(DialogueRenderer.POYNTING_STORY_ADMIN, DialogueRenderer.ANCHOR_BOTTOM, -1f, false),
         STORY_HOLE(DialogueRenderer.POYNTING_STORY_HOLE, DialogueRenderer.ANCHOR_BOTTOM, -1f, false),
         STORY_SYSTEM_ALTERED(DialogueRenderer.POYNTING_STORY_SYSTEM_ALTERED,
@@ -65,6 +67,7 @@ public final class EscapeSequence {
 
     public static final float TREMBLE_SECONDS = 2f;
     public static final float ACCESS_DENIED_SECONDS = 5f;
+    public static final float RECOVERY_SECONDS = 0.65f;
 
     /** Thời gian hiển thị một câu thoại = BASE + số ký tự * PER_CHAR, kẹp trong [MIN, MAX] (giây). */
     public static final float LINE_BASE_SECONDS = 1.125f;
@@ -72,13 +75,9 @@ public final class EscapeSequence {
     public static final float LINE_MIN_SECONDS = 1.875f;
     public static final float LINE_MAX_SECONDS = 7.5f;
 
-    /** Biên độ run (0 = giữ yên Poynting) và tần số (rad/giây). */
-    public static final float TREMBLE_AMPLITUDE = 0f;
-    public static final float TREMBLE_FREQUENCY = 47f;
-    /** Độ run còn lại sau các lời cứu hộ (0..1 so với lúc đầu). */
-    public static final float TREMBLE_CALM_STRENGTH = 0.3f;
-    /** Ảnh poynting_cursor.png mặc định quay mặt sang phải (đổi nếu ảnh quay sang trái). */
-    public static final boolean SPRITE_FACES_RIGHT = true;
+    /** Lơ lửng nhẹ quanh tâm, giữ nguyên hướng ảnh thay vì lật theo chuột. */
+    private static final float HOVER_HEIGHT = 5f;
+    private static final float HOVER_CLEARANCE = 16f;
 
     private final GameFlowController flow;
     private final FlowerPuzzle flower;
@@ -110,6 +109,10 @@ public final class EscapeSequence {
 
     public Step getStep() {
         return step;
+    }
+
+    public float getStepTime() {
+        return stepTime;
     }
 
     /** Đoạn này đang chạy, gồm cả lúc đợi camera về toàn cảnh và câu dẫn tới cửa sổ. */
@@ -174,7 +177,7 @@ public final class EscapeSequence {
         if (step == Step.WAIT_FLOWER) {
             if (flower.isFinished()) {
                 homeX = poynting.getX();
-                homeY = poynting.getY();
+                homeY = poynting.getY() + HOVER_CLEARANCE;
                 homeCaptured = true;
                 poynting.setVisible(true);
                 enterStep(Step.TREMBLE);
@@ -230,22 +233,8 @@ public final class EscapeSequence {
     }
 
     private void applyPoyntingPose() {
-        float strength;
-        if (step == Step.DONE) {
-            strength = 0f;
-        } else if (step.ordinal() <= Step.RESCUED_3.ordinal()) {
-            strength = 1f;
-        } else {
-            strength = TREMBLE_CALM_STRENGTH;
-        }
-        float amplitude = TREMBLE_AMPLITUDE * strength;
-        float ox = (MathUtils.sin(time * TREMBLE_FREQUENCY)
-                + 0.5f * MathUtils.sin(time * TREMBLE_FREQUENCY * 1.7f)) * amplitude;
-        float oy = (MathUtils.sin(time * TREMBLE_FREQUENCY * 1.3f + 1f)) * amplitude * 0.6f;
-        poynting.placeAt(homeX + ox, homeY + oy);
-
-        boolean pointerOnLeft = interaction.getPointerWorldX() < homeX;
-        poynting.setFlipX(SPRITE_FACES_RIGHT ? pointerOnLeft : !pointerOnLeft);
+        poynting.placeAt(homeX + MathUtils.sin(time * 0.85f) * 1.4f,
+            homeY + MathUtils.sin(time * 1.7f) * HOVER_HEIGHT);
     }
 
     // ------------------------------------------------------------------ vẽ

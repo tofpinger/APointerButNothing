@@ -356,9 +356,9 @@ public final class DialogueRenderer implements Disposable {
         safeBottom = viewBottom + viewHeight * marginYRatio;
         safeTop = viewBottom + viewHeight * (1f - marginYRatio);
         if (SYSTEM_ACCESS_DENIED.equals(key) && accessDeniedImage != null) {
-            drawWarningOverlay(batch);
+            // Intro đã xử lý nền riêng; hộp cảnh báo giữ sắc nét, không phủ đỏ cả phòng.
             float fit = Math.min((safeRight - safeLeft) / accessDeniedImage.getWidth(),
-                    (safeTop - safeBottom) / accessDeniedImage.getHeight()) * 0.5f;
+                    (safeTop - safeBottom) / accessDeniedImage.getHeight()) * 0.72f;
             float imageWidth = accessDeniedImage.getWidth() * fit;
             float imageHeight = accessDeniedImage.getHeight() * fit;
             float previousColor = batch.getPackedColor();

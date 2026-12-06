@@ -22,6 +22,8 @@ import com.badlogic.gdx.utils.*;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.tofpinger.apbn.APointerButNothing;
+import com.tofpinger.apbn.audio.GameAudio.Clip;
+import com.tofpinger.apbn.audio.RhythmMusic;
 import com.tofpinger.apbn.progress.Chapter;
 import com.tofpinger.apbn.ui.GameMenu;
 import com.tofpinger.apbn.ui.MenuView;
@@ -158,6 +160,7 @@ float lineWidth = 16f;
     // Entry & Exit white fog decl
     private float entryWhiteAlpha = 1.0f;   // Mở đầu: trắng đục 100%
     private float entryFadeSpeed = 0.8f;    // Tan hết sau ~1.25 giây
+    private boolean entryFramePending;
     private float exitWhiteAlpha = 0.0f;    // Kết thúc: bắt đầu từ trong suốt
 
     // Particle effect decl
@@ -178,6 +181,7 @@ float lineWidth = 16f;
 
     // Bgm & death sfx decl
     Music bgm;
+    private RhythmMusic rhythmMusic;
     private String musicPath = "audio/sunnyrain.wav";
     Sound deathSound;
     private String deathSoundPath = "audio/die_sound.wav";
@@ -380,7 +384,8 @@ float lineWidth = 16f;
         // Bgm & death sfx init
         bgm = game.assets.get(musicPath, Music.class);
         bgm.setLooping(false);
-        bgm.setVolume(1.0f);
+        bgm.setVolume(game.audio.volume(Clip.DANCING_LINE));
+        rhythmMusic = new RhythmMusic(bgm, game.audio, game.settings, Clip.DANCING_LINE);
         deathSound = game.assets.get(deathSoundPath, Sound.class);
         waterSplashSound = game.assets.get(waterSplashSoundPath, Sound.class);
         skyFallSound = game.assets.get(skyFallSoundPath, Sound.class);
@@ -433,22 +438,30 @@ float lineWidth = 16f;
                 return false;
             }
         });
-        gameMenu = new GameMenu(game, Chapter.DANCING_LINE, this::restartLevel);
+        gameMenu = new GameMenu(game, Chapter.DANCING_LINE, this::restartLevel,
+                () -> rhythmMusic.pause(), () -> rhythmMusic.resume());
     }
 
     @Override
     public void show() {
-        gameMenu.attach(stage, bgm);
+        entryWhiteAlpha = 1f;
+        entryFramePending = true;
+        gameMenu.attach(stage, null);
     }
 
     @Override
     public void render(float delta) {
         if (gameMenu.renderIfOpen(delta)) return;
         delta = gameMenu.gameplayDelta(delta);
+        rhythmMusic.setLevel(1f - exitWhiteAlpha);
+        if (state == GameState.PLAYING || state == GameState.VICTORY) rhythmMusic.update(delta);
 
-        // white fog when starting chapter
-        if (entryWhiteAlpha > 0f) {
-            entryWhiteAlpha = Math.max(0f, entryWhiteAlpha - entryFadeSpeed * delta);
+        // Luôn vẽ một khung trắng trước; thời gian tải cảnh không được làm mất cả đoạn tan sương.
+        if (entryFramePending) {
+            entryFramePending = false;
+        } else if (entryWhiteAlpha > 0f) {
+            float fadeDelta = MathUtils.clamp(delta, 0f, 0.1f);
+            entryWhiteAlpha = Math.max(0f, entryWhiteAlpha - entryFadeSpeed * fadeDelta);
         }
 
         DLTrigger.updateAmbientColor(this, delta);
@@ -479,8 +492,8 @@ float lineWidth = 16f;
                         state = GameState.GAME_OVER;
                         speed = 0f;
                         if (bgm != null) bgm.stop();
-                        if (isDrowning && waterSplashSound != null) waterSplashSound.play(1f);
-                        else if (isFalling && skyFallSound != null) skyFallSound.play(1f);
+                        if (isDrowning && waterSplashSound != null) waterSplashSound.play(game.audio.volume(Clip.WATER_SPLASH));
+                        else if (isFalling && skyFallSound != null) skyFallSound.play(game.audio.volume(Clip.SKY_FALL));
                     }
                 } else DLCollision.checkCollisions(this);
             }
@@ -691,11 +704,12 @@ float lineWidth = 16f;
     @Override
     public void hide() {
         gameMenu.hide();
+        rhythmMusic.stop();
     }
 
     @Override
     public void dispose() {
-        if (bgm != null) bgm.stop();
+        if (rhythmMusic != null) rhythmMusic.dispose();
         gameMenu.dispose();
         for (DLParticle p : particles.values()) {
             p.dispose();
@@ -826,10 +840,7 @@ float lineWidth = 16f;
         // Change from Tap to start -> real play
         if (state == GameState.READY) {
             state = GameState.PLAYING;
-            bgm.play();
-            if (startMusicTime > 0f) {
-                bgm.setPosition(startMusicTime);
-            }
+            rhythmMusic.play(startMusicTime);
             return;
         }
         // VICTORY or GAMEOVER

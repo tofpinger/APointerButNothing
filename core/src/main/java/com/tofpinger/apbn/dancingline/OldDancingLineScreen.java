@@ -18,6 +18,7 @@ import com.badlogic.gdx.utils.Json;
 import com.badlogic.gdx.utils.JsonWriter;
 import com.badlogic.gdx.utils.viewport.*;
 import com.tofpinger.apbn.APointerButNothing;
+import com.tofpinger.apbn.audio.GameAudio.Clip;
 
 public class OldDancingLineScreen extends ScreenAdapter {
     public final APointerButNothing game;
@@ -133,7 +134,7 @@ public class OldDancingLineScreen extends ScreenAdapter {
         // Bgm & death sfx init
         bgm = game.assets.get(musicPath, Music.class);
         bgm.setLooping(false);
-        bgm.setVolume(1.0f);
+        bgm.setVolume(game.audio.volume(Clip.LEGACY_LINE));
         deathSound = game.assets.get(deathSoundPath, Sound.class);
 
         // camera set
@@ -179,6 +180,7 @@ public class OldDancingLineScreen extends ScreenAdapter {
 
     @Override
     public void render(float delta) {
+        bgm.setVolume(game.audio.volume(Clip.LEGACY_LINE));
         // headPos changes as trig angle changes
         if (state == GameState.PLAYING || state == GameState.VICTORY) {
             if (state == GameState.PLAYING) {
@@ -410,7 +412,7 @@ public class OldDancingLineScreen extends ScreenAdapter {
                 state = GameState.GAME_OVER;
                 speed = 0f;
                 if (bgm != null) bgm.stop();
-                deathSound.play(1f, 1f, 0f);
+                deathSound.play(game.audio.volume(Clip.DEATH), 1f, 0f);
                 // ???
                 break;
 

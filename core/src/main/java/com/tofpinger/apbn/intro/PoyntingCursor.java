@@ -16,7 +16,7 @@ import com.badlogic.gdx.math.Rectangle;
  * Không đọc input, không phát âm thanh, không vẽ gì ngoài chính sprite ảnh.
  *
  * Dùng cho:
- * - FlowerPuzzle: placeAt, setSize, setVisible, setFlipX, containsPoint, render.
+ * - FlowerPuzzle: placeAt, setSize, setVisible, containsPoint, render.
  * - InteractionController: grab, setHoldTarget, release, consumeDropped, getMode.
  * - EscapeSequence: setHoldTimeLimitEnabled, collideWith, launch, setGravityEnabled, stop,
  *   getBounds, getVelocityX/Y.
@@ -148,14 +148,6 @@ public final class PoyntingCursor {
 
     public boolean isVisible() {
         return visible;
-    }
-
-    public void setFlipX(boolean flip) {
-        sprite.setFlip(flip, false);
-    }
-
-    public boolean isFlipX() {
-        return sprite.isFlipX();
     }
 
     public float getX() {

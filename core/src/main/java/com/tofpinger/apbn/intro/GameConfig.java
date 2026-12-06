@@ -54,18 +54,17 @@ public final class GameConfig {
     public static final float ROOM_WIDTH = WORLD_WIDTH;
     public static final float ROOM_HEIGHT = WORLD_HEIGHT;
     /** Độ sáng riêng ảnh nền phòng; các sprite, chữ và nhân vật giữ nguyên màu. */
-    public static final float ROOM_BACKGROUND_BRIGHTNESS = 1f;
+    public static final float ROOM_BACKGROUND_BRIGHTNESS = 0.78f;
 
     /** Hạt sáng trang trí trong phòng: kích thước và tốc độ đều theo world space. */
     public static final int ROOM_PARTICLE_COUNT = 48;
-    public static final float ROOM_PARTICLE_MIN_RADIUS = 6f;
-    public static final float ROOM_PARTICLE_MAX_RADIUS = 12f;
+    public static final float ROOM_PARTICLE_MIN_RADIUS = 1.5f;
+    public static final float ROOM_PARTICLE_MAX_RADIUS = 4f;
     public static final float ROOM_PARTICLE_MIN_SPEED = 4f;
     public static final float ROOM_PARTICLE_MAX_SPEED = 12f;
     public static final float ROOM_PARTICLE_SWAY_SPEED = 10f;
-    public static final float ROOM_PARTICLE_MIN_ALPHA = 0.45f;
-    public static final float ROOM_PARTICLE_MAX_ALPHA = 0.9f;
-    public static final float ROOM_PARTICLE_HUE_SHIFT_DEGREES = 14f;
+    public static final float ROOM_PARTICLE_MIN_ALPHA = 0.16f;
+    public static final float ROOM_PARTICLE_MAX_ALPHA = 0.42f;
     public static final float ROOM_PARTICLE_EDGE_FADE = 40f;
 
     /**

@@ -75,6 +75,8 @@ public final class DLRewindSource implements Disposable {
         context.batch = batch;
         context.assets = game.assets;
         context.font = game.font;
+        context.audio = game.audio;
+        context.settings = game.settings;
         // The map's ripples and particle emitters use MathUtils.random; leave the game's RNG alone.
         Random previousRandom = MathUtils.random;
         MathUtils.random = new RandomXS128(2026);

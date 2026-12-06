@@ -22,10 +22,7 @@ public final class FlowerPuzzle implements Disposable {
     private static final float CORE_FLASH_HEIGHT = 900f;
     private static final float CORE_FLASH_MAX_ALPHA = 1f;
     private static final float CORE_FLASH_INTENSITY = 1.6f;
-    private static final float PETAL_GLOW_TINT_RED = 1f;
-    private static final float PETAL_GLOW_TINT_GREEN = 0.58f;
-    private static final float PETAL_GLOW_TINT_BLUE = 0.22f;
-    private static final float PETAL_SURFACE_GLOW_ALPHA = 0.34f;
+    private static final float PETAL_SURFACE_GLOW_ALPHA = 0.48f;
     private static final float[] BLOOM_SPARKLE_X = {
             -210f, -165f, -90f, 0f, 95f, 170f, 220f, 230f, 185f, 115f, 30f,
             -60f, -150f, -230f, -180f, -30f, 120f, 210f, 150f, 0f, -100f, -220f
@@ -43,6 +40,7 @@ public final class FlowerPuzzle implements Disposable {
 
     private final int count = GameConfig.PETAL_COUNT;
     private final PoyntingCursor poynting;
+    private final IntroVisuals visuals;
     private final Sprite baseBackSprite;
     private final Sprite baseFrontSprite;
     private final Sprite coreSprite;
@@ -66,14 +64,15 @@ public final class FlowerPuzzle implements Disposable {
     private float sparkleTime;
     private boolean finished;
 
-    public FlowerPuzzle(AssetCatalog assets, PoyntingCursor poynting) {
-        if (assets == null || poynting == null) {
-            throw new IllegalArgumentException("FlowerPuzzle: assets và poynting không được null.");
+    public FlowerPuzzle(AssetCatalog assets, PoyntingCursor poynting, IntroVisuals visuals) {
+        if (assets == null || poynting == null || visuals == null) {
+            throw new IllegalArgumentException("FlowerPuzzle: assets, poynting và visuals không được null.");
         }
         if (count != BloomLayout.petalCount() || count != GameConfig.PETAL_IMAGE_PATHS.size()) {
             throw new IllegalStateException("FlowerPuzzle: thiếu ảnh hoặc vị trí của cánh hoa.");
         }
         this.poynting = poynting;
+        this.visuals = visuals;
         baseBackSprite = new Sprite(assets.getBloomBaseBackTexture());
         baseFrontSprite = new Sprite(assets.getBloomBaseFrontTexture());
         coreSprite = new Sprite(assets.getBloomCoreTexture());
@@ -131,6 +130,11 @@ public final class FlowerPuzzle implements Disposable {
         float fall = MathUtils.clamp((coreFlashTime - CORE_FLASH_DURATION_SECONDS)
                 / CORE_FLASH_FADE_OUT_SECONDS, 0f, 1f);
         return rise * rise * (3f - 2f * rise) * (1f - fall * fall * (3f - 2f * fall));
+    }
+
+    /** Độ lan của ánh sáng; sau lúc đạt đỉnh, giữ phủ màn hình trong khi độ sáng hạ dần. */
+    public float getRevealSpread() {
+        return MathUtils.clamp(coreFlashTime / CORE_FLASH_DURATION_SECONDS, 0f, 1f);
     }
 
     /** Chỉ cánh trước và hai bên của lớp ngoài cùng chưa gỡ hết nhận input. */
@@ -282,7 +286,7 @@ public final class FlowerPuzzle implements Disposable {
         drawCoreFlash(batch);
     }
 
-    /** Viền sáng vàng bám theo sprite cánh/đế, kèm bụi sáng nhỏ quanh bông. */
+    /** Viền sáng ngà tím bám theo sprite cánh/đế, kèm bụi sáng nhỏ quanh bông. */
     private void drawFlowerGlow(SpriteBatch batch, float baseLeavesAlpha) {
         ShaderProgram previousShader = batch.getShader();
         int src = batch.getBlendSrcFunc();
@@ -294,45 +298,20 @@ public final class FlowerPuzzle implements Disposable {
             batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
 
             BloomLayout.placeBaseBack(baseBackSprite, centerX, centerY, zoom);
-            drawSilhouetteGlow(batch, baseBackSprite, baseLeavesAlpha);
+            visuals.drawSpriteGlow(batch, baseBackSprite, baseLeavesAlpha);
             if (!finished) {
                 BloomLayout.placeCore(coreSprite, centerX, centerY, zoom);
-                drawSilhouetteGlow(batch, coreSprite, 1f);
+                visuals.drawSpriteGlow(batch, coreSprite, 1f);
             }
             BloomLayout.placeBaseFront(baseFrontSprite, centerX, centerY, zoom);
-            drawSilhouetteGlow(batch, baseFrontSprite, baseLeavesAlpha);
+            visuals.drawSpriteGlow(batch, baseFrontSprite, baseLeavesAlpha);
 
-            drawBloomSparkles(batch);
+            if (!finished) drawBloomSparkles(batch);
         } finally {
             coreFlashSprite.setColor(1f, 1f, 1f, 1f);
             batch.setShader(previousShader);
             batch.setBlendFunctionSeparate(src, dst, srcAlpha, dstAlpha);
         }
-    }
-
-    private void drawSilhouetteGlow(SpriteBatch batch, Sprite sprite, float alpha) {
-        float x = sprite.getX();
-        float y = sprite.getY();
-        float width = sprite.getWidth();
-        float height = sprite.getHeight();
-        float rotation = sprite.getRotation();
-        drawGlowCopy(batch, sprite, x, y, width, height, rotation, 1.34f, alpha * 0.055f);
-        drawGlowCopy(batch, sprite, x, y, width, height, rotation, 1.22f, alpha * 0.09f);
-        drawGlowCopy(batch, sprite, x, y, width, height, rotation, 1.10f, alpha * 0.13f);
-    }
-
-    private void drawGlowCopy(SpriteBatch batch, Sprite sprite, float x, float y, float width, float height,
-                              float rotation, float scale, float alpha) {
-        float expandedWidth = width * scale;
-        float expandedHeight = height * scale;
-        sprite.setBounds(x + (width - expandedWidth) * 0.5f,
-                y + (height - expandedHeight) * 0.5f, expandedWidth, expandedHeight);
-        sprite.setOriginCenter();
-        sprite.setRotation(rotation);
-        sprite.setColor(PETAL_GLOW_TINT_RED, PETAL_GLOW_TINT_GREEN,
-                PETAL_GLOW_TINT_BLUE, alpha);
-        sprite.draw(batch);
-        sprite.setColor(1f, 1f, 1f, 1f);
     }
 
     private void drawBloomSparkles(SpriteBatch batch) {
@@ -346,7 +325,7 @@ public final class FlowerPuzzle implements Disposable {
             float x = centerX + BLOOM_SPARKLE_X[i] * zoom;
             float y = centerY + BLOOM_SPARKLE_Y[i] * zoom;
             coreFlashSprite.setBounds(x - size * 0.5f, y - size * 0.5f, size, size);
-            coreFlashSprite.setColor(1f, 0.78f, 0.38f, 0.14f + pulse * 0.25f);
+            coreFlashSprite.setColor(0.85f, 0.83f, 0.78f, 0.10f + pulse * 0.18f);
             coreFlashSprite.draw(batch);
         }
     }
@@ -452,13 +431,13 @@ public final class FlowerPuzzle implements Disposable {
         int dstAlpha = batch.getBlendDstFuncAlpha();
         try {
             batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
-            drawSilhouetteGlow(batch, sprite, alpha);
+            visuals.drawSpriteGlow(batch, sprite, alpha);
         } finally {
             batch.setBlendFunctionSeparate(src, dst, srcAlpha, dstAlpha);
         }
     }
 
-    /** Làm sáng mặt ảnh cánh theo màu vàng ấm, giữ nguyên alpha fade của sprite. */
+    /** Làm sáng mặt cánh, giữ nguyên alpha fade của sprite. */
     private void drawPetalSurfaceGlow(SpriteBatch batch, Sprite sprite, float petalAlpha, int petalIndex) {
         int src = batch.getBlendSrcFunc();
         int dst = batch.getBlendDstFunc();
@@ -467,7 +446,7 @@ public final class FlowerPuzzle implements Disposable {
         try {
             batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
             float pulse = 0.88f + 0.12f * MathUtils.sin(sparkleTime * 1.3f + petalIndex * 1.07f);
-            sprite.setColor(1f, 0.82f, 0.60f, PETAL_SURFACE_GLOW_ALPHA * pulse * petalAlpha);
+            sprite.setColor(1f, 0.86f, 0.98f, PETAL_SURFACE_GLOW_ALPHA * pulse * petalAlpha);
             sprite.draw(batch);
         } finally {
             sprite.setColor(1f, 1f, 1f, 1f);

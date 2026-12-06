@@ -9,11 +9,13 @@ import com.tofpinger.apbn.progress.Chapter;
 public final class MainMenuScreen extends ScreenAdapter {
     private final APointerButNothing game;
     private final MenuView menu;
+    private final SettingsMenu settings;
 
     public MainMenuScreen(APointerButNothing game) {
         this.game = game;
         queueAssets();
         menu = new MenuView(game);
+        settings = new SettingsMenu(game, menu);
     }
 
     @Override
@@ -50,18 +52,19 @@ public final class MainMenuScreen extends ScreenAdapter {
     // Menu chính chỉ hiện Tiếp tục khi thực sự có dữ liệu lưu trên máy.
     private void showMain() {
         MenuItem begin = game.progress.hasSave()
-            ? new MenuItem("Tiếp tục",  "Hiện tại: " + game.progress.currentChapter().title,
-                () -> game.openChapter(game.progress.currentChapter()))
-            : new MenuItem("Bắt đầu", () -> game.openChapter(Chapter.firstAvailable()));
+            ? new MenuItem("Tiếp tục chơi", () -> game.openChapter(game.progress.currentChapter()))
+            : new MenuItem("Bắt đầu chơi", () -> game.openChapter(Chapter.firstAvailable()));
         if (game.progress.hasSave()) {
             menu.show("A POINTER\nBUT NOTHING", "", true, null,
                 begin, new MenuItem("Chọn chương", this::showChapters),
-                new MenuItem("Chơi mới", this::confirmNewGame),
-                new MenuItem("Thoát", this::confirmQuit));
+                new MenuItem("Chơi từ đầu", this::confirmNewGame),
+                new MenuItem("Cài đặt", () -> settings.show(this::showMain, true)),
+                new MenuItem("Thoát trò chơi", this::confirmQuit));
         } else {
             menu.show("A POINTER\nBUT NOTHING", "", true, null,
                 begin, new MenuItem("Chọn chương", this::showChapters),
-                new MenuItem("Thoát", this::confirmQuit));
+                new MenuItem("Cài đặt", () -> settings.show(this::showMain, true)),
+                new MenuItem("Thoát trò chơi", this::confirmQuit));
         }
     }
 
@@ -70,10 +73,10 @@ public final class MainMenuScreen extends ScreenAdapter {
         int index = 0;
         for (Chapter chapter : Chapter.values()) {
             if (!game.progress.isUnlocked(chapter)) {
-                choices[index++] = new MenuItem("???", "", null, false);
+                choices[index++] = new MenuItem("???", null, false);
                 continue;
             }
-            String hint = chapter.gameName + (game.progress.isCompleted(chapter) ? " · Đã hoàn thành" : "");
+            String hint = game.progress.isCompleted(chapter) ? "Đã hoàn thành" : "";
             choices[index++] = new MenuItem(chapter.title, hint, () -> confirmChapter(chapter));
         }
         choices[index] = new MenuItem("Quay lại", this::showMain);
@@ -88,21 +91,21 @@ public final class MainMenuScreen extends ScreenAdapter {
         menu.show(chapter.title, "",
             false, this::showChapters,
             new MenuItem("Quay lại", this::showChapters),
-            new MenuItem("Bắt đầu chương", () -> game.openChapter(chapter)));
+            new MenuItem("Chơi chương này", () -> game.openChapter(chapter)));
     }
 
     private void confirmNewGame() {
-        menu.show("Bắt đầu lại?", "",
+        menu.show("Chơi lại từ đầu?", "",
             false, this::showMain,
             new MenuItem("Quay lại", this::showMain),
-            new MenuItem("Chơi mới", () -> game.openChapter(Chapter.firstAvailable())));
+            new MenuItem("Bắt đầu lại", () -> game.openChapter(Chapter.firstAvailable())));
     }
 
     private void confirmQuit() {
-        menu.show("Thoát game?", "",
+        menu.show("Thoát trò chơi?", "",
             false, this::showMain,
-            new MenuItem("Ở lại", this::showMain),
-            new MenuItem("Thoát", () -> Gdx.app.exit()));
+            new MenuItem("Quay lại", this::showMain),
+            new MenuItem("Thoát trò chơi", () -> Gdx.app.exit()));
     }
 
 }

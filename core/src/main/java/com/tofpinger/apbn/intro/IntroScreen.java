@@ -6,7 +6,6 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.audio.Music;
-import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -15,6 +14,8 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.tofpinger.apbn.APointerButNothing;
+import com.tofpinger.apbn.audio.GameAudio.Clip;
+import com.tofpinger.apbn.audio.MusicTrack;
 import com.tofpinger.apbn.progress.Chapter;
 import com.tofpinger.apbn.ui.GameMenu;
 import com.tofpinger.apbn.ui.GameFrame;
@@ -30,12 +31,12 @@ public class IntroScreen extends ScreenAdapter {
     public static final float ZOOM_OUT_SECONDS = GameConfig.ROOM_RETURN_DURATION_SECONDS;
     public static final float MAX_FRAME_SECONDS = 0.1f;
     private static final float POYNTING_REVEAL_GLOW_ALPHA = 0.8f;
-    private static final float ACCESS_DENIED_SHAKE_AMPLITUDE_X = 6f;
-    private static final float ACCESS_DENIED_SHAKE_AMPLITUDE_Y = 4f;
-    private static final float ACCESS_DENIED_SHAKE_FADE_SECONDS = 0.5f;
+    private static final float POYNTING_IDLE_GLOW_ALPHA = 0.38f;
+    private static final float ACCESS_DENIED_SHAKE_AMPLITUDE_X = 24f;
+    private static final float ACCESS_DENIED_SHAKE_AMPLITUDE_Y = 13f;
+    private static final float WARNING_STUTTER_SECONDS = 0.12f;
     private static final String ACCESS_DENIED_IMAGE = "textures/story/warning/warning1.png";
-    private static final String INTRO_MUSIC_AUDIO = "audio/story/intro.ogg";
-    /** Sương phủ trắng trong WindowEscapePuzzle trước khi bàn giao sang màn chơi. */
+    /** Ánh sáng phủ trắng trong WindowEscapePuzzle trước khi bàn giao sang màn chơi. */
     public static final float END_HOLD_SECONDS = 0f;
 
     public final APointerButNothing game;
@@ -45,7 +46,9 @@ public class IntroScreen extends ScreenAdapter {
     private GameMenu gameMenu;
     private SpriteBatch batch;
     private AudioController audio;
-    private Music introMusic;
+    private MusicTrack introMusic;
+    private MusicTrack warningNoise;
+    private boolean warningAudioActive;
     private GameFlowController flow;
     private LabScene lab;
     private PoyntingCursor poynting;
@@ -54,6 +57,7 @@ public class IntroScreen extends ScreenAdapter {
     private EscapeSequence escape;
     private WindowEscapePuzzle windowPuzzle;
     private DialogueRenderer dialogue;
+    private IntroVisuals visuals;
 
     private float zoomProgress;
     private float endTime;
@@ -74,24 +78,21 @@ public class IntroScreen extends ScreenAdapter {
             Texture accessDeniedImage = game.assets.get(ACCESS_DENIED_IMAGE, Texture.class);
             accessDeniedImage.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             dialogue = new DialogueRenderer(assets, accessDeniedImage);
-            audio = new AudioController(assets);
-            FileHandle musicFile = Gdx.files.internal(INTRO_MUSIC_AUDIO);
-            if (musicFile.exists()) {
-                introMusic = Gdx.audio.newMusic(musicFile);
-                introMusic.setLooping(true);
-                introMusic.setVolume(0.4f);
-            }
+            audio = new AudioController(assets, game.audio);
+            introMusic = new MusicTrack(game.audio, Clip.ROOM, game.assets.get(Clip.ROOM.path, Music.class));
+            warningNoise = new MusicTrack(game.audio, Clip.REWIND, game.assets.get(Clip.REWIND.path, Music.class));
             gameMenu = new GameMenu(game, Chapter.ROOM, () -> game.openChapter(Chapter.ROOM),
-                    audio::pause, audio::resume);
+                    this::pauseAudio, this::resumeAudio);
             flow = new GameFlowController();
+            visuals = new IntroVisuals();
             poynting = new PoyntingCursor(assets);
-            lab = new LabScene(assets, dialogue, audio, flow);
-            flower = new FlowerPuzzle(assets, poynting);
+            lab = new LabScene(assets, dialogue, audio, flow, visuals);
+            flower = new FlowerPuzzle(assets, poynting, visuals);
             flower.setPoyntingFrame(GameConfig.POYNTING_CLOSE_WIDTH,
                     GameConfig.POYNTING_CLOSE_HEIGHT);
             interaction = new InteractionController(flow, flower, dialogue);
             escape = new EscapeSequence(flow, flower, poynting, interaction, dialogue);
-            windowPuzzle = new WindowEscapePuzzle(flow, poynting, interaction, assets, audio, dialogue);
+            windowPuzzle = new WindowEscapePuzzle(flow, poynting, interaction, audio, dialogue, visuals);
         } catch (RuntimeException e) {
             dispose();
             String message = buildLoadErrorMessage(e);
@@ -107,8 +108,8 @@ public class IntroScreen extends ScreenAdapter {
             return;
         }
         started = true;
-        gameMenu.attach(new InputAdapter(), introMusic);
-        if (introMusic != null) introMusic.play();
+        gameMenu.attach(new InputAdapter(), null);
+        introMusic.play(true, 1.2f);
         lab.start(); // bật tiếng quạt và bắt đầu toàn cảnh phòng
     }
 
@@ -119,8 +120,16 @@ public class IntroScreen extends ScreenAdapter {
         }
         if (gameMenu.renderIfOpen(delta)) return;
         float dt = gameMenu.gameplayDelta(Math.min(delta, MAX_FRAME_SECONDS));
+        visuals.update(dt);
         dialogue.update(dt);
         if (dt > 0f) update(dt);
+        updateWarningAudio(dt);
+        introMusic.update(dt);
+        warningNoise.update(dt);
+        if (flow.isState(GameFlowController.State.WINDOW_BROKEN)
+                && flow.getStateTime() >= WindowEscapePuzzle.LIGHT_FILL_SECONDS - 1.5f) {
+            introMusic.fadeOut(Math.max(0f, WindowEscapePuzzle.LIGHT_FILL_SECONDS - flow.getStateTime()));
+        }
         draw();
         gameMenu.afterRender();
         if (dt > 0f && flow.getState() == GameFlowController.State.END) {
@@ -150,6 +159,9 @@ public class IntroScreen extends ScreenAdapter {
     @Override
     public void hide() {
         if (gameMenu != null) gameMenu.hide();
+        if (introMusic != null) introMusic.stop();
+        if (warningNoise != null) warningNoise.stop();
+        warningAudioActive = false;
         if (audio != null) audio.stopAll();
     }
 
@@ -164,6 +176,10 @@ public class IntroScreen extends ScreenAdapter {
             introMusic.dispose();
             introMusic = null;
         }
+        if (warningNoise != null) {
+            warningNoise.dispose();
+            warningNoise = null;
+        }
         if (audio != null) {
             audio.dispose();
             audio = null;
@@ -172,10 +188,7 @@ public class IntroScreen extends ScreenAdapter {
             lab.dispose();
             lab = null;
         }
-        if (windowPuzzle != null) {
-            windowPuzzle.dispose();
-            windowPuzzle = null;
-        }
+        windowPuzzle = null;
         if (flower != null) {
             flower.dispose();
             flower = null;
@@ -183,6 +196,10 @@ public class IntroScreen extends ScreenAdapter {
         if (dialogue != null) {
             dialogue.dispose();
             dialogue = null;
+        }
+        if (visuals != null) {
+            visuals.dispose();
+            visuals = null;
         }
         if (assets != null) { // cuối cùng: các lớp trên dùng texture/sound của nó
             assets.dispose();
@@ -192,6 +209,8 @@ public class IntroScreen extends ScreenAdapter {
 
     public void queueAssets() {
         MenuView.queueAssets(game);
+        if (!game.assets.isLoaded(Clip.ROOM.path)) game.assets.load(Clip.ROOM.path, Music.class);
+        if (!game.assets.isLoaded(Clip.REWIND.path)) game.assets.load(Clip.REWIND.path, Music.class);
         if (!game.assets.isLoaded(ACCESS_DENIED_IMAGE)) {
             game.assets.load(ACCESS_DENIED_IMAGE, Texture.class);
         }
@@ -199,7 +218,52 @@ public class IntroScreen extends ScreenAdapter {
         assets.load();
     }
 
+    private void pauseAudio() {
+        introMusic.pause();
+        warningNoise.pause();
+        audio.pause();
+    }
+
+    private void resumeAudio() {
+        introMusic.resume();
+        warningNoise.resume();
+        audio.resume();
+    }
+
     // ------------------------------------------------------------------ cập nhật
+
+    private boolean isWarningActive() {
+        return flow.isState(GameFlowController.State.SWAP_DENIED)
+            && escape.getStep() == EscapeSequence.Step.ACCESS_DENIED;
+    }
+
+    /** Nhịp ngắt 120 ms theo từng cơn lỗi, giữ nguyên buffer nhạc để không khựng khi tua OGG. */
+    private void updateWarningAudio(float delta) {
+        if (delta <= 0f) return;
+        boolean warning = isWarningActive();
+        if (warning && !warningAudioActive) {
+            warningAudioActive = true;
+            warningNoise.play(true, 0.08f);
+        } else if (!warning && warningAudioActive) {
+            warningAudioActive = false;
+            introMusic.setInterrupted(false);
+            warningNoise.fadeOut(0.24f);
+            introMusic.fadeToLevel(1f, EscapeSequence.RECOVERY_SECONDS);
+        }
+        if (warning) {
+            float elapsed = escape.getStepTime();
+            float strength = IntroVisuals.warningStrength(elapsed);
+            float burst = IntroVisuals.warningBurst(elapsed);
+            float phase = elapsed % WARNING_STUTTER_SECONDS;
+            float gate = MathUtils.clamp(phase / 0.012f, 0f, 1f)
+                * MathUtils.clamp((0.09f - phase) / 0.018f, 0f, 1f);
+            float level = MathUtils.lerp(0.8f, 0.8f * gate, burst);
+            introMusic.setInterrupted(burst > 0.5f && phase >= 0.09f);
+            introMusic.setLevel(MathUtils.lerp(1f, level, strength));
+            // Nhiễu bật rõ trong các khoảng nhạc bị ngắt, vẫn đi qua gain SFX chung.
+            warningNoise.setLevel((0.10f + 0.38f * burst + 0.14f * burst * (1f - gate)) * strength);
+        }
+    }
 
     private void update(float delta) {
         // Chỉ chuyển một câu đang hiện ở đầu khung hình; giữ chuột không chuyển liên tiếp.
@@ -272,15 +336,14 @@ public class IntroScreen extends ScreenAdapter {
         camera.zoom = zoom;
         float cameraX = MathUtils.lerp(GameConfig.WORLD_WIDTH * 0.5f, targetX, eased);
         float cameraY = MathUtils.lerp(GameConfig.WORLD_HEIGHT * 0.5f, targetY, eased);
-        if (flow.isState(GameFlowController.State.SWAP_DENIED)
-                && escape.getStep() == EscapeSequence.Step.ACCESS_DENIED) {
-            float elapsed = flow.getStateTime();
-            float fadeStart = EscapeSequence.ACCESS_DENIED_SECONDS - ACCESS_DENIED_SHAKE_FADE_SECONDS;
-            float fadeProgress = MathUtils.clamp(
-                    (elapsed - fadeStart) / ACCESS_DENIED_SHAKE_FADE_SECONDS, 0f, 1f);
-            float fade = 1f - fadeProgress * fadeProgress * (3f - 2f * fadeProgress);
-            cameraX += MathUtils.sin(elapsed * 53f) * ACCESS_DENIED_SHAKE_AMPLITUDE_X * fade;
-            cameraY += MathUtils.sin(elapsed * 71f + 1f) * ACCESS_DENIED_SHAKE_AMPLITUDE_Y * fade;
+        if (isWarningActive()) {
+            float elapsed = escape.getStepTime();
+            float strength = IntroVisuals.warningStrength(elapsed) * IntroVisuals.warningBurst(elapsed);
+            float tick = (float)Math.floor(elapsed * 26f);
+            cameraX += (MathUtils.sin(elapsed * 53f) + 0.6f * MathUtils.sin(tick * 12.7f))
+                * ACCESS_DENIED_SHAKE_AMPLITUDE_X * strength;
+            cameraY += (MathUtils.sin(elapsed * 71f + 1f) + 0.4f * MathUtils.sin(tick * 8.1f))
+                * ACCESS_DENIED_SHAKE_AMPLITUDE_Y * strength;
         }
         camera.position.set(cameraX, cameraY, 0f);
         camera.update();
@@ -289,6 +352,10 @@ public class IntroScreen extends ScreenAdapter {
     // ------------------------------------------------------------------ vẽ
 
     private void draw() {
+        if (Gdx.graphics.getBackBufferWidth() <= 0 || Gdx.graphics.getBackBufferHeight() <= 0) return;
+        boolean warning = isWarningActive();
+        boolean recovering = escape.getStep() == EscapeSequence.Step.RECOVERY;
+        if (warning || recovering) visuals.beginWarningFrame();
         Gdx.gl.glClearColor(0f, 0f, 0f, 1f); // màn hình đen mở đầu: màu nền canvas duy nhất
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
@@ -298,23 +365,37 @@ public class IntroScreen extends ScreenAdapter {
 
         // ảnh: nền toàn cảnh (gồm trạng thái kính), hoa, nhân vật, lớp phủ
         lab.renderBackground(batch, viewport);
-        batch.end();
-        lab.renderRoomParticles(viewport);
-
-        batch.setProjectionMatrix(viewport.getCamera().combined);
-        batch.begin();
+        lab.renderRoomParticles(batch);
+        visuals.drawFlowerAura(batch, flower);
         flower.render(batch);
         if (flower.isFinished()) {
-            poynting.render(batch, flower.getRevealLightStrength() * POYNTING_REVEAL_GLOW_ALPHA);
+            visuals.drawPoyntingAura(batch, poynting);
+            poynting.render(batch, POYNTING_IDLE_GLOW_ALPHA
+                + flower.getRevealLightStrength() * POYNTING_REVEAL_GLOW_ALPHA);
         }
 
         // chữ trắng, vẽ sau
         lab.renderNarration(batch, viewport);
         interaction.render(batch, viewport);
-        escape.render(batch, viewport);
+        // Khi hồi phục, ẩn hẳn khung cảnh báo và chờ lớp đỏ tan hết mới hiện thoại tiếp.
+        if (!warning && !recovering) escape.render(batch, viewport);
+        visuals.drawLightFlood(batch, viewport, poynting.getX(), poynting.getY(),
+            flower.getRevealSpread(), flower.getRevealLightStrength());
         windowPuzzle.renderOverlay(batch, viewport);
 
         batch.end();
+        if (warning || recovering) {
+            float elapsed = escape.getStepTime();
+            float recovery = MathUtils.clamp(elapsed / EscapeSequence.RECOVERY_SECONDS, 0f, 1f);
+            float strength = warning ? IntroVisuals.warningStrength(elapsed) : 1f - recovery;
+            visuals.endWarningFrame(batch, elapsed, strength, warning ? IntroVisuals.warningBurst(elapsed) : 0f);
+            if (warning) {
+                viewport.apply();
+                batch.begin();
+                escape.render(batch, viewport);
+                batch.end();
+            }
+        }
     }
 
     private static String buildLoadErrorMessage(RuntimeException e) {

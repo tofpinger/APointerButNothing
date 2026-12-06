@@ -4,7 +4,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.audio.Music;
-import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Pixmap;
@@ -19,8 +18,9 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.tofpinger.apbn.APointerButNothing;
+import com.tofpinger.apbn.audio.GameAudio.Clip;
+import com.tofpinger.apbn.audio.MusicTrack;
 import com.tofpinger.apbn.intro.AssetCatalog;
-import com.tofpinger.apbn.intro.AudioController;
 import com.tofpinger.apbn.intro.BloomLayout;
 import com.tofpinger.apbn.intro.DialogueRenderer;
 import com.tofpinger.apbn.intro.GameConfig;
@@ -37,7 +37,8 @@ public final class EpilogueScreen extends ScreenAdapter {
     public enum State { WHITE_VOID, BOUNDARY_ERROR, REWIND, RESTORING, RESTORED, FIRST_PETAL }
 
     private static final float OPENING_FADE_SECONDS = 5f;
-    private static final String END_MUSIC_AUDIO = "audio/story/end.ogg";
+    private static final float MUSIC_FADE_SECONDS = 1.2f;
+    private static final float REWIND_FADE_SECONDS = 0.6f;
     private static final int BINARY_COLUMN_COUNT = 58;
     private static final float BINARY_COLUMN_MARGIN = 80f;
 
@@ -84,6 +85,7 @@ public final class EpilogueScreen extends ScreenAdapter {
     private static final float PETAL_FALL_SECONDS = 2f;
     private static final float FIRST_PETAL_DIALOGUE_START = 4.2f;
     private static final float FIRST_PETAL_TITLE_START = 10.2f;
+    private static final float END_SECONDS = FIRST_PETAL_TITLE_START + 2f;
     private static final String FIRST_PETAL_LINE = "... Cậu thấy không...? Lần này, mình... làm được rồi.";
     private static final String END_TITLE = "A POINTER BUT NOTHING";
     private static final float DIALOGUE_TEXT_SCALE = DialogueRenderer.DEFAULT_TEXT_SCALE;
@@ -101,8 +103,9 @@ public final class EpilogueScreen extends ScreenAdapter {
     private final BinaryColumn[] binaryColumns = new BinaryColumn[BINARY_COLUMN_COUNT];
     // Tất cả texture, sound và font thuộc catalog này; không dùng tài nguyên của IntroScreen đã dispose.
     private AssetCatalog assets;
-    private AudioController audio;
-    private Music endMusic;
+    private MusicTrack endMusic, rewindSound, linkedTune;
+    private boolean linkedTuneStarted;
+    private boolean linkedTuneHandedOff;
     private DialogueRenderer dialogue;
     private EpilogueRewind rewind;
     private PoyntingCursor poynting;
@@ -155,15 +158,12 @@ public final class EpilogueScreen extends ScreenAdapter {
             boundaryWarningTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             restoredWarningTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             fontLineHeight = assets.getFont().getLineHeight();
-            audio = new AudioController(assets);
-            FileHandle musicFile = Gdx.files.internal(END_MUSIC_AUDIO);
-            if (musicFile.exists()) {
-                endMusic = Gdx.audio.newMusic(musicFile);
-                endMusic.setLooping(true);
-                endMusic.setVolume(0.4f);
-            }
+            endMusic = new MusicTrack(game.audio, Clip.END, game.assets.get(Clip.END.path, Music.class));
+            rewindSound = new MusicTrack(game.audio, Clip.REWIND, game.assets.get(Clip.REWIND.path, Music.class));
+            linkedTune = new MusicTrack(game.audio, Clip.LINKED_TUNE,
+                    game.assets.get(Clip.LINKED_TUNE.path, Music.class));
             gameMenu = new GameMenu(game, Chapter.EPILOGUE, () -> game.openChapter(Chapter.EPILOGUE),
-                    audio::pause, audio::resume);
+                    this::pauseAudio, this::resumeAudio);
             dialogue = new DialogueRenderer(assets);
             poynting = new PoyntingCursor(assets);
             poynting.setVisible(false);
@@ -180,8 +180,8 @@ public final class EpilogueScreen extends ScreenAdapter {
     // Vòng đời Screen, menu tạm dừng và tài nguyên của cảnh.
     @Override
     public void show() {
-        gameMenu.attach(input, endMusic);
-        if (endMusic != null) endMusic.play();
+        gameMenu.attach(input, null);
+        endMusic.play(true, MUSIC_FADE_SECONDS);
     }
 
     @Override
@@ -196,14 +196,11 @@ public final class EpilogueScreen extends ScreenAdapter {
         }
         if (state == State.WHITE_VOID || state == State.BOUNDARY_ERROR) updateBinaryColumns(dt);
         if (state == State.BOUNDARY_ERROR) updateBoundaryError(dt);
-        if (state == State.REWIND || state == State.RESTORING) {
-            audio.update(dt);
-            audio.setRewindDistortion(state == State.REWIND ? stateTime : EpilogueRewind.DURATION + stateTime);
-        }
         if (state == State.FIRST_PETAL) updateFirstPetal();
         if (stateTime >= durationFor(state)) {
             advanceState();
         }
+        updateAudio(dt);
 
         if (state == State.WHITE_VOID || state == State.BOUNDARY_ERROR) {
             Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
@@ -225,9 +222,10 @@ public final class EpilogueScreen extends ScreenAdapter {
         } else if (state == State.RESTORED) renderRestored();
         else if (state == State.FIRST_PETAL) renderFirstPetal();
         gameMenu.afterRender();
-        if (!completed && dt > 0f && state == State.FIRST_PETAL && stateTime >= FIRST_PETAL_TITLE_START + 2f) {
+        if (!completed && dt > 0f && state == State.FIRST_PETAL && stateTime >= END_SECONDS) {
             completed = true;
-            game.completeChapter(Chapter.EPILOGUE);
+            linkedTuneHandedOff = true;
+            game.completeChapter(Chapter.EPILOGUE, linkedTune);
         }
     }
 
@@ -248,7 +246,9 @@ public final class EpilogueScreen extends ScreenAdapter {
     @Override
     public void hide() {
         if (gameMenu != null) gameMenu.hide();
-        if (!disposed && audio != null) audio.stopAll();
+        if (endMusic != null) endMusic.stop();
+        if (rewindSound != null) rewindSound.stop();
+        if (linkedTune != null && !linkedTuneHandedOff) linkedTune.stop();
     }
 
     @Override
@@ -257,8 +257,6 @@ public final class EpilogueScreen extends ScreenAdapter {
         hide();
         disposed = true;
         if (gameMenu != null) gameMenu.dispose();
-        if (endMusic != null) endMusic.dispose();
-        if (audio != null) audio.dispose();
         if (dialogue != null) dialogue.dispose();
         if (rewind != null) rewind.dispose();
         if (binaryFont != null) binaryFont.dispose();
@@ -268,6 +266,9 @@ public final class EpilogueScreen extends ScreenAdapter {
 
     public void queueAssets() {
         MenuView.queueAssets(game);
+        for (Clip clip : new Clip[]{Clip.END, Clip.REWIND, Clip.LINKED_TUNE}) {
+            if (!game.assets.isLoaded(clip.path)) game.assets.load(clip.path, Music.class);
+        }
         assets = new AssetCatalog(game.assets);
         assets.load();
         String[] textures = {
@@ -288,6 +289,38 @@ public final class EpilogueScreen extends ScreenAdapter {
             if (!game.assets.isLoaded(path)) game.assets.load(path, com.badlogic.gdx.graphics.Texture.class);
         }
         game.assets.finishLoading();
+    }
+
+    // Âm thanh chương V: nhạc mở đầu → glitch tua ngược → im lặng → cánh hoa/tiêu đề cuối.
+    // Fade cuối mỗi đoạn dùng đồng hồ cảnh, nên tạm dừng không làm lệch mốc âm thanh.
+    private void updateAudio(float delta) {
+        if (state == State.BOUNDARY_ERROR && stateTime >= BOUNDARY_ERROR_SECONDS - MUSIC_FADE_SECONDS) {
+            endMusic.fadeOut(Math.max(0f, BOUNDARY_ERROR_SECONDS - stateTime));
+        }
+        if (state == State.REWIND && stateTime >= EpilogueRewind.DURATION - REWIND_FADE_SECONDS) {
+            rewindSound.fadeOut(Math.max(0f, EpilogueRewind.DURATION - stateTime));
+        }
+        if (state == State.FIRST_PETAL) {
+            if (!linkedTuneStarted && stateTime >= PETAL_SHAKE_START + PETAL_SHAKE_SECONDS) {
+                linkedTuneStarted = true;
+                linkedTune.play(false, MUSIC_FADE_SECONDS);
+            }
+        }
+        endMusic.update(delta);
+        rewindSound.update(delta);
+        linkedTune.update(delta);
+    }
+
+    private void pauseAudio() {
+        endMusic.pause();
+        rewindSound.pause();
+        linkedTune.pause();
+    }
+
+    private void resumeAudio() {
+        endMusic.resume();
+        rewindSound.resume();
+        linkedTune.resume();
     }
 
     private void prepareVisuals() {
@@ -659,7 +692,6 @@ public final class EpilogueScreen extends ScreenAdapter {
     }
 
     private void updateBoundaryError(float delta) {
-        audio.update(Math.max(0f, delta));
         float dt = MathUtils.clamp(delta, 0f, 0.1f);
         boolean frozen = false;
         for (float start : FREEZE_AT) {
@@ -877,12 +909,12 @@ public final class EpilogueScreen extends ScreenAdapter {
     }
 
     private void enterState(State next) {
-        if ((state == State.RESTORING || state == State.REWIND && next != State.RESTORING
-                || state == State.BOUNDARY_ERROR && next != State.REWIND)
-                && audio != null) audio.stopAll();
         if (next == State.REWIND) {
             if (rewind == null) rewind = new EpilogueRewind(game);
-            audio.startFan();
+            endMusic.fadeOut(MUSIC_FADE_SECONDS); // Cả trường hợp người chơi bấm bỏ qua thoại.
+            rewindSound.play(true, 0.25f);
+        } else if (next == State.RESTORING) {
+            rewindSound.stop(); // Từ sau tua ngược đến khi cánh hoa tách ra: hoàn toàn im lặng.
         }
         state = next;
         stateTime = 0f;
@@ -906,7 +938,6 @@ public final class EpilogueScreen extends ScreenAdapter {
                 nextRollbackTime = 2.7f;
                 poynting.placeAt(boundaryX, boundaryY);
                 poynting.setVisible(true);
-                audio.startFan();
             } else if (next == State.RESTORING || next == State.RESTORED || next == State.FIRST_PETAL) {
                 viewport.getCamera().position.set(GameConfig.WORLD_WIDTH * 0.5f,
                         GameConfig.WORLD_HEIGHT * 0.5f, 0f);

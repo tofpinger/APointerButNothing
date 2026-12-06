@@ -17,6 +17,8 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.tofpinger.apbn.APointerButNothing;
+import com.tofpinger.apbn.audio.GameAudio.Clip;
+import com.tofpinger.apbn.audio.MusicTrack;
 import com.tofpinger.apbn.intro.DialogueRenderer;
 import com.tofpinger.apbn.progress.Chapter;
 import com.tofpinger.apbn.ui.GameMenu;
@@ -45,7 +47,6 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private static final String WATER_GLIMMER_IMAGE = "textures/story/interlude/water_glimmer.png";
     private static final String SYSTEM_WARNING_IMAGE = "textures/story/warning/warning2.png";
     private static final String SEA_WAVES_AUDIO = "audio/story/sea_waves.wav";
-    private static final String BEACH_MUSIC_AUDIO = "audio/story/beach.ogg";
     private static final String FONT_FILE = "fonts/caviar_dreams_vi.ttf";
     private static final float SEA_HORIZON_Y = 460f;
     private static final float SEA_BOUNDARY_Y = 530f;
@@ -201,8 +202,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private BitmapFont font;
     private DialogueRenderer dialogue;
     private Music seaWaves;
-    private Music beachMusic;
-    private boolean seaWavesWasPlaying;
+    private MusicTrack beachMusic, seaWavesTrack;
     private State state;
     private boolean draggingPoynting;
     private boolean disposed;
@@ -295,13 +295,13 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             }
             seaWaves = game.assets.get(SEA_WAVES_AUDIO, Music.class);
             seaWaves.setLooping(true);
-            seaWaves.setVolume(0.22f);
-            beachMusic = Gdx.audio.newMusic(Gdx.files.internal(BEACH_MUSIC_AUDIO));
-            beachMusic.setLooping(true);
-            beachMusic.setVolume(0.4f);
+            seaWavesTrack = new MusicTrack(game.audio, Clip.SEA_WAVES, seaWaves);
+            seaWavesTrack.setLevel(0.38f);
+            beachMusic = new MusicTrack(game.audio, Clip.BEACH,
+                    game.assets.get(Clip.BEACH.path, Music.class));
             dialogue = new DialogueRenderer(font);
             gameMenu = new GameMenu(game, Chapter.HORIZON, () -> game.openChapter(Chapter.HORIZON),
-                    this::pauseSeaWaves, this::resumeSeaWaves);
+                    this::pauseAudio, this::resumeAudio);
             for (int i = 0; i < hoverAge.length; i++) hoverAge[i] = 10f;
             resetCycle();
         } catch (RuntimeException e) {
@@ -314,8 +314,8 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     @Override
     public void show() {
         shown = true;
-        gameMenu.attach(input, beachMusic);
-        beachMusic.play();
+        gameMenu.attach(input, null);
+        beachMusic.play(true, 1.2f);
         if (state == State.SEA_EDGE || state == State.PEEL_SKY) seaWaves.play();
     }
 
@@ -323,6 +323,8 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     public void render(float delta) {
         if (disposed || gameMenu.renderIfOpen(delta)) return;
         float dt = gameMenu.gameplayDelta(MathUtils.clamp(delta, 0f, 0.1f));
+        beachMusic.update(dt);
+        seaWavesTrack.update(dt);
         dialogue.update(dt);
         if (dt > 0f) update(dt);
         draw();
@@ -348,18 +350,18 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         shown = false;
         if (gameMenu != null) gameMenu.hide();
         if (wasShown && seaWaves != null) seaWaves.stop();
-        seaWavesWasPlaying = false;
+        if (beachMusic != null) beachMusic.stop();
         draggingPoynting = false;
     }
 
-    private void pauseSeaWaves() {
-        seaWavesWasPlaying = seaWaves != null && seaWaves.isPlaying();
-        if (seaWavesWasPlaying) seaWaves.pause();
+    private void pauseAudio() {
+        beachMusic.pause();
+        seaWavesTrack.pause();
     }
 
-    private void resumeSeaWaves() {
-        if (seaWavesWasPlaying && seaWaves != null) seaWaves.play();
-        seaWavesWasPlaying = false;
+    private void resumeAudio() {
+        beachMusic.resume();
+        seaWavesTrack.resume();
     }
 
     @Override
@@ -368,7 +370,6 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         hide();
         disposed = true;
         if (gameMenu != null) gameMenu.dispose();
-        if (beachMusic != null) beachMusic.dispose();
         if (dialogue != null) dialogue.dispose();
         if (font != null) font.dispose();
         if (fogTexture != null) fogTexture.dispose();
@@ -387,6 +388,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             if (!game.assets.isLoaded(path)) game.assets.load(path, Texture.class);
         }
         if (!game.assets.isLoaded(SEA_WAVES_AUDIO)) game.assets.load(SEA_WAVES_AUDIO, Music.class);
+        if (!game.assets.isLoaded(Clip.BEACH.path)) game.assets.load(Clip.BEACH.path, Music.class);
         game.assets.finishLoading();
 
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal(FONT_FILE));
@@ -413,7 +415,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             waveIntensity = 1f;
             poynting.setScale(1f);
             poynting.setRotation(0f);
-            if (seaWaves != null) seaWaves.setVolume(0.22f);
+            if (seaWavesTrack != null) seaWavesTrack.setLevel(0.38f);
             seaLineIndex = 0;
             seaLineTime = 0f;
             seaBoundaryAttempts = 0;
@@ -437,7 +439,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             poynting.setScale(1f);
             placePoynting(POYNTING_HOME_X, POYNTING_HOME_Y);
             if (seaWaves != null) {
-                seaWaves.setVolume(0.22f);
+                seaWavesTrack.setLevel(0.38f);
                 seaWaves.play();
             }
         }
@@ -447,7 +449,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         if (seaWaves != null) {
             seaWaves.stop();
             seaWaves.setPosition(0f);
-            seaWaves.setVolume(0.22f);
+            seaWavesTrack.setLevel(0.38f);
         }
         Arrays.fill(stateSeconds, 0f);
         environmentTime = 0f;
@@ -736,7 +738,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         if (peelPhase == PeelPhase.TREMBLE) {
             float progress = Math.min(1f, peelPhaseTime / TREMBLE_SECONDS);
             waveIntensity = MathUtils.lerp(1f, 2.7f, progress);
-            if (seaWaves != null) seaWaves.setVolume(MathUtils.lerp(0.22f, 0.58f, progress));
+            if (seaWavesTrack != null) seaWavesTrack.setLevel(MathUtils.lerp(0.38f, 1f, progress));
         } else if (peelPhase == PeelPhase.CRACK_GROW || peelPhase == PeelPhase.SUCTION) {
             float suctionTime = peelPhase == PeelPhase.CRACK_GROW
                     ? peelPhaseTime : CRACK_GROW_SECONDS + peelPhaseTime;
@@ -764,6 +766,8 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             suctionStartY = poynting.getY() + poynting.getHeight() * 0.5f;
         } else if (next == PeelPhase.FOG_WHITEOUT) {
             poynting.setScale(0f);
+            beachMusic.fadeOut(FOG_WHITEOUT_SECONDS);
+            seaWavesTrack.fadeOut(FOG_WHITEOUT_SECONDS);
         }
     }
 

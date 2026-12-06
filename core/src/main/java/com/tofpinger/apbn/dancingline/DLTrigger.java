@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Polygon;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
+import com.tofpinger.apbn.audio.GameAudio.Clip;
 
 public class DLTrigger {
 
@@ -179,7 +180,7 @@ public class DLTrigger {
                 screen.state = DancingLineScreen.GameState.GAME_OVER;
                 screen.speed = 0f;
                 if (screen.bgm != null) screen.bgm.stop();
-                screen.deathSound.play(1f, 1f, 0f);
+                screen.deathSound.play(screen.game.audio.volume(Clip.DEATH), 1f, 0f);
                 // ???
                 trig.triggered = true;
                 break;

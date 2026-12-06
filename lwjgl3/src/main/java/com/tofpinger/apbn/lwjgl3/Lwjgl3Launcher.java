@@ -2,6 +2,8 @@ package com.tofpinger.apbn.lwjgl3;
 
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Preferences;
+import com.badlogic.gdx.Preferences;
 import com.tofpinger.apbn.APointerButNothing;
 
 /** Launches the desktop (LWJGL3) application. */
@@ -28,9 +30,16 @@ public class Lwjgl3Launcher {
         //// useful for testing performance, but can also be very stressful to some hardware.
         //// You may also need to configure GPU drivers to fully disable Vsync; this can cause screen tearing.
 
-        // Fullscreen vẽ ở độ phân giải gốc; 1280x720 trong core chỉ là hệ tọa độ game.
+        // Mở đúng chế độ đã lưu; core áp dụng resolution chi tiết khi khởi tạo Settings.
         configuration.setResizable(false);
-        configuration.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
+        Preferences settings = new Lwjgl3Preferences("apbn-settings", ".prefs/");
+        if (settings.getBoolean("fullscreen", true)) {
+            configuration.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
+        } else {
+            int width = settings.getInteger("width", 1280), height = settings.getInteger("height", 720);
+            if (width <= 0 || height <= 0 || width * 9 != height * 16) { width = 1280; height = 720; }
+            configuration.setWindowedMode(width, height);
+        }
         //// You can change these files; they are in lwjgl3/src/main/resources/ .
         //// They can also be loaded from the root of assets/ .
         configuration.setWindowIcon("libgdx128.png", "libgdx64.png", "libgdx32.png", "libgdx16.png");

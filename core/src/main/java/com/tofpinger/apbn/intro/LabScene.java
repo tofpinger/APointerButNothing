@@ -1,12 +1,8 @@
 package com.tofpinger.apbn.intro;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShaderProgram;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -22,11 +18,11 @@ import java.util.Random;
  *
  * Ảnh nền fit trọn vào khung phòng GameConfig.ROOM_* (1920 x 1080, giữ tỷ lệ, không crop để luôn thấy
  * trọn phòng và cửa sổ). Khi kính bị trúng, đổi toàn bộ ảnh nền sang ảnh phòng ghép sẵn kế tiếp.
- * Cảnh, hoa và nhân vật lấy từ ảnh bên ngoài. Hạt sáng trang trí được vẽ trực tiếp bằng ShapeRenderer.
+ * Cảnh, hoa và nhân vật lấy từ ảnh bên ngoài. Bụi xám ngà dùng texture mềm của IntroVisuals.
  *
  * Điều phối của màn hình mỗi khung hình: audio.update(delta), flow.update(delta), labScene.update(delta);
  * rồi xóa đen, batch.begin(), renderBackground(...), các lớp ảnh khác, renderNarration(...), batch.end().
- * Texture thuộc về AssetCatalog; dispose() giải phóng renderer và shader của cảnh.
+ * Texture thuộc về AssetCatalog/IntroVisuals; dispose() giải phóng shader nền của cảnh.
  */
 public final class LabScene implements Disposable {
 
@@ -34,8 +30,8 @@ public final class LabScene implements Disposable {
     public static final float REVEAL_FADE_SECONDS = 4f;
     /** Thời gian hiển thị lời dẫn mở đầu (giây). */
     public static final float NARRATION_DURATION_SECONDS = 6f;
-    /** Giữ nguyên độ sáng nền khi camera vào cận hoa. */
-    public static final float CLOSEUP_BACKGROUND_BRIGHTNESS = 1f;
+    /** Nền ngoài vùng hoa tối hơn khi camera vào cận. */
+    public static final float CLOSEUP_BACKGROUND_BRIGHTNESS = 0.70f;
     /** Bán kính tính theo canvas hoa, nhân với scale của nhóm khi đưa vào world space. */
     public static final float CLOSEUP_LIGHT_INNER_RADIUS = 300f;
     public static final float CLOSEUP_LIGHT_OUTER_RADIUS = 540f;
@@ -44,18 +40,14 @@ public final class LabScene implements Disposable {
     private final DialogueRenderer dialogue;
     private final AudioController audio;
     private final GameFlowController flow;
+    private final IntroVisuals visuals;
     private final Sprite[] roomSprites;
     private final Sprite flowerCloseupSprite;
-    private final ShapeRenderer roomParticleRenderer;
-    private final ShaderProgram roomParticleShader;
     private final float[] particleX = new float[GameConfig.ROOM_PARTICLE_COUNT];
     private final float[] particleY = new float[GameConfig.ROOM_PARTICLE_COUNT];
     private final float[] particleRadius = new float[GameConfig.ROOM_PARTICLE_COUNT];
     private final float[] particleSpeeds = new float[GameConfig.ROOM_PARTICLE_COUNT];
     private final float[] particlePhases = new float[GameConfig.ROOM_PARTICLE_COUNT];
-    private final float[] particleHues = new float[GameConfig.ROOM_PARTICLE_COUNT];
-    private final float[] particleSaturations = new float[GameConfig.ROOM_PARTICLE_COUNT];
-    private final Color particleColor = new Color();
     private final ShaderProgram focusShader;
     private int windowDamageStage;
     private float closeupFocus;
@@ -68,16 +60,15 @@ public final class LabScene implements Disposable {
     private boolean narrationFinished;
 
     public LabScene(AssetCatalog assets, DialogueRenderer dialogue,
-                    AudioController audio, GameFlowController flow) {
-        if (assets == null || dialogue == null || audio == null || flow == null) {
+                    AudioController audio, GameFlowController flow, IntroVisuals visuals) {
+        if (assets == null || dialogue == null || audio == null || flow == null || visuals == null) {
             throw new IllegalArgumentException("LabScene: các tham số không được null.");
         }
         this.dialogue = dialogue;
         this.audio = audio;
         this.flow = flow;
+        this.visuals = visuals;
 
-        roomParticleShader = createRoomParticleShader();
-        roomParticleRenderer = new ShapeRenderer(5000, roomParticleShader);
         roomSprites = new Sprite[GameConfig.ROOM_OVERVIEW_DAMAGE_IMAGES.size() + 1];
         roomSprites[0] = new Sprite(assets.getTexture(GameConfig.ROOM_OVERVIEW_IMAGE));
         fitIntoRoomFrame(roomSprites[0]);
@@ -107,8 +98,6 @@ public final class LabScene implements Disposable {
             particleSpeeds[i] = MathUtils.lerp(GameConfig.ROOM_PARTICLE_MIN_SPEED,
                     GameConfig.ROOM_PARTICLE_MAX_SPEED, random.nextFloat());
             particlePhases[i] = random.nextFloat() * MathUtils.PI2;
-            particleHues[i] = random.nextFloat() * 360f;
-            particleSaturations[i] = MathUtils.lerp(0.72f, 1f, random.nextFloat());
         }
     }
 
@@ -127,51 +116,23 @@ public final class LabScene implements Disposable {
         }
     }
 
-    /** Vẽ hạt màu trực tiếp sau nền và trước hoa/nhân vật/chữ. */
-    public void renderRoomParticles(Viewport viewport) {
+    /** Bụi chỉ có một màu xám ngà; độ mờ và kích thước thay đổi nhẹ theo từng hạt. */
+    public void renderRoomParticles(SpriteBatch batch) {
         requireActive();
-        if (viewport == null) {
-            throw new IllegalArgumentException("LabScene: viewport hạt sáng không được null.");
-        }
         if (!started || !isRoomVisible(flow)) return;
 
         Sprite room = roomSprites[0];
         float reveal = revealAlpha(flow);
-        boolean blendingWasEnabled = Gdx.gl.glIsEnabled(GL20.GL_BLEND);
-        Gdx.gl.glEnable(GL20.GL_BLEND);
-        roomParticleRenderer.setProjectionMatrix(viewport.getCamera().combined);
-        try {
-            roomParticleRenderer.begin(ShapeRenderer.ShapeType.Filled);
-            // ShapeRenderer gửi hình khi flush; cần bind trước khi đặt uniform của hạt đầu.
-            roomParticleShader.bind();
-            for (int i = 0; i < particleX.length; i++) {
-                float edgeDistance = Math.min(Math.min(particleX[i] - room.getX(),
-                                particleY[i] - room.getY()),
-                        Math.min(room.getX() + room.getWidth() - particleX[i],
-                                room.getY() + room.getHeight() - particleY[i]));
-                float edgeAlpha = MathUtils.clamp(edgeDistance / GameConfig.ROOM_PARTICLE_EDGE_FADE,
-                        0f, 1f) * reveal;
-                float pulse = 0.5f + 0.5f * MathUtils.sin(particlePhases[i]);
-                float radius = particleRadius[i];
-                float hue = (particleHues[i] + MathUtils.sin(particlePhases[i] * 0.25f)
-                        * GameConfig.ROOM_PARTICLE_HUE_SHIFT_DEGREES + 360f) % 360f;
-                float alpha = MathUtils.lerp(GameConfig.ROOM_PARTICLE_MIN_ALPHA,
-                        GameConfig.ROOM_PARTICLE_MAX_ALPHA, pulse) * edgeAlpha;
-                particleColor.fromHsv(hue, particleSaturations[i], 1f);
-                float x = particleX[i];
-                float y = particleY[i];
-
-                roomParticleShader.setUniformf("u_particleCenter", x, y);
-                roomParticleShader.setUniformf("u_particleRadius", radius);
-                roomParticleRenderer.setColor(particleColor.r, particleColor.g, particleColor.b, alpha);
-                roomParticleRenderer.circle(x, y, radius * 2.8f, 28);
-                // Các uniform tâm/bán kính áp dụng cho cả lượt vẽ đang đệm, nên gửi hạt này trước
-                // khi cập nhật uniform cho hạt kế tiếp.
-                roomParticleRenderer.flush();
-            }
-        } finally {
-            roomParticleRenderer.end();
-            if (!blendingWasEnabled) Gdx.gl.glDisable(GL20.GL_BLEND);
+        for (int i = 0; i < particleX.length; i++) {
+            float edgeDistance = Math.min(Math.min(particleX[i] - room.getX(), particleY[i] - room.getY()),
+                Math.min(room.getX() + room.getWidth() - particleX[i], room.getY() + room.getHeight() - particleY[i]));
+            float edgeAlpha = MathUtils.clamp(edgeDistance / GameConfig.ROOM_PARTICLE_EDGE_FADE, 0f, 1f) * reveal;
+            float pulse = 0.5f + 0.5f * MathUtils.sin(particlePhases[i]);
+            float radius = particleRadius[i];
+            float alpha = MathUtils.lerp(GameConfig.ROOM_PARTICLE_MIN_ALPHA,
+                GameConfig.ROOM_PARTICLE_MAX_ALPHA, pulse) * edgeAlpha;
+            visuals.drawSoftLight(batch, particleX[i], particleY[i], radius * 5f, radius * 5f,
+                0.78f, 0.75f, 0.68f, alpha);
         }
     }
 
@@ -329,8 +290,12 @@ public final class LabScene implements Disposable {
             focusShader.setUniformf("u_focusCenter", focusX, focusY);
             focusShader.setUniformf("u_focusRadii", CLOSEUP_LIGHT_INNER_RADIUS * focusScale,
                     CLOSEUP_LIGHT_OUTER_RADIUS * focusScale);
-            focusShader.setUniformf("u_dimAmount", (1f - CLOSEUP_BACKGROUND_BRIGHTNESS) * closeupFocus);
+            focusShader.setUniformf("u_dimAmount", MathUtils.lerp(0.14f,
+                1f - CLOSEUP_BACKGROUND_BRIGHTNESS, closeupFocus));
             focusShader.setUniformf("u_brightness", GameConfig.ROOM_BACKGROUND_BRIGHTNESS);
+            focusShader.setUniformf("u_windowCenter", GameConfig.WINDOW_CENTER_X, GameConfig.WINDOW_CENTER_Y);
+            focusShader.setUniformf("u_windowSize", GameConfig.WINDOW_WIDTH, GameConfig.WINDOW_HEIGHT);
+            focusShader.setUniformf("u_roomHeight", GameConfig.WORLD_HEIGHT);
             Sprite roomSprite = roomSprites[windowDamageStage];
             roomSprite.setColor(1f, 1f, 1f, reveal);
             roomSprite.draw(batch);
@@ -368,42 +333,7 @@ public final class LabScene implements Disposable {
             return;
         }
         disposed = true;
-        roomParticleRenderer.dispose();
-        roomParticleShader.dispose();
         focusShader.dispose();
-    }
-
-    /** Một quầng chuyển sắc liền mạch cho mỗi chấm, không xếp các vòng tròn đồng tâm. */
-    private static ShaderProgram createRoomParticleShader() {
-        String vertex =
-                "attribute vec4 a_position;\n"
-                + "attribute vec4 a_color;\n"
-                + "uniform mat4 u_projModelView;\n"
-                + "varying vec4 v_color;\n"
-                + "varying vec2 v_worldPosition;\n"
-                + "void main() {\n"
-                + "    v_color = a_color;\n"
-                + "    v_worldPosition = a_position.xy;\n"
-                + "    gl_Position = u_projModelView * a_position;\n"
-                + "}\n";
-        String fragment =
-                "#ifdef GL_ES\nprecision mediump float;\n#endif\n"
-                + "varying vec4 v_color;\n"
-                + "varying vec2 v_worldPosition;\n"
-                + "uniform vec2 u_particleCenter;\n"
-                + "uniform float u_particleRadius;\n"
-                + "void main() {\n"
-                + "    float distanceFromCenter = length(v_worldPosition - u_particleCenter) / u_particleRadius;\n"
-                + "    float glow = exp(-1.5 * distanceFromCenter * distanceFromCenter);\n"
-                + "    gl_FragColor = vec4(v_color.rgb, v_color.a * glow);\n"
-                + "}\n";
-        ShaderProgram shader = new ShaderProgram(vertex, fragment);
-        if (!shader.isCompiled()) {
-            String log = shader.getLog();
-            shader.dispose();
-            throw new IllegalStateException("LabScene: không tạo được shader hạt sáng: " + log);
-        }
-        return shader;
     }
 
     private static ShaderProgram createFocusShader() {
@@ -432,11 +362,21 @@ public final class LabScene implements Disposable {
                 + "uniform vec2 u_focusRadii;\n"
                 + "uniform float u_dimAmount;\n"
                 + "uniform float u_brightness;\n"
+                + "uniform vec2 u_windowCenter;\n"
+                + "uniform vec2 u_windowSize;\n"
+                + "uniform float u_roomHeight;\n"
                 + "void main() {\n"
                 + "    vec4 color = texture2D(u_texture, v_texCoords) * v_color;\n"
                 + "    float distanceToFlower = length(v_worldPosition - u_focusCenter);\n"
                 + "    float outside = smoothstep(u_focusRadii.x, u_focusRadii.y, distanceToFlower);\n"
-                + "    color.rgb *= u_brightness * (1.0 - u_dimAmount * outside);\n"
+                + "    float dimmed = u_brightness * (1.0 - u_dimAmount * outside);\n"
+                + "    float highlights = smoothstep(0.18, 0.78, max(color.r, max(color.g, color.b)));\n"
+                + "    vec2 windowDelta = (v_worldPosition - u_windowCenter) / u_windowSize;\n"
+                + "    float windowLight = exp(-dot(windowDelta, windowDelta) * 2.0);\n"
+                + "    float preserveLight = max(highlights * 0.85, windowLight * 0.95);\n"
+                + "    color.rgb *= mix(dimmed, 1.0, preserveLight);\n"
+                + "    float garden = 1.0 - smoothstep(u_roomHeight * 0.65, u_roomHeight * 0.88, v_worldPosition.y);\n"
+                + "    color.rgb *= 1.0 - 0.20 * garden * outside * (1.0 - windowLight);\n"
                 + "    gl_FragColor = color;\n"
                 + "}\n";
         ShaderProgram shader = new ShaderProgram(vertex, fragment);

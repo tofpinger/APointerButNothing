@@ -18,6 +18,7 @@ public final class GameMenu extends InputAdapter implements Disposable {
     private final Chapter chapter;
     private final Runnable restart;
     private final MenuView view;
+    private final SettingsMenu settings;
     private final Runnable pauseAudio, resumeAudio;
     private InputMultiplexer gameplayInput;
     private Music music;
@@ -44,6 +45,7 @@ public final class GameMenu extends InputAdapter implements Disposable {
         this.chapter = chapter;
         this.restart = restart;
         view = new MenuView(game);
+        settings = new SettingsMenu(game, view);
     }
 
     // Gắn vào Screen sau khi nhạc và input gameplay đã được tạo.
@@ -83,6 +85,7 @@ public final class GameMenu extends InputAdapter implements Disposable {
         countdownRequested = false;
         countdownRemaining = 0f;
         if (music != null) music.stop();
+        pauseAudio.run();
         requested = true;
         active = false;
         Gdx.input.setInputProcessor(view);
@@ -115,6 +118,7 @@ public final class GameMenu extends InputAdapter implements Disposable {
         countdownRemaining = 0f;
         musicWasPlaying = music != null && music.isPlaying();
         if (musicWasPlaying) music.pause();
+        pauseAudio.run();
         releaseSnapshot();
         Gdx.input.setInputProcessor(this);
     }
@@ -183,17 +187,18 @@ public final class GameMenu extends InputAdapter implements Disposable {
         String subtitle = chapter.title + (failureDetail.isEmpty() ? "" : "\n" + failureDetail);
         view.show("Chưa phải kết thúc", subtitle, false, null,
             new MenuItem("Thử lại", restart),
-            new MenuItem("Về menu chính", game::openMainMenu));
+            new MenuItem("Về màn hình chính", game::openMainMenu));
         // Người chơi thường vẫn giữ phím bắn lúc chết; chờ thả rồi mới nhận thao tác chọn.
         view.waitForRelease();
     }
 
     private void showMain() {
         view.show("Tạm dừng", chapter.title, false, this::continueGame,
-            new MenuItem("Tiếp tục", this::continueGame),
-            new MenuItem("Chơi lại màn", this::confirmRestart),
-            new MenuItem("Điều khiển", this::showControls),
-            new MenuItem("Về menu chính", this::confirmLeave));
+            new MenuItem("Tiếp tục chơi", this::continueGame),
+            new MenuItem("Chơi lại", this::confirmRestart),
+            new MenuItem("Hướng dẫn điều khiển", this::showControls),
+            new MenuItem("Cài đặt", () -> settings.show(this::showMain, false)),
+            new MenuItem("Về màn hình chính", this::confirmLeave));
     }
 
     private void continueGame() {
@@ -208,21 +213,21 @@ public final class GameMenu extends InputAdapter implements Disposable {
     }
 
     private void showControls() {
-        view.show("Điều khiển", chapter.controls, false, this::showMain,
+        view.show("Hướng dẫn điều khiển", chapter.controls, false, this::showMain,
             new MenuItem("Quay lại", this::showMain));
     }
 
     private void confirmRestart() {
-        view.show("Chơi lại màn?", "", false, this::showMain,
+        view.show("Chơi lại chương này?", "", false, this::showMain,
             new MenuItem("Quay lại", this::showMain),
             new MenuItem("Chơi lại", restart));
     }
 
     private void confirmLeave() {
-        view.show("Về menu chính?", "",
+        view.show("Về màn hình chính?", "",
             false, this::showMain,
-            new MenuItem("Ở lại", this::showMain),
-            new MenuItem("Về menu", game::openMainMenu));
+            new MenuItem("Quay lại", this::showMain),
+            new MenuItem("Về màn hình chính", game::openMainMenu));
     }
 
     public void resize(int width, int height) {

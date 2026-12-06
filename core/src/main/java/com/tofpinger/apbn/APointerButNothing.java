@@ -1,6 +1,7 @@
 package com.tofpinger.apbn;
 
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
@@ -12,6 +13,10 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
 import com.tofpinger.apbn.dancingline.DancingLineScreen;
+import com.tofpinger.apbn.audio.GameAudio;
+import com.tofpinger.apbn.audio.MusicTrack;
+import com.tofpinger.apbn.settings.GameSettings;
+import com.tofpinger.apbn.ending.CreditsScreen;
 import com.tofpinger.apbn.intro.IntroScreen;
 import com.tofpinger.apbn.interlude.HorizonInterludeScreen;
 import com.tofpinger.apbn.ending.EpilogueScreen;
@@ -29,6 +34,8 @@ public class APointerButNothing extends Game {
     public AssetManager assets;
     public BitmapFont font;
     public GameProgress progress;
+    public GameAudio audio;
+    public GameSettings settings;
     private Chapter activeChapter;
     private boolean chapterCompleted;
 
@@ -36,10 +43,13 @@ public class APointerButNothing extends Game {
     public void create() {
         batch = new SpriteBatch();
         assets = new AssetManager();
+        audio = new GameAudio(Gdx.app.getPreferences("apbn-audio"));
+        settings = new GameSettings(Gdx.app.getPreferences("apbn-settings"));
+        settings.applyStartupDisplay();
 
         queueAssets();
         font = assets.get("caviar_24.ttf", BitmapFont.class);
-        progress = new GameProgress();
+        progress = new GameProgress(settings);
 
 //        DLLevelConverter.convertOldLevelToTiled("levels/sunnyrain.json", "levels/sunnyrain_tiled.json");
 
@@ -91,10 +101,13 @@ public class APointerButNothing extends Game {
 
     public void safeSetScreen(final Screen newScreen) {
         Screen oldScreen = this.getScreen();
-        this.setScreen(newScreen);
         if (oldScreen != null) {
+            // Dừng/giải phóng cảnh cũ trước show(): hai cảnh có thể dùng cùng Music từ AssetManager.
+            // Nếu dispose sau show(), chơi lại cùng chương sẽ dừng luôn nhạc vừa bắt đầu.
+            this.setScreen(null);
             oldScreen.dispose();
         }
+        this.setScreen(newScreen);
     }
 
     // Điều hướng tập trung: menu chỉ chọn phần, asset gameplay vẫn do từng Screen nạp.
@@ -119,12 +132,22 @@ public class APointerButNothing extends Game {
         chapterCompleted = false;
     }
 
+    public void openCredits(MusicTrack music) {
+        activeChapter = null;
+        chapterCompleted = false;
+        safeSetScreen(new CreditsScreen(this, music));
+    }
+
     // Screen gọi cuối render, sau hoạt cảnh thắng, để không dispose tài nguyên giữa lúc đang vẽ.
     public void completeChapter(Chapter chapter) {
+        completeChapter(chapter, null);
+    }
+
+    public void completeChapter(Chapter chapter, MusicTrack endingMusic) {
         if (chapter != activeChapter || chapterCompleted) return;
         chapterCompleted = true;
         Chapter next = progress.complete(chapter);
         if (next != null) openChapter(next);
-        else openMainMenu();
+        else openCredits(endingMusic);
     }
 }

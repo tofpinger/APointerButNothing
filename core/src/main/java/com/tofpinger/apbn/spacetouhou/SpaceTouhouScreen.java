@@ -28,6 +28,8 @@ import com.badlogic.gdx.utils.Pool;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.tofpinger.apbn.APointerButNothing;
+import com.tofpinger.apbn.audio.GameAudio.Clip;
+import com.tofpinger.apbn.audio.RhythmMusic;
 import com.tofpinger.apbn.progress.Chapter;
 import com.tofpinger.apbn.ui.GameMenu;
 import com.tofpinger.apbn.ui.MenuView;
@@ -78,7 +80,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
 
     private GameState state;
     private Music bgm;
-    private boolean musicFinished;
+    private RhythmMusic rhythmMusic;
     private float stageTime;
     private int score;
     private int hitCombo;
@@ -172,7 +174,8 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         };
 
         chart = new STChart(enemyPool, activeEnemies, bulletPool, activeBullets, lasers, pickups);
-        gameMenu = new GameMenu(game, Chapter.SPACE_TOUHOU, this::restartLevel);
+        gameMenu = new GameMenu(game, Chapter.SPACE_TOUHOU, this::restartLevel,
+                () -> rhythmMusic.pause(), () -> rhythmMusic.resume());
     }
 
     @Override
@@ -201,7 +204,6 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         failureDelay = 0f;
         playerShootTimer = 0f;
         state = GameState.RUNNING;
-        musicFinished = false;
         stageTime = STChart.phaseStartTime(testStartPhase);
         background.reset(stageTime);
         controlsPanel.setVisible(stageTime < INTRO_END);
@@ -226,26 +228,23 @@ public class SpaceTouhouScreen extends ScreenAdapter {
 
         // Phát nhạc và nhảy đến mốc thử nếu có.
         bgm = game.assets.get("audio/melodiniq_riel.mp3", Music.class);
-        bgm.stop();
-        bgm.setLooping(false);
-        // Audio completion advances the closing animation; it never awards a win itself.
-        bgm.setOnCompletionListener(music -> musicFinished = true);
-        // Open the audio source before seeking; mute its initial buffer during the jump.
-        bgm.setVolume(stageTime > 0f ? 0f : 0.7f);
-        bgm.play();
-        if (stageTime > 0f) {
-            bgm.setPosition(stageTime);
-            bgm.setVolume(0.7f);
-        }
+        if (rhythmMusic != null) rhythmMusic.dispose();
+        rhythmMusic = new RhythmMusic(bgm, game.audio, game.settings, Clip.TOUHOU);
+        rhythmMusic.play(stageTime);
 
-        gameMenu.attach(hudStage, bgm);
+        gameMenu.attach(hudStage, null);
     }
 
     @Override
     public void render(float delta) {
         if (gameMenu.renderIfOpen(delta)) return;
         delta = gameMenu.gameplayDelta(delta);
+        float outroVolume = 1f - MathUtils.clamp((stageTime - (STTransitions.TRACK_DURATION - 1.5f)) / 1.5f, 0f, 1f);
+        rhythmMusic.setLevel(outroVolume);
         delta = Math.min(delta, 1f / 30f);
+        if (state == GameState.RUNNING || state == GameState.ENDING) {
+            stageTime = Math.min(STTransitions.TRACK_DURATION, Math.max(stageTime, rhythmMusic.update(delta)));
+        }
         if (state == GameState.RUNNING) updateGameplay(delta);
         else if (state == GameState.ENDING) updateEnding(delta);
         else if (state == GameState.GAME_OVER) background.update(delta, stageTime, 0f);
@@ -268,6 +267,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     @Override
     public void hide() {
         gameMenu.hide();
+        if (rhythmMusic != null) rhythmMusic.stop();
     }
 
     @Override
@@ -282,10 +282,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     @Override
     public void dispose() {
         gameMenu.dispose();
-        if (bgm != null) {
-            bgm.stop();
-            bgm.setOnCompletionListener(null);
-        }
+        if (rhythmMusic != null) rhythmMusic.dispose();
         hudPixel.dispose();
         background.dispose();
         deathShader.dispose();
@@ -393,7 +390,6 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     }
 
     private void updateGameplay(float delta) {
-        updateMusicClock();
         updateHitCombo(delta);
 
         // background update
@@ -420,11 +416,6 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         if (state == GameState.RUNNING && transitions.beginEnding(stageTime, score, bossDefeated, player)) beginEnding();
     }
 
-    private void updateMusicClock() {
-        stageTime = musicFinished ? STTransitions.TRACK_DURATION
-            : Math.min(STTransitions.TRACK_DURATION, Math.max(stageTime, bgm.getPosition()));
-    }
-
     private void handlePlayerShooting(float delta) {
         playerShootTimer += delta;
 
@@ -435,7 +426,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
             STBullet.spawn5Bullets(bulletPool, activeBullets, player.pos.x, player.pos.y + player.height/2f,
                                     PLAYER_BULLET_SIZE, PLAYER_BULLET_SIZE,
                                     PLAYER_SHOOT_SPEED, true);
-            playerShootSFX.play(0.12f, 1f, 0f);
+            playerShootSFX.play(game.audio.volume(Clip.PLAYER_SHOT), 1f, 0f);
         }
     }
 
@@ -520,7 +511,6 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     }
 
     private void updateEnding(float delta) {
-        updateMusicClock();
         transitions.updateEnding(stageTime, player);
         background.updateStars(delta);
         // Đạn giữ nguyên vận tốc và tự về pool khi ra ngoài màn hình; đoạn kết không kiểm tra va chạm.
@@ -588,7 +578,8 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     // Cộng điểm mỗi hit, thưởng hạ tàu và duy trì hoặc đặt lại hệ số combo.
 
     public void addScore(int amount) {
-        this.score = Math.min(this.score + amount, 9999999);
+        this.score += amount;
+        // 7 là số chữ số tối thiểu; điểm lớn hơn tự mở rộng, không thêm số 0 ở đầu sớm.
         scoreLabel.setText(String.format("ĐIỂM: %07d", score));
     }
 

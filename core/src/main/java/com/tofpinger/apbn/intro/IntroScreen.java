@@ -5,8 +5,11 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.GdxRuntimeException;
@@ -30,8 +33,10 @@ public class IntroScreen extends ScreenAdapter {
     private static final float ACCESS_DENIED_SHAKE_AMPLITUDE_X = 6f;
     private static final float ACCESS_DENIED_SHAKE_AMPLITUDE_Y = 4f;
     private static final float ACCESS_DENIED_SHAKE_FADE_SECONDS = 0.5f;
-    /** Giữ màn trắng cuối cảnh trước khi sang màn chơi (0 = chuyển ngay khung hình END đầu tiên). */
-    public static final float END_HOLD_SECONDS = 0.5f;
+    private static final String ACCESS_DENIED_IMAGE = "textures/story/warning/warning1.png";
+    private static final String INTRO_MUSIC_AUDIO = "audio/story/intro.ogg";
+    /** Sương phủ trắng trong WindowEscapePuzzle trước khi bàn giao sang màn chơi. */
+    public static final float END_HOLD_SECONDS = 0f;
 
     public final APointerButNothing game;
     private final FitViewport viewport;
@@ -40,6 +45,7 @@ public class IntroScreen extends ScreenAdapter {
     private GameMenu gameMenu;
     private SpriteBatch batch;
     private AudioController audio;
+    private Music introMusic;
     private GameFlowController flow;
     private LabScene lab;
     private PoyntingCursor poynting;
@@ -65,8 +71,16 @@ public class IntroScreen extends ScreenAdapter {
         try {
             batch = game.batch;
             queueAssets();
-            dialogue = new DialogueRenderer(assets);
+            Texture accessDeniedImage = game.assets.get(ACCESS_DENIED_IMAGE, Texture.class);
+            accessDeniedImage.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+            dialogue = new DialogueRenderer(assets, accessDeniedImage);
             audio = new AudioController(assets);
+            FileHandle musicFile = Gdx.files.internal(INTRO_MUSIC_AUDIO);
+            if (musicFile.exists()) {
+                introMusic = Gdx.audio.newMusic(musicFile);
+                introMusic.setLooping(true);
+                introMusic.setVolume(0.4f);
+            }
             gameMenu = new GameMenu(game, Chapter.ROOM, () -> game.openChapter(Chapter.ROOM),
                     audio::pause, audio::resume);
             flow = new GameFlowController();
@@ -93,7 +107,8 @@ public class IntroScreen extends ScreenAdapter {
             return;
         }
         started = true;
-        gameMenu.attach(new InputAdapter(), null);
+        gameMenu.attach(new InputAdapter(), introMusic);
+        if (introMusic != null) introMusic.play();
         lab.start(); // bật tiếng quạt và bắt đầu toàn cảnh phòng
     }
 
@@ -145,6 +160,10 @@ public class IntroScreen extends ScreenAdapter {
         }
         disposed = true;
         if (gameMenu != null) gameMenu.dispose();
+        if (introMusic != null) {
+            introMusic.dispose();
+            introMusic = null;
+        }
         if (audio != null) {
             audio.dispose();
             audio = null;
@@ -152,6 +171,10 @@ public class IntroScreen extends ScreenAdapter {
         if (lab != null) {
             lab.dispose();
             lab = null;
+        }
+        if (windowPuzzle != null) {
+            windowPuzzle.dispose();
+            windowPuzzle = null;
         }
         if (flower != null) {
             flower.dispose();
@@ -169,6 +192,9 @@ public class IntroScreen extends ScreenAdapter {
 
     public void queueAssets() {
         MenuView.queueAssets(game);
+        if (!game.assets.isLoaded(ACCESS_DENIED_IMAGE)) {
+            game.assets.load(ACCESS_DENIED_IMAGE, Texture.class);
+        }
         assets = new AssetCatalog(game.assets);
         assets.load();
     }

@@ -32,7 +32,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         WAITING, SYSTEM, FOREST_AND_SEA, FOREST_QUESTION, NEVER_ESCAPED,
         SILENCE, TURN, STILL_GOING, STILL_WENT, STILL_CONTINUE, REVEAL_EDGE
     }
-    private enum PeelPhase { DOUBT, DOUBT_RETURN, TREMBLE, CRACK_GROW, SUCTION, FLASH }
+    private enum PeelPhase { DOUBT, DOUBT_RETURN, TREMBLE, CRACK_GROW, SUCTION, FOG_WHITEOUT }
 
     private static final float WORLD_WIDTH = 1920f;
     private static final float WORLD_HEIGHT = 1080f;
@@ -43,7 +43,9 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private static final String CRACK_FRAME_DIRECTORY = "textures/story/interlude/sea_edge_crack_frames/frame_";
     private static final int CRACK_FRAME_COUNT = 12;
     private static final String WATER_GLIMMER_IMAGE = "textures/story/interlude/water_glimmer.png";
+    private static final String SYSTEM_WARNING_IMAGE = "textures/story/warning/warning2.png";
     private static final String SEA_WAVES_AUDIO = "audio/story/sea_waves.wav";
+    private static final String BEACH_MUSIC_AUDIO = "audio/story/beach.ogg";
     private static final String FONT_FILE = "fonts/caviar_dreams_vi.ttf";
     private static final float SEA_HORIZON_Y = 460f;
     private static final float SEA_BOUNDARY_Y = 530f;
@@ -58,9 +60,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private static final float TREMBLE_SECONDS = 3f;
     private static final float CRACK_GROW_SECONDS = 2f;
     private static final float SUCTION_SECONDS = 1.1f;
-    private static final float FLASH_SECONDS = 0.7f;
-    private static final int FLASH_TEXTURE_SIZE = 128;
-    private static final float FLASH_MAX_RADIUS = 1900f;
+    private static final float FOG_WHITEOUT_SECONDS = 6.5f;
     private static final float SHAKE_MAX = 34f;
     private static final float SHAKE_OVERSCAN = 44f;
     private static final float RIFT_X_RATIO = 0.5f;
@@ -72,9 +72,6 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private static final float FOG_FADE_SECONDS = 12f;
     private static final int WATER_WAVE_COLUMNS = 24;
     private static final int WATER_WAVE_ROWS = 16;
-    private static final String CRACK_SYSTEM_LINE =
-            "SYSTEM: RENDER BOUNDARY REACHED\n"
-                    + "Object: Pointer     Position: Out of Bounds     Access denied.";
     private static final String CRACK_FOREST_LINE =
             "Poynting: Rừng cây... rồi biển cả...";
     private static final String CRACK_FOREST_QUESTION_LINE =
@@ -187,9 +184,10 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private Texture seaTexture;
     private Texture[] crackFrames;
     private Texture glimmerTexture;
+    private Texture systemWarningTexture;
     private Texture fogTexture;
+    private Texture closingFogTexture;
     private Texture crackFillTexture;
-    private Texture flashTexture;
     private TextureRegion skyRegion;
     private TextureRegion cloudRegion;
     private TextureRegion lightRegion;
@@ -203,6 +201,8 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private BitmapFont font;
     private DialogueRenderer dialogue;
     private Music seaWaves;
+    private Music beachMusic;
+    private boolean seaWavesWasPlaying;
     private State state;
     private boolean draggingPoynting;
     private boolean disposed;
@@ -242,6 +242,8 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         try {
             batch = game.batch;
             queueAssets();
+            systemWarningTexture = game.assets.get(SYSTEM_WARNING_IMAGE, Texture.class);
+            systemWarningTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             poyntingTexture = game.assets.get(POYNTING_IMAGE, Texture.class);
             poyntingTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             poynting = new Sprite(poyntingTexture);
@@ -282,6 +284,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             glimmerTexture = game.assets.get(WATER_GLIMMER_IMAGE, Texture.class);
             glimmerTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             fogTexture = createWhiteFogTexture();
+            closingFogTexture = createClosingFogTexture();
             Pixmap crackFill = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
             try {
                 crackFill.setColor(Color.WHITE);
@@ -290,30 +293,15 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             } finally {
                 crackFill.dispose();
             }
-            Pixmap flashPixmap = new Pixmap(FLASH_TEXTURE_SIZE, FLASH_TEXTURE_SIZE,
-                    Pixmap.Format.RGBA8888);
-            try {
-                flashPixmap.setBlending(Pixmap.Blending.None);
-                float half = FLASH_TEXTURE_SIZE * 0.5f;
-                for (int y = 0; y < FLASH_TEXTURE_SIZE; y++) {
-                    for (int x = 0; x < FLASH_TEXTURE_SIZE; x++) {
-                        float dx = (x + 0.5f - half) / half;
-                        float dy = (y + 0.5f - half) / half;
-                        float distance = (float) Math.sqrt(dx * dx + dy * dy);
-                        float alpha = MathUtils.clamp((1f - distance) / 0.25f, 0f, 1f);
-                        flashPixmap.drawPixel(x, y, 0xFFFFFF00 | Math.round(alpha * 255f));
-                    }
-                }
-                flashTexture = new Texture(flashPixmap);
-                flashTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-            } finally {
-                flashPixmap.dispose();
-            }
             seaWaves = game.assets.get(SEA_WAVES_AUDIO, Music.class);
             seaWaves.setLooping(true);
             seaWaves.setVolume(0.22f);
+            beachMusic = Gdx.audio.newMusic(Gdx.files.internal(BEACH_MUSIC_AUDIO));
+            beachMusic.setLooping(true);
+            beachMusic.setVolume(0.4f);
             dialogue = new DialogueRenderer(font);
-            gameMenu = new GameMenu(game, Chapter.HORIZON, () -> game.openChapter(Chapter.HORIZON));
+            gameMenu = new GameMenu(game, Chapter.HORIZON, () -> game.openChapter(Chapter.HORIZON),
+                    this::pauseSeaWaves, this::resumeSeaWaves);
             for (int i = 0; i < hoverAge.length; i++) hoverAge[i] = 10f;
             resetCycle();
         } catch (RuntimeException e) {
@@ -326,7 +314,8 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     @Override
     public void show() {
         shown = true;
-        gameMenu.attach(input, seaWaves);
+        gameMenu.attach(input, beachMusic);
+        beachMusic.play();
         if (state == State.SEA_EDGE || state == State.PEEL_SKY) seaWaves.play();
     }
 
@@ -355,9 +344,22 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
 
     @Override
     public void hide() {
+        boolean wasShown = shown;
         shown = false;
         if (gameMenu != null) gameMenu.hide();
+        if (wasShown && seaWaves != null) seaWaves.stop();
+        seaWavesWasPlaying = false;
         draggingPoynting = false;
+    }
+
+    private void pauseSeaWaves() {
+        seaWavesWasPlaying = seaWaves != null && seaWaves.isPlaying();
+        if (seaWavesWasPlaying) seaWaves.pause();
+    }
+
+    private void resumeSeaWaves() {
+        if (seaWavesWasPlaying && seaWaves != null) seaWaves.play();
+        seaWavesWasPlaying = false;
     }
 
     @Override
@@ -366,16 +368,18 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         hide();
         disposed = true;
         if (gameMenu != null) gameMenu.dispose();
+        if (beachMusic != null) beachMusic.dispose();
         if (dialogue != null) dialogue.dispose();
         if (font != null) font.dispose();
         if (fogTexture != null) fogTexture.dispose();
+        if (closingFogTexture != null) closingFogTexture.dispose();
         if (crackFillTexture != null) crackFillTexture.dispose();
-        if (flashTexture != null) flashTexture.dispose();
     }
 
     public void queueAssets() {
         MenuView.queueAssets(game);
-        for (String path : new String[]{POYNTING_IMAGE, SEA_IMAGE, WATER_GLIMMER_IMAGE}) {
+        for (String path : new String[]{POYNTING_IMAGE, SEA_IMAGE, WATER_GLIMMER_IMAGE,
+                SYSTEM_WARNING_IMAGE}) {
             if (!game.assets.isLoaded(path)) game.assets.load(path, Texture.class);
         }
         for (int i = 0; i < CRACK_FRAME_COUNT; i++) {
@@ -530,6 +534,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
 
     private boolean handleDialogueClick() {
         if (state == State.SEA_EDGE) {
+            if (!isOpeningFogGone()) return true;
             if (seaLineIndex >= SEA_LINES.length || seaLineIndex == SEA_INTERACTION_LINE_INDEX
                     && (seaBoundaryAttempts < 2 || seaBouncing || boundaryRevealRemaining > 0f)) {
                 return false;
@@ -645,10 +650,14 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         }
         boundaryRevealRemaining = Math.max(0f, boundaryRevealRemaining - delta);
 
+        float visibleDelta = MathUtils.clamp(
+                stateSeconds[State.SEA_EDGE.ordinal()] - FOG_FADE_SECONDS, 0f, delta);
+        if (visibleDelta <= 0f) return;
+
         if (seaLineIndex == SEA_INTERACTION_LINE_INDEX && (seaBoundaryAttempts < 2 || seaBouncing
                 || boundaryRevealRemaining > 0f)) return;
         if (seaLineIndex >= SEA_LINES.length) return;
-        seaLineTime += delta;
+        seaLineTime += visibleDelta;
         if (seaLineTime < SEA_LINE_SECONDS[seaLineIndex]) return;
         if (!dialogue.canAutoAdvance(SEA_LINE_KEYS[seaLineIndex])) return;
         advanceSeaLine();
@@ -687,7 +696,9 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         }
         if (crackPhaseTime < crackPhaseDuration(crackPhase)) return;
         String dialogueKey = currentCrackDialogueKey();
-        if (dialogueKey != null && !dialogue.canAutoAdvance(dialogueKey)) return;
+        // Ảnh SYSTEM không dùng bộ chạy chữ; pha vẫn kết thúc sau đúng 5,5 giây.
+        if (crackPhase != CrackPhase.SYSTEM && dialogueKey != null
+                && !dialogue.canAutoAdvance(dialogueKey)) return;
         advanceCrackPhase();
     }
 
@@ -751,7 +762,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         if (next == PeelPhase.CRACK_GROW) {
             suctionStartX = poynting.getX() + poynting.getWidth() * 0.5f;
             suctionStartY = poynting.getY() + poynting.getHeight() * 0.5f;
-        } else if (next == PeelPhase.FLASH) {
+        } else if (next == PeelPhase.FOG_WHITEOUT) {
             poynting.setScale(0f);
         }
     }
@@ -762,8 +773,8 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             case DOUBT_RETURN: enterPeelPhase(PeelPhase.TREMBLE); break;
             case TREMBLE: enterPeelPhase(PeelPhase.CRACK_GROW); break;
             case CRACK_GROW: enterPeelPhase(PeelPhase.SUCTION); break;
-            case SUCTION: enterPeelPhase(PeelPhase.FLASH); break;
-            case FLASH: finishScene(); break;
+            case SUCTION: enterPeelPhase(PeelPhase.FOG_WHITEOUT); break;
+            case FOG_WHITEOUT: finishScene(); break;
             default: break;
         }
     }
@@ -783,7 +794,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             case TREMBLE: return TREMBLE_SECONDS;
             case CRACK_GROW: return CRACK_GROW_SECONDS;
             case SUCTION: return SUCTION_SECONDS;
-            case FLASH: return FLASH_SECONDS;
+            case FOG_WHITEOUT: return FOG_WHITEOUT_SECONDS;
             default: return Float.POSITIVE_INFINITY;
         }
     }
@@ -836,7 +847,8 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     }
 
     private void drawPeelSky() {
-        Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
+        float whiteAlpha = closingWhiteAlpha();
+        Gdx.gl.glClearColor(whiteAlpha, whiteAlpha, whiteAlpha, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         viewport.apply();
         float shake = 0f;
@@ -875,23 +887,48 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         batch.setColor(Color.WHITE);
         poynting.draw(batch);
         drawPeelDialogue();
-        if (peelPhase == PeelPhase.FLASH) {
-            float progress = Math.min(1f, peelPhaseTime / FLASH_SECONDS);
-            float eased = progress * progress * (3f - 2f * progress);
-            float radius = MathUtils.lerp(12f, FLASH_MAX_RADIUS, eased);
-            float centerX = seaBackground.getX() + seaBackground.getWidth() * RIFT_X_RATIO;
-            float centerY = seaBackground.getY() + seaBackground.getHeight() * RIFT_Y_RATIO;
-            batch.draw(flashTexture, centerX - radius, centerY - radius,
-                    radius * 2f, radius * 2f);
-        }
+        if (peelPhase == PeelPhase.FOG_WHITEOUT) drawClosingFog(whiteAlpha);
         batch.end();
         viewport.getCamera().position.set(WORLD_WIDTH * 0.5f, WORLD_HEIGHT * 0.5f, 0f);
         viewport.getCamera().update();
     }
 
+    private float closingWhiteAlpha() {
+        if (peelPhase != PeelPhase.FOG_WHITEOUT) return 0f;
+        float progress = MathUtils.clamp(peelPhaseTime / FOG_WHITEOUT_SECONDS, 0f, 1f);
+        return smoothStep01(progress);
+    }
+
+    private void drawClosingFog(float whiteAlpha) {
+        float progress = MathUtils.clamp(peelPhaseTime / FOG_WHITEOUT_SECONDS, 0f, 1f);
+        float firstLayer = smoothStep01(progress / 0.68f);
+        float secondLayer = smoothStep01((progress - 0.10f) / 0.78f);
+        float firstDrift = MathUtils.sin(peelPhaseTime * 0.48f) * 110f;
+        float secondDrift = MathUtils.sin(peelPhaseTime * 0.31f + 1.7f) * 170f;
+
+        float firstHeight = WORLD_HEIGHT * (0.14f + 0.92f * firstLayer);
+        batch.setColor(1f, 1f, 1f, 0.82f * smoothStep01(progress / 0.18f));
+        batch.draw(closingFogTexture, -WORLD_WIDTH * 0.08f + firstDrift, -80f,
+                WORLD_WIDTH * 1.16f, firstHeight + 140f);
+
+        float secondHeight = WORLD_HEIGHT * (0.10f + 0.84f * secondLayer);
+        batch.setColor(1f, 1f, 1f, 0.56f * secondLayer);
+        batch.draw(closingFogTexture, -WORLD_WIDTH * 0.12f + secondDrift, -120f,
+                WORLD_WIDTH * 1.24f, secondHeight + 180f);
+
+        batch.setColor(1f, 1f, 1f, whiteAlpha);
+        batch.draw(crackFillTexture, 0f, 0f, WORLD_WIDTH, WORLD_HEIGHT);
+        batch.setColor(Color.WHITE);
+    }
+
+    private static float smoothStep01(float progress) {
+        float value = MathUtils.clamp(progress, 0f, 1f);
+        return value * value * (3f - 2f * value);
+    }
+
     private void drawCrackFrames() {
         if (peelPhase != PeelPhase.CRACK_GROW && peelPhase != PeelPhase.SUCTION
-                && peelPhase != PeelPhase.FLASH) return;
+                && peelPhase != PeelPhase.FOG_WHITEOUT) return;
         float framePosition = peelPhase != PeelPhase.CRACK_GROW ? CRACK_FRAME_COUNT - 1f
                 : Math.min(1f, peelPhaseTime / CRACK_GROW_SECONDS) * (CRACK_FRAME_COUNT - 1f);
         int frame = Math.min(CRACK_FRAME_COUNT - 1, (int) framePosition);
@@ -962,15 +999,13 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     }
 
     private void drawCrackDialogue() {
+        if (crackPhase == CrackPhase.SYSTEM) {
+            drawSystemWarningImage();
+            return;
+        }
         String key;
         String line;
-        Color color = Color.WHITE;
         switch (crackPhase) {
-            case SYSTEM:
-                key = "interlude.crack.system";
-                line = CRACK_SYSTEM_LINE;
-                color = SYSTEM_COLOR;
-                break;
             case FOREST_AND_SEA:
                 key = "interlude.crack.forest";
                 line = CRACK_FOREST_LINE;
@@ -998,7 +1033,30 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             default: return;
         }
         dialogue.drawText(batch, viewport, key, line, DialogueRenderer.ANCHOR_BOTTOM,
-                color, crackPhase != CrackPhase.SYSTEM);
+                Color.WHITE, true);
+    }
+
+    private void drawSystemWarningImage() {
+        float fit = Math.min(WORLD_WIDTH * 0.8f / systemWarningTexture.getWidth(),
+                WORLD_HEIGHT * 0.88f / systemWarningTexture.getHeight()) * 0.5f;
+        float width = systemWarningTexture.getWidth() * fit;
+        float height = systemWarningTexture.getHeight() * fit;
+        float centerX = viewport.getCamera().position.x;
+        float centerY = viewport.getCamera().position.y;
+        float previousColor = batch.getPackedColor();
+        boolean previousBlending = batch.isBlendingEnabled();
+        try {
+            batch.enableBlending();
+            batch.setColor(SYSTEM_COLOR.r, SYSTEM_COLOR.g, SYSTEM_COLOR.b, 0.12f);
+            batch.draw(crackFillTexture, centerX - WORLD_WIDTH * 0.5f,
+                    centerY - WORLD_HEIGHT * 0.5f, WORLD_WIDTH, WORLD_HEIGHT);
+            batch.setColor(Color.WHITE);
+            batch.draw(systemWarningTexture, centerX - width * 0.5f,
+                    centerY - height * 0.5f, width, height);
+        } finally {
+            batch.setPackedColor(previousColor);
+            if (!previousBlending) batch.disableBlending();
+        }
     }
 
     private void drawSeaEdge() {
@@ -1033,7 +1091,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         }
         batch.setColor(Color.WHITE);
         poynting.draw(batch);
-        if (seaLineIndex < SEA_LINES.length
+        if (isOpeningFogGone() && seaLineIndex < SEA_LINES.length
                 && (seaLineIndex < SEA_INTERACTION_LINE_INDEX || seaBoundaryAttempts >= 2 && !seaBouncing
                 && boundaryRevealRemaining <= 0f)) {
             dialogue.drawText(batch, viewport, SEA_LINE_KEYS[seaLineIndex],
@@ -1046,6 +1104,10 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private float cloudDrift() {
         return CLOUD_DRIFT_DISTANCE * MathUtils.sin(environmentTime * 0.14f)
                 + 6f * MathUtils.sin(environmentTime * 0.37f);
+    }
+
+    private boolean isOpeningFogGone() {
+        return stateSeconds[State.SEA_EDGE.ordinal()] >= FOG_FADE_SECONDS;
     }
 
     private Texture createWhiteFogTexture() {
@@ -1061,6 +1123,35 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
                     float softCloud = MathUtils.cos(horizontal * 16f - vertical * 8f);
                     float alpha = MathUtils.clamp(0.82f + broadCloud * 0.11f
                             + softCloud * 0.05f, 0.58f, 0.98f);
+                    fogPixmap.drawPixel(x, y, Color.rgba8888(1f, 1f, 1f, alpha));
+                }
+            }
+            Texture texture = new Texture(fogPixmap);
+            texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+            return texture;
+        } finally {
+            fogPixmap.dispose();
+        }
+    }
+
+    private Texture createClosingFogTexture() {
+        Pixmap fogPixmap = new Pixmap(FOG_TEXTURE_WIDTH, FOG_TEXTURE_HEIGHT, Pixmap.Format.RGBA8888);
+        try {
+            fogPixmap.setBlending(Pixmap.Blending.None);
+            for (int y = 0; y < FOG_TEXTURE_HEIGHT; y++) {
+                float vertical = (y + 0.5f) / FOG_TEXTURE_HEIGHT;
+                float topFade = 1f - smoothStep01((vertical - 0.30f) / 0.70f);
+                for (int x = 0; x < FOG_TEXTURE_WIDTH; x++) {
+                    float horizontal = (x + 0.5f) / FOG_TEXTURE_WIDTH;
+                    float broadCloud = MathUtils.sin(horizontal * 7.1f
+                            + MathUtils.sin(vertical * 5.3f) * 1.5f);
+                    float mediumCloud = MathUtils.cos(horizontal * 15.7f - vertical * 10.4f
+                            + broadCloud * 0.8f);
+                    float fineCloud = MathUtils.sin(horizontal * 31f + vertical * 19f
+                            + mediumCloud * 0.6f);
+                    float density = MathUtils.clamp(0.46f + broadCloud * 0.25f
+                            + mediumCloud * 0.17f + fineCloud * 0.07f, 0f, 1f);
+                    float alpha = topFade * MathUtils.clamp((density - 0.12f) * 0.82f, 0f, 0.68f);
                     fogPixmap.drawPixel(x, y, Color.rgba8888(1f, 1f, 1f, alpha));
                 }
             }

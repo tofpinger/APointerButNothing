@@ -23,8 +23,8 @@ public final class AudioController implements Disposable {
 
     private static final String TAG = "AudioController";
 
-    public static final float FAN_LOUD_VOLUME = 1.0f;
-    public static final float FAN_QUIET_VOLUME = 0.15f;
+    public static final float FAN_LOUD_VOLUME = 0.40f;
+    public static final float FAN_QUIET_VOLUME = 0.03f;
     /** Thời gian giảm từ mức lớn xuống mức nhỏ sau khi hết đoạn mở đầu. */
     public static final float FAN_FADE_SECONDS = 1.0f;
     public static final float GLASS_CRACK_VOLUME = 1.0f;
@@ -101,7 +101,7 @@ public final class AudioController implements Disposable {
         if (!fanPlaying) return;
         int step = (int)(seconds * 25f);
         fan.setPitch(fanInstanceId, step % 7 < 2 ? 0.68f : step % 5 == 0 ? 1.43f : 1.08f);
-        fan.setVolume(fanInstanceId, step % 11 < 3 ? 0.04f : 0.16f);
+        fan.setVolume(fanInstanceId, step % 11 < 3 ? 0.02f : 0.07f);
     }
 
     /** Dừng mọi âm thanh đang phát (dùng khi tạm dừng/chuyển màn). */

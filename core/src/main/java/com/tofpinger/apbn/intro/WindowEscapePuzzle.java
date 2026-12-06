@@ -3,33 +3,37 @@ package com.tofpinger.apbn.intro;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Camera;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
 /**
- * Cảnh cửa sổ: nhấc Poynting, kéo và ném vào cửa sổ cho tới khi kính vỡ, rồi ánh sáng trắng và END.
+ * Cảnh cửa sổ: nhấc Poynting, kéo và ném vào cửa sổ cho tới khi kính vỡ, rồi sương trắng và END.
  *
  * - WINDOW_LIFT: người chơi nhấc Poynting (bấm giữ chuột trái vào sprite). Giữ quá
  *   GameConfig.POYNTING_MAX_LIFT_SECONDS thì Poynting báo đã rơi; lần đầu như vậy (hoặc sau
  *   LIFT_ATTEMPTS_BEFORE_IDEA lần thả) thì flow sang WINDOW_THROW.
  * - WINDOW_THROW: không còn giới hạn thời gian giữ; kéo và ném Poynting vào cửa sổ nhiều lần. Mỗi cú va
- *   chạm thật (PoyntingCursor.collideWith) đổi toàn bộ nền phòng sang trạng thái kính kế tiếp, phát
- *   glass_crack.ogg qua AudioController, và hiện thoại tương ứng. Va chạm thứ ba hiện nền kính vỡ hẳn.
+ *   chạm thật (PoyntingCursor.collideWith) phát glass_crack.ogg ngay qua AudioController và hiện thoại
+ *   tương ứng; sau một nhịp ngắn mới đổi nền phòng sang trạng thái kính kế tiếp. Va chạm thứ ba làm vỡ hẳn.
  * - WINDOW_BROKEN: Poynting ẩn ngay khi kính vỡ; chuyển động thoát vẫn quyết định lúc tiếng quạt dừng,
- *   white_flash.png sáng dần; khi sáng hết flow sang END. Không có tiếng gió hay nhạc.
+ *   sương lan từ cửa sổ và phủ trắng màn hình trong 2,5 giây rồi flow sang END.
  *
- * Nền phòng chứa sẵn ảnh kính cho từng trạng thái; bounds cửa sổ chỉ dùng logic va chạm. Ánh sáng trắng
- * là ảnh ngoài vẽ bằng Sprite/SpriteBatch.
+ * Nền phòng chứa sẵn ảnh kính cho từng trạng thái; bounds cửa sổ chỉ dùng logic va chạm.
+ * Sương mềm được tạo trong bộ nhớ và vẽ phía trên cảnh phòng.
  *
  * Thứ tự mỗi khung hình: flow.update, interaction.update, poynting.update(delta),
  * window.update(delta). Vẽ: lab.renderBackground (gồm cửa sổ), hoa, poynting.render(batch),
- * window.renderOverlay(batch, viewport). Texture thuộc về AssetCatalog nên class không có gì phải dispose.
+ * window.renderOverlay(batch, viewport). Texture sương do class sở hữu được giải phóng trong dispose().
  */
-public final class WindowEscapePuzzle {
+public final class WindowEscapePuzzle implements Disposable {
 
     // Bounds va chạm dùng GameConfig.WINDOW_*; không có sprite cửa sổ riêng.
     // Mặt nền của Poynting lấy từ GameConfig.FLOOR_Y.
@@ -38,12 +42,15 @@ public final class WindowEscapePuzzle {
     public static final int LIFT_ATTEMPTS_BEFORE_IDEA = 3;
     /** Ba va chạm: vỡ nhẹ, vỡ mạnh, rồi vỡ hẳn. */
     public static final int REQUIRED_HITS = GameConfig.WINDOW_REQUIRED_HITS;
+    /** Giữ tiếng kính đi trước ảnh kính ở cả ba lần va chạm (giây). */
+    public static final float GLASS_VISUAL_DELAY_SECONDS = 0.05f;
     /** Tốc độ Poynting bị hất ra ngoài khi kính vỡ (đơn vị thế giới/giây). */
     public static final float EXIT_SPEED = 900f;
     /** Tối đa bao lâu sau khi vỡ thì tiếng quạt dừng nếu chưa thấy Poynting đi qua bounds cửa sổ. */
     public static final float EXIT_FALLBACK_SECONDS = 1.2f;
-    public static final float FLASH_DELAY_SECONDS = 0.4f;
-    public static final float FLASH_FADE_IN_SECONDS = 1.5f;
+    public static final float FOG_FILL_SECONDS = 5f;
+    private static final int FOG_TEXTURE_SIZE = 128;
+    private static final int FOG_PUFF_COUNT = 18;
     private static final float RETURN_HOME_BELOW_DISTANCE = 120f;
     private static final float RETURN_HOME_DURATION_SECONDS = 0.45f;
 
@@ -53,12 +60,15 @@ public final class WindowEscapePuzzle {
     private final AudioController audio;
     private final DialogueRenderer dialogue;
     private final Sprite flashSprite;
+    private final Texture fogTexture;
     private final Rectangle windowBounds = new Rectangle(GameConfig.WINDOW_X, GameConfig.WINDOW_Y,
             GameConfig.WINDOW_WIDTH, GameConfig.WINDOW_HEIGHT);
 
     private GameFlowController.State lastState;
     private boolean prevDown;
     private int hits;
+    private boolean pendingGlassHit;
+    private float pendingGlassTime;
     private int liftAttempts;
     private float brokenTime;
     private boolean fanStopped;
@@ -88,6 +98,7 @@ public final class WindowEscapePuzzle {
         this.lastState = flow.getState();
 
         flashSprite = new Sprite(assets.getTexture(GameConfig.WHITE_FLASH_IMAGE));
+        fogTexture = createFogTexture();
     }
 
     // ------------------------------------------------------------------ cấu hình, truy vấn
@@ -135,6 +146,7 @@ public final class WindowEscapePuzzle {
         return new Rectangle(windowBounds);
     }
 
+    /** Số cú trúng đã hiện trên ảnh nền; cú đang chờ tiếng đi trước chưa được tính vào đây. */
     public int getHitCount() {
         return hits;
     }
@@ -184,6 +196,11 @@ public final class WindowEscapePuzzle {
         }
         updateLine(delta);
 
+        if (pendingGlassHit) {
+            updatePendingGlassHit(delta);
+            return;
+        }
+
         if (returnTimeLeft > 0f && (state == GameFlowController.State.WINDOW_LIFT
                 || state == GameFlowController.State.WINDOW_THROW)) {
             updateReturnToBud(delta);
@@ -226,6 +243,7 @@ public final class WindowEscapePuzzle {
             case WINDOW_BROKEN:
                 poynting.setVisible(false);
                 brokenTime = 0f;
+                flashAlpha = 0f;
                 fanStopped = false;
                 enteredWindow = false;
                 poynting.setWorldBounds(-1500f, -1500f,
@@ -272,6 +290,7 @@ public final class WindowEscapePuzzle {
             }
         } else if (impact) {
             registerHit();
+            return;
         }
 
         if (flow.getState() == state && poynting.getMode() != PoyntingCursor.Mode.HELD
@@ -298,15 +317,30 @@ public final class WindowEscapePuzzle {
     }
 
     private void registerHit() {
-        hits++;
+        // Phát ngay trong khung hình phát hiện va chạm; chỉ trì hoãn ảnh nền và trạng thái kính.
         audio.onGlassCollision();
+        pendingGlassHit = true;
+        pendingGlassTime = 0f;
+        poynting.stop();
+        if (hits == 0) {
+            showLine(DialogueRenderer.POYNTING_WINDOW_CRACKED);
+        } else if (hits == 1) {
+            showLine(DialogueRenderer.POYNTING_WINDOW_ALMOST);
+        }
+    }
+
+    private void updatePendingGlassHit(float delta) {
+        pendingGlassTime += delta;
+        if (pendingGlassTime < GLASS_VISUAL_DELAY_SECONDS) return;
+        pendingGlassHit = false;
+        pendingGlassTime = 0f;
+        hits++;
         if (hits >= REQUIRED_HITS) {
             flow.transitionTo(GameFlowController.State.WINDOW_BROKEN);
             poynting.setVisible(false);
-        } else if (hits == 1) {
-            showLine(DialogueRenderer.POYNTING_WINDOW_CRACKED);
+            currentLineId = null;
         } else {
-            showLine(DialogueRenderer.POYNTING_WINDOW_ALMOST);
+            beginReturnToBud();
         }
     }
 
@@ -334,11 +368,11 @@ public final class WindowEscapePuzzle {
             fanStopped = true;
             audio.onWindowExit();
         }
-        if (brokenTime >= FLASH_DELAY_SECONDS) {
-            flashAlpha = MathUtils.clamp((brokenTime - FLASH_DELAY_SECONDS) / FLASH_FADE_IN_SECONDS, 0f, 1f);
-            if (flashAlpha >= 1f) {
-                flow.transitionTo(GameFlowController.State.END);
-            }
+        float fogProgress = MathUtils.clamp(brokenTime / FOG_FILL_SECONDS, 0f, 1f);
+        float whiteFill = MathUtils.clamp((fogProgress - 0.55f) / 0.45f, 0f, 1f);
+        flashAlpha = whiteFill * whiteFill * (3f - 2f * whiteFill);
+        if (fogProgress >= 1f) {
+            flow.transitionTo(GameFlowController.State.END);
         }
     }
 
@@ -367,10 +401,13 @@ public final class WindowEscapePuzzle {
 
     // ------------------------------------------------------------------ vẽ
 
-    /** Vẽ ánh sáng trắng và thoại. Gọi sau poynting.render(batch), sau mọi ảnh khác. */
+    /** Vẽ sương từ cửa sổ, lớp trắng cuối và thoại. Gọi sau mọi ảnh khác. */
     public void renderOverlay(SpriteBatch batch, Viewport viewport) {
         if (batch == null || viewport == null) {
             throw new IllegalArgumentException("WindowEscapePuzzle: batch và viewport không được null.");
+        }
+        if (flow.getState() == GameFlowController.State.WINDOW_BROKEN) {
+            renderFog(batch, viewport);
         }
         if (flashAlpha > 0f) {
             Camera camera = viewport.getCamera();
@@ -391,5 +428,68 @@ public final class WindowEscapePuzzle {
         if (currentLineId != null && flashAlpha < 0.5f) {
             dialogue.draw(batch, viewport, currentLineId, DialogueRenderer.ANCHOR_BOTTOM);
         }
+    }
+
+    private void renderFog(SpriteBatch batch, Viewport viewport) {
+        Camera camera = viewport.getCamera();
+        float zoom = camera instanceof OrthographicCamera ? ((OrthographicCamera) camera).zoom : 1f;
+        float viewWidth = viewport.getWorldWidth() * zoom;
+        float viewHeight = viewport.getWorldHeight() * zoom;
+        float progress = MathUtils.clamp(brokenTime / FOG_FILL_SECONDS, 0f, 1f);
+        float spread = progress * progress * (3f - 2f * progress);
+        float sourceX = windowBounds.x + windowBounds.width * 0.5f;
+        float sourceY = windowBounds.y + windowBounds.height * 0.5f;
+        float previousColor = batch.getPackedColor();
+        batch.setProjectionMatrix(camera.combined);
+        try {
+            float coreSize = MathUtils.lerp(windowBounds.width * 0.65f,
+                    Math.max(viewWidth, viewHeight) * 1.7f, spread);
+            batch.setColor(1f, 1f, 1f, 0.65f);
+            batch.draw(fogTexture, sourceX - coreSize * 0.5f,
+                    sourceY - coreSize * 0.5f, coreSize, coreSize);
+            for (int i = 0; i < FOG_PUFF_COUNT; i++) {
+                float release = (i % 6) * 0.06f;
+                if (progress < release) continue;
+                float age = MathUtils.clamp((progress - release) / (1f - release), 0f, 1f);
+                float drift = age * age * (3f - 2f * age);
+                float angle = i * 2.399963f;
+                float x = sourceX + MathUtils.cos(angle) * viewWidth * 1.05f * drift;
+                float y = sourceY + MathUtils.sin(angle) * viewHeight * 1.05f * drift;
+                float size = MathUtils.lerp(180f, 900f, age) * (0.85f + (i % 4) * 0.1f);
+                batch.setColor(1f, 1f, 1f, 0.42f * (1f - 0.25f * age));
+                batch.draw(fogTexture, x - size * 0.5f, y - size * 0.5f, size, size);
+            }
+        } finally {
+            batch.setPackedColor(previousColor);
+        }
+    }
+
+    private static Texture createFogTexture() {
+        Pixmap pixmap = new Pixmap(FOG_TEXTURE_SIZE, FOG_TEXTURE_SIZE, Pixmap.Format.RGBA8888);
+        try {
+            for (int y = 0; y < FOG_TEXTURE_SIZE; y++) {
+                for (int x = 0; x < FOG_TEXTURE_SIZE; x++) {
+                    float nx = (x + 0.5f) * 2f / FOG_TEXTURE_SIZE - 1f;
+                    float ny = (y + 0.5f) * 2f / FOG_TEXTURE_SIZE - 1f;
+                    float ripple = 0.06f * MathUtils.sin(nx * 11f + ny * 8f)
+                            * MathUtils.sin(nx * 4f - ny * 13f);
+                    float density = MathUtils.clamp((1.02f - (float) Math.sqrt(nx * nx + ny * ny)
+                            + ripple) / 0.78f, 0f, 1f);
+                    density = density * density * (3f - 2f * density);
+                    pixmap.setColor(1f, 1f, 1f, density * 0.78f);
+                    pixmap.drawPixel(x, y);
+                }
+            }
+            Texture texture = new Texture(pixmap);
+            texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+            return texture;
+        } finally {
+            pixmap.dispose();
+        }
+    }
+
+    @Override
+    public void dispose() {
+        fogTexture.dispose();
     }
 }

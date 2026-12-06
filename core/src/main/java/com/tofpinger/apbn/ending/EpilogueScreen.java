@@ -3,12 +3,17 @@ package com.tofpinger.apbn.ending;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Align;
@@ -25,9 +30,22 @@ import com.tofpinger.apbn.ui.GameMenu;
 import com.tofpinger.apbn.ui.GameFrame;
 import com.tofpinger.apbn.ui.MenuView;
 
-/** Màn kết độc lập, gồm khoảng không trắng, lỗi ranh giới và cảnh thế giới tự khôi phục. */
+import java.util.Random;
+
+/** Màn kết độc lập, mở đầu trên nền đen với các chữ số nhị phân rồi chuyển sang cảnh thế giới tự khôi phục. */
 public final class EpilogueScreen extends ScreenAdapter {
     public enum State { WHITE_VOID, BOUNDARY_ERROR, REWIND, RESTORING, RESTORED, FIRST_PETAL }
+
+    private static final float OPENING_FADE_SECONDS = 5f;
+    private static final String END_MUSIC_AUDIO = "audio/story/end.ogg";
+    private static final int BINARY_COLUMN_COUNT = 58;
+    private static final float BINARY_COLUMN_MARGIN = 80f;
+
+    private static final class BinaryColumn {
+        float x, y, speed, size, opacity;
+        int length, fadedLength;
+        String fadedDigits, brightDigits, lastDigit;
+    }
 
     private static final String[] WHITE_VOID_LINES = {
             "Mình... làm được rồi?",
@@ -40,7 +58,11 @@ public final class EpilogueScreen extends ScreenAdapter {
     private static final float WHITE_VOID_SECONDS = whiteVoidDuration();
     private static final Color SYSTEM_TEXT_COLOR = new Color(1f, 51f / 255f, 51f / 255f, 1f);
     private static final Color SYSTEM_TEXT_SHADOW = new Color(0f, 0f, 0f, 0.85f);
-    private static final float SYSTEM_NOTICE_SIZE = 68f;
+    private static final float RESTORING_NOTICE_SIZE = 51f;
+    private static final float RESTORING_TOP_MARGIN_RATIO = 0.08f;
+    private static final float WARNING_IMAGE_SCALE = 0.5f;
+    private static final String BOUNDARY_WARNING_IMAGE = "textures/story/warning/warning3.png";
+    private static final String RESTORED_WARNING_IMAGE = "textures/story/warning/warning5.png";
     private static final String[] BOUNDARY_LINES = {
             "Poynting: Ơ...? Sao mình không đi tiếp được?",
             "SYSTEM:\nSYSTEM EXCEPTION\nPointer position: INVALID\nWorld boundary: EXCEEDED\nAttempting recovery...",
@@ -76,9 +98,11 @@ public final class EpilogueScreen extends ScreenAdapter {
     private final Vector3 mouseWorld = new Vector3();
     private final float[] trailX = new float[TRAIL_LENGTH];
     private final float[] trailY = new float[TRAIL_LENGTH];
+    private final BinaryColumn[] binaryColumns = new BinaryColumn[BINARY_COLUMN_COUNT];
     // Tất cả texture, sound và font thuộc catalog này; không dùng tài nguyên của IntroScreen đã dispose.
     private AssetCatalog assets;
     private AudioController audio;
+    private Music endMusic;
     private DialogueRenderer dialogue;
     private EpilogueRewind rewind;
     private PoyntingCursor poynting;
@@ -89,12 +113,17 @@ public final class EpilogueScreen extends ScreenAdapter {
     private Sprite bloomCore;
     private Sprite whiteFlash;
     private Sprite boundaryGhost;
+    private Texture boundaryWarningTexture;
+    private Texture restoredWarningTexture;
+    private Texture whiteCoverPixel;
+    private BitmapFont binaryFont;
     private float boundaryX, boundaryY, boundaryTargetX, boundaryTargetY;
     private float lastMouseMoveTime = -100f;
     private float nextRollbackTime;
     private int trailHead;
     private float fontLineHeight;
     private float firstPetalX, firstPetalY;
+    private float openingFadeTime;
     private final InputAdapter input = new InputAdapter() {
         @Override
         public boolean touchDown(int screenX, int screenY, int pointer, int button) {
@@ -121,8 +150,18 @@ public final class EpilogueScreen extends ScreenAdapter {
         batch = game.batch;
         try {
             queueAssets();
+            boundaryWarningTexture = game.assets.get(BOUNDARY_WARNING_IMAGE, Texture.class);
+            restoredWarningTexture = game.assets.get(RESTORED_WARNING_IMAGE, Texture.class);
+            boundaryWarningTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+            restoredWarningTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             fontLineHeight = assets.getFont().getLineHeight();
             audio = new AudioController(assets);
+            FileHandle musicFile = Gdx.files.internal(END_MUSIC_AUDIO);
+            if (musicFile.exists()) {
+                endMusic = Gdx.audio.newMusic(musicFile);
+                endMusic.setLooping(true);
+                endMusic.setVolume(0.4f);
+            }
             gameMenu = new GameMenu(game, Chapter.EPILOGUE, () -> game.openChapter(Chapter.EPILOGUE),
                     audio::pause, audio::resume);
             dialogue = new DialogueRenderer(assets);
@@ -141,7 +180,8 @@ public final class EpilogueScreen extends ScreenAdapter {
     // Vòng đời Screen, menu tạm dừng và tài nguyên của cảnh.
     @Override
     public void show() {
-        gameMenu.attach(input, null);
+        gameMenu.attach(input, endMusic);
+        if (endMusic != null) endMusic.play();
     }
 
     @Override
@@ -149,7 +189,12 @@ public final class EpilogueScreen extends ScreenAdapter {
         if (disposed || gameMenu.renderIfOpen(delta)) return;
         float dt = gameMenu.gameplayDelta(MathUtils.clamp(delta, 0f, 0.1f));
         dialogue.update(dt);
-        stateTime += dt;
+        if (state == State.WHITE_VOID && openingFadeTime < OPENING_FADE_SECONDS) {
+            openingFadeTime = Math.min(OPENING_FADE_SECONDS, openingFadeTime + dt);
+        } else {
+            stateTime += dt;
+        }
+        if (state == State.WHITE_VOID || state == State.BOUNDARY_ERROR) updateBinaryColumns(dt);
         if (state == State.BOUNDARY_ERROR) updateBoundaryError(dt);
         if (state == State.REWIND || state == State.RESTORING) {
             audio.update(dt);
@@ -160,9 +205,13 @@ public final class EpilogueScreen extends ScreenAdapter {
             advanceState();
         }
 
-        // Keep any uncovered edges dark like the final room backdrop.
-        float clear = state == State.FIRST_PETAL || state == State.RESTORED ? 0.015f : 1f;
-        Gdx.gl.glClearColor(clear, clear, clear, 1f);
+        if (state == State.WHITE_VOID || state == State.BOUNDARY_ERROR) {
+            Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
+        } else {
+            // Keep any uncovered edges dark like the final room backdrop.
+            float clear = state == State.FIRST_PETAL || state == State.RESTORED ? 0.015f : 1f;
+            Gdx.gl.glClearColor(clear, clear, clear, 1f);
+        }
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         if (state == State.WHITE_VOID) renderWhiteVoid();
         else if (state == State.BOUNDARY_ERROR) renderBoundaryError();
@@ -208,9 +257,12 @@ public final class EpilogueScreen extends ScreenAdapter {
         hide();
         disposed = true;
         if (gameMenu != null) gameMenu.dispose();
+        if (endMusic != null) endMusic.dispose();
         if (audio != null) audio.dispose();
         if (dialogue != null) dialogue.dispose();
         if (rewind != null) rewind.dispose();
+        if (binaryFont != null) binaryFont.dispose();
+        if (whiteCoverPixel != null) whiteCoverPixel.dispose();
         if (assets != null) assets.dispose();
     }
 
@@ -220,6 +272,8 @@ public final class EpilogueScreen extends ScreenAdapter {
         assets.load();
         String[] textures = {
             "textures/story/interlude/sea_edge_recolored.png",
+            BOUNDARY_WARNING_IMAGE,
+            RESTORED_WARNING_IMAGE,
             "textures/ships/Gradient-Space-Cursor-Ship.png",
             "textures/ships/enemies/enemyBlue2.png",
             "textures/ships/enemies/enemyBlack1.png",
@@ -258,6 +312,104 @@ public final class EpilogueScreen extends ScreenAdapter {
         }
         whiteFlash = new Sprite(assets.getTexture(GameConfig.WHITE_FLASH_IMAGE));
         boundaryGhost = new Sprite(assets.getTexture(GameConfig.POYNTING_CURSOR_IMAGE));
+        createWhiteCoverPixel();
+        createBinaryFont();
+        createBinaryColumns();
+    }
+
+    private void createBinaryFont() {
+        com.badlogic.gdx.files.FileHandle fontFile = Gdx.files.internal("fonts/Consolas Regular.ttf");
+        if (!fontFile.exists()) {
+            String windowsDirectory = System.getenv("WINDIR");
+            if (windowsDirectory == null) return;
+            fontFile = Gdx.files.absolute(windowsDirectory + "/Fonts/consola.ttf");
+        }
+        if (!fontFile.exists()) return;
+        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(fontFile);
+        try {
+            FreeTypeFontGenerator.FreeTypeFontParameter parameter =
+                    new FreeTypeFontGenerator.FreeTypeFontParameter();
+            parameter.size = 24;
+            parameter.characters = "01";
+            parameter.color = Color.WHITE;
+            binaryFont = generator.generateFont(parameter);
+        } finally {
+            generator.dispose();
+        }
+    }
+
+    private void createWhiteCoverPixel() {
+        Pixmap pixel = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
+        try {
+            pixel.setColor(Color.WHITE);
+            pixel.fill();
+            whiteCoverPixel = new Texture(pixel);
+        } finally {
+            pixel.dispose();
+        }
+    }
+
+    private void createBinaryColumns() {
+        Random random = new Random(2026);
+        float spacing = GameConfig.WORLD_WIDTH / binaryColumns.length;
+        for (int i = 0; i < binaryColumns.length; i++) {
+            BinaryColumn column = new BinaryColumn();
+            column.x = (i + 0.5f) * spacing + (random.nextFloat() - 0.5f) * spacing * 0.5f;
+            column.y = GameConfig.WORLD_HEIGHT * (0.58f + random.nextFloat() * 0.52f);
+            column.speed = 5f + random.nextFloat() * 9f;
+            column.size = (36f + random.nextFloat() * 28f) / 3f;
+            column.opacity = 0.55f + random.nextFloat() * 0.35f;
+            column.length = 8 + random.nextInt(20);
+            column.fadedLength = column.length / 2;
+            StringBuilder faded = new StringBuilder();
+            StringBuilder bright = new StringBuilder();
+            for (int digitIndex = 0; digitIndex < column.length; digitIndex++) {
+                StringBuilder segment = digitIndex < column.fadedLength ? faded : bright;
+                if (segment.length() > 0) segment.append('\n');
+                char digit = random.nextBoolean() ? '0' : '1';
+                segment.append(digit);
+                if (digitIndex == column.length - 1) column.lastDigit = String.valueOf(digit);
+            }
+            column.fadedDigits = faded.toString();
+            column.brightDigits = bright.toString();
+            binaryColumns[i] = column;
+        }
+    }
+
+    private void updateBinaryColumns(float delta) {
+        if (delta <= 0f) return;
+        for (BinaryColumn column : binaryColumns) {
+            column.y -= column.speed * delta;
+            if (column.y < -BINARY_COLUMN_MARGIN) {
+                column.y = GameConfig.WORLD_HEIGHT + BINARY_COLUMN_MARGIN
+                        + column.length * column.size;
+            }
+        }
+    }
+
+    private void drawBinaryColumns() {
+        BitmapFont font = binaryFont != null ? binaryFont : assets.getFont();
+        float lineHeight = font.getLineHeight();
+        float oldScaleX = font.getData().scaleX;
+        float oldScaleY = font.getData().scaleY;
+        float oldColor = font.getColor().toFloatBits();
+        try {
+            for (BinaryColumn column : binaryColumns) {
+                font.getData().setScale(column.size / lineHeight);
+                font.setColor(0.28f, 0.58f, 1f, column.opacity * 0.35f);
+                font.draw(batch, column.fadedDigits, column.x, column.y);
+                font.setColor(0.38f, 0.76f, 1f, column.opacity);
+                font.draw(batch, column.brightDigits, column.x,
+                        column.y - column.fadedLength * column.size);
+                font.setColor(0.55f, 0.9f, 1f, Math.min(1f, column.opacity + 0.1f));
+                font.draw(batch, column.lastDigit, column.x,
+                        column.y - (column.length - 1) * column.size);
+            }
+        } finally {
+            font.getData().setScale(oldScaleX, oldScaleY);
+            Color.abgr8888ToColor(font.getColor(), oldColor);
+            batch.setColor(Color.WHITE);
+        }
     }
 
     private boolean updateBoundaryPointer(int screenX, int screenY) {
@@ -369,11 +521,23 @@ public final class EpilogueScreen extends ScreenAdapter {
         textViewport.apply();
         batch.setProjectionMatrix(textViewport.getCamera().combined);
         batch.begin();
-        if (BOUNDARY_LINES[1].equals(message) || message.startsWith("SYSTEM RESTORED")) {
-            String key = BOUNDARY_LINES[1].equals(message)
-                    ? "epilogue.boundary.1" : "epilogue.system-restored.warning";
-            dialogue.drawText(batch, textViewport, key, message,
-                    DialogueRenderer.ANCHOR_CENTER, Color.WHITE, false);
+        boolean boundaryWarning = BOUNDARY_LINES[1].equals(message);
+        Texture warningImage = boundaryWarning ? boundaryWarningTexture
+                : message.startsWith("SYSTEM RESTORED") ? restoredWarningTexture : null;
+        if (warningImage != null) {
+            float width = textViewport.getWorldWidth();
+            float height = textViewport.getWorldHeight();
+            // Giữ lớp phủ đỏ của cảnh báo nhưng không vẽ chữ cũ chồng lên ảnh.
+            dialogue.drawText(batch, textViewport,
+                    boundaryWarning ? "epilogue.boundary.1" : "epilogue.system-restored.warning",
+                    "", DialogueRenderer.ANCHOR_CENTER, Color.WHITE, false);
+            float fit = Math.min(width * 0.8f / warningImage.getWidth(),
+                    height * 0.88f / warningImage.getHeight()) * WARNING_IMAGE_SCALE;
+            float imageWidth = warningImage.getWidth() * fit;
+            float imageHeight = warningImage.getHeight() * fit;
+            batch.setColor(Color.WHITE);
+            batch.draw(warningImage, (width - imageWidth) * 0.5f,
+                    (height - imageHeight) * 0.5f, imageWidth, imageHeight);
             batch.end();
             return;
         }
@@ -383,7 +547,7 @@ public final class EpilogueScreen extends ScreenAdapter {
         float width = textViewport.getWorldWidth();
         float height = textViewport.getWorldHeight();
         float wrapWidth = width * 0.88f;
-        float scale = SYSTEM_NOTICE_SIZE / fontLineHeight;
+        float scale = RESTORING_NOTICE_SIZE / fontLineHeight;
         do {
             font.getData().setScale(scale);
             textLayout.setText(font, message, SYSTEM_TEXT_COLOR, wrapWidth, Align.center, true);
@@ -391,7 +555,7 @@ public final class EpilogueScreen extends ScreenAdapter {
             scale *= 0.9f;
         } while (true);
         float x = (width - wrapWidth) * 0.5f + offsetX;
-        float y = (height + textLayout.height) * 0.5f + offsetY;
+        float y = height * (1f - RESTORING_TOP_MARGIN_RATIO) + offsetY;
         textLayout.setText(font, message, SYSTEM_TEXT_SHADOW, wrapWidth, Align.center, true);
         font.draw(batch, textLayout, x + 2f, y - 2f);
         textLayout.setText(font, message, SYSTEM_TEXT_COLOR, wrapWidth, Align.center, true);
@@ -552,6 +716,7 @@ public final class EpilogueScreen extends ScreenAdapter {
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
+        drawBinaryColumns();
         for (int i = 4; i >= 1; i--) {
             drawBoundaryGhost(trailHead - i * 3, 0f, 0f, 0.05f + (5 - i) * 0.035f, Color.CYAN);
         }
@@ -597,9 +762,18 @@ public final class EpilogueScreen extends ScreenAdapter {
     private void renderWhiteVoid() {
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
+        batch.setColor(Color.WHITE);
         batch.begin();
+        drawBinaryColumns();
         poynting.render(batch);
+        if (openingFadeTime < OPENING_FADE_SECONDS) {
+            float progress = MathUtils.clamp(openingFadeTime / OPENING_FADE_SECONDS, 0f, 1f);
+            batch.setColor(1f, 1f, 1f, 1f - smooth(progress));
+            batch.draw(whiteCoverPixel, 0f, 0f, GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
+            batch.setColor(Color.WHITE);
+        }
         batch.end();
+        if (openingFadeTime < OPENING_FADE_SECONDS) return;
         int lineIndex = whiteVoidLineAt(stateTime);
         drawDialogueText("epilogue.white-void." + lineIndex,
                 WHITE_VOID_LINES[lineIndex]);
@@ -616,6 +790,7 @@ public final class EpilogueScreen extends ScreenAdapter {
 
     private boolean handleDialogueClick() {
         if (state == State.WHITE_VOID) {
+            if (openingFadeTime < OPENING_FADE_SECONDS) return true;
             int lineIndex = whiteVoidLineAt(stateTime);
             String key = "epilogue.white-void." + lineIndex;
             if (dialogue.revealAll(key)) return true;
@@ -714,6 +889,7 @@ public final class EpilogueScreen extends ScreenAdapter {
         if (dialogue != null) dialogue.resetReveal();
         if (poynting != null) {
             if (next == State.WHITE_VOID) {
+                openingFadeTime = 0f;
                 poynting.setFrame(GameConfig.POYNTING_CLOSE_WIDTH, GameConfig.POYNTING_CLOSE_HEIGHT);
                 poynting.placeAt(GameConfig.WORLD_WIDTH * 0.5f, GameConfig.WORLD_HEIGHT * 0.5f);
                 poynting.setVisible(true);

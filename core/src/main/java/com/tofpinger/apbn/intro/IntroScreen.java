@@ -9,7 +9,6 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.GdxRuntimeException;
@@ -21,6 +20,7 @@ import com.tofpinger.apbn.progress.Chapter;
 import com.tofpinger.apbn.ui.GameMenu;
 import com.tofpinger.apbn.ui.GameFrame;
 import com.tofpinger.apbn.ui.MenuView;
+import com.tofpinger.apbn.ui.SystemWarning;
 
 /** Cảnh I: phòng tối, cứu cánh hoa và thoát qua cửa sổ.
  * Cập nhật flow/camera/tương tác trước khi vẽ; chuyển chương sau khung hình trắng cuối.
@@ -38,7 +38,6 @@ public class IntroScreen extends ScreenAdapter {
     private static final float ACCESS_DENIED_SHAKE_AMPLITUDE_Y = 23f;
     private static final float WARNING_STUTTER_SECONDS = 0.12f;
     private static final float WARNING_NOISE_GAIN = 1.5f;
-    private static final String ACCESS_DENIED_IMAGE = "textures/story/warning/warning1.png";
     /** Ánh sáng phủ trắng trong WindowEscapePuzzle trước khi bàn giao sang màn chơi. */
     public static final float END_HOLD_SECONDS = 0f;
 
@@ -61,6 +60,7 @@ public class IntroScreen extends ScreenAdapter {
     private WindowEscapePuzzle windowPuzzle;
     private DialogueRenderer dialogue;
     private IntroVisuals visuals;
+    private SystemWarning systemWarning;
 
     private float zoomProgress;
     private float endTime;
@@ -80,9 +80,8 @@ public class IntroScreen extends ScreenAdapter {
         try {
             batch = game.batch;
             queueAssets();
-            Texture accessDeniedImage = game.assets.get(ACCESS_DENIED_IMAGE, Texture.class);
-            accessDeniedImage.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-            dialogue = new DialogueRenderer(assets, accessDeniedImage);
+            dialogue = new DialogueRenderer(assets);
+            systemWarning = new SystemWarning(game.assets, batch);
             audio = new AudioController(assets, game.audio, game.assets.get(Clip.PETAL.path, Sound.class));
             introMusic = new MusicTrack(game.audio, Clip.ROOM, game.assets.get(Clip.ROOM.path, Music.class));
             warningNoise = new MusicTrack(game.audio, Clip.REWIND, game.assets.get(Clip.REWIND.path, Music.class));
@@ -216,6 +215,7 @@ public class IntroScreen extends ScreenAdapter {
             dialogue.dispose();
             dialogue = null;
         }
+        if (systemWarning != null) systemWarning.dispose();
         if (visuals != null) {
             visuals.dispose();
             visuals = null;
@@ -228,12 +228,10 @@ public class IntroScreen extends ScreenAdapter {
 
     public void queueAssets() {
         MenuView.queueAssets(game);
+        SystemWarning.queueAssets(game);
         if (!game.assets.isLoaded(Clip.ROOM.path)) game.assets.load(Clip.ROOM.path, Music.class);
         if (!game.assets.isLoaded(Clip.REWIND.path)) game.assets.load(Clip.REWIND.path, Music.class);
         if (!game.assets.isLoaded(Clip.PETAL.path)) game.assets.load(Clip.PETAL.path, Sound.class);
-        if (!game.assets.isLoaded(ACCESS_DENIED_IMAGE)) {
-            game.assets.load(ACCESS_DENIED_IMAGE, Texture.class);
-        }
         assets = new AssetCatalog(game.assets);
         assets.load();
     }
@@ -415,7 +413,7 @@ public class IntroScreen extends ScreenAdapter {
             if (warning) {
                 viewport.apply();
                 batch.begin();
-                escape.render(batch, viewport);
+                systemWarning.draw(batch, viewport, SystemWarning.Message.ACCESS_DENIED, 1f);
                 batch.end();
             }
         }

@@ -1,12 +1,113 @@
 {
   "title": "A POINTER BUT NOTHING",
   "sections": [
-    { "title": "Nhóm thực hiện", "body": "[Tên nhóm]\n[Họ tên - vai trò]" },
-    { "title": "Lấy cảm hứng từ", "body": "[Tên trò chơi / tác phẩm]\n[Nội dung sẽ được cập nhật]" },
-    { "title": "Âm nhạc", "body": "Linked Tune - [Tác giả / nguồn]\nMelodiniq - [Tác giả / nguồn]\n[Các bài nhạc khác]" },
-    { "title": "Hiệu ứng âm thanh", "body": "Glitch - [Tác giả / nguồn]\nKenney - Interface Sounds, Impact Sounds, Sci-fi Sounds, RPG Audio (CC0)\nC_Rogers - glass-shattering_01.ogg, Freesound (CC0)\n[Các hiệu ứng âm thanh khác]" },
-    { "title": "Hình ảnh", "body": "[Tác giả / nguồn hình ảnh]\n[Các hình ảnh sử dụng trong trò chơi]" },
-    { "title": "Gửi lời cảm ơn", "body": "[Giảng viên, bạn bè và những người hỗ trợ]\nCảm ơn bạn đã chơi." }
+    { "title": "Nhóm thực hiện", "body": "Trần Hồng Minh\n(tofpinger)\n\nTrần Huy Hoàng\n(Mancha27)\n\nNguyễn Thanh Bình\n(Qingping)" },
+    { "title": "Lấy cảm hứng từ", "body": "There Is No Game: Wrong Dimension - Draw Me A Pixel\n\nDancing Line - Cheetah Mobile & BoomBit\n\nTouhou Project - ZUN / Team Shanghai Alice\n\nUNDERTALE & DELTARUNE - Toby Fox\n\nRabbit & Steel - mino_dev\n\nCHUNITHM & ONGEKI - SEGA" },
+    { "title": "Âm nhạc", "body": "SUNRAIN\nZhang Xiaozhen\nFantasia: Rolling Sky 2 Original Soundtrack\n\nMelodiniq\nonoken a.k.a. owl*tree\nCHUNITHM / SEGA - axsword.com\n\nLinked Tune\nKenji Mizuno\nCHUNITHM / SEGA - chunithm.sega.jp\n\nAll That We Are\nChristopher Haigh\nLook to the Stars - © 2015 Gothic Storm\n\nKatawaredoki\nRADWIMPS\nYour Name. - EMI Records, 2016" },
+    { "title": "Hiệu ứng âm thanh", "body": "Interface Sounds / Impact Sounds\nSci-fi Sounds / RPG Audio\nKenney - kenney.nl - CC0 1.0\n\nGlass Shattering\nC_Rogers - Freesound - CC0 1.0" },
+    { "title": "Hình ảnh", "body": "Space Shooter Redux\nKenney - kenney.nl - CC0 1.0\n\nThe Battle for Wesnoth Water Animation\nzookeeper và Zabin - OpenGameArt - CC0 1.0" },
+    { "title": "Phông chữ và hiệu ứng hình ảnh", "body": "Caviar Dreams\nLauren Thompson / Nymphont - fontspace.com/nymphont\n\nVHS and CRT Monitor Effect\npend00 - Godot Shaders - CC0 1.0\n\nVHS Scanline Glitch\nhailyn - Godot Shaders - CC0 1.0" },
+    { "title": "Thư viện và công cụ", "body": "libGDX và cộng đồng phát triển\n\nShapeDrawer - earlygrey\n\nLWJGL và cộng đồng phát triển\n\nTiled - Thorbjorn Lindeijer và các cộng tác viên\n\nGradle và gdx-liftoff" },
+    { "title": "Cảm ơn", "body": "Tiến sĩ Trần Nhật Hóa\nGiảng viên môn Lập trình hướng đối tượng - ĐHBKHN\n\nCác tester và những người đã chơi thử, góp ý\n\nCảm ơn Bạn đã đồng hành cùng Poynting!!!" }
   ],
-  "afterCredit": "[Cảnh sau phần giới thiệu]\nNội dung sẽ được bổ sung."
+  "afterCredit": "Giá như chúng ta có thể đến một chiều không gian khác...",
+  "sources": [
+    {
+      "name": "SUNRAIN",
+      "author": "张晓贞 / Zhang Xiaozhen",
+      "album": "Fantasia: Rolling Sky 2 Original Soundtrack Full Collection",
+      "files": ["audio/sunnyrain.wav"],
+      "urls": ["https://www.shazam.com/track/503169966/sunrain", "https://music.amazon.co.jp/artists/B07CJYFPMD/%E5%BC%A0%E6%99%93%E8%B4%9E", "https://rolling-sky-2.fandom.com/wiki/Fantasia%3A_Rolling_Sky_2_OST_Full_Collection"],
+      "evidence": "Nhận diện trực tiếp âm thanh bằng Shazam sau khi người dùng cho phép: hai đoạn 12 giây tại 10s và 40s đều trả về key 503169966, cùng tên SUNRAIN và nghệ sĩ 张晓贞. Mốc khớp lần lượt 9.949s và 39.951s. Amazon Music đối chiếu nghệ sĩ; danh sách album đối chiếu tác phẩm. Không suy tác giả từ tên sunnyrain của tệp. Chưa gán tuyên bố bản quyền bản ghi khi chưa xác minh được chủ thể cụ thể."
+    },
+    {
+      "name": "All That We Are",
+      "author": "Christopher Haigh / Chris Haigh",
+      "album": "Look to the Stars",
+      "rights": "℗© 2015 Gothic Storm (bản phát hành đối chiếu)",
+      "files": ["audio/story/beach.ogg"],
+      "urls": ["https://www.shazam.com/track/284511933/all-that-we-are", "https://music.amazon.com/tracks/B0861RYYPQ", "https://music.apple.com/us/album/look-to-the-stars-with-vocals/1503210434?i=1503210439"],
+      "evidence": "Shazam nhận diện hai đoạn 12 giây tại 10s và 40s cùng key 284511933; mốc khớp 10.007s và 40.004s. Amazon Music và Apple Music xác nhận tác phẩm, tác giả, album và Gothic Storm. Metadata dịch vụ nhận diện trả về phiên bản 2015; không tự thay bằng thông tin tái phát hành 2020."
+    },
+    {
+      "name": "Katawaredoki / かたわれ時",
+      "author": "RADWIMPS",
+      "album": "Your Name. / 君の名は。",
+      "rights": "℗ 2016 EMI Records",
+      "files": ["audio/story/end.ogg"],
+      "urls": ["https://www.shazam.com/track/326520569/katawaredoki", "https://radwimps.jp/music/8451/", "https://music.apple.com/us/song/katawaredoki/1434005923", "https://music.apple.com/us/album/your-name/1434005560"],
+      "evidence": "Shazam nhận diện trực tiếp hai đoạn 12 giây tại 10s và 80s cùng key 326520569; mốc khớp 10.004s và 80.008s. Website chính thức RADWIMPS xác nhận bài số 23 trong album; Apple Music xác nhận tên tiếng Anh, tác giả và dòng bản quyền bản ghi."
+    },
+    {
+      "name": "Melodiniq",
+      "author": "onoken a.k.a. owl＊tree",
+      "files": ["audio/melodiniq_riel.mp3"],
+      "urls": ["https://chunithm.sega.jp/music/ultima/", "https://www.axsword.com/", "https://www.youtube.com/watch?v=KRpOzessRAQ"],
+      "evidence": "Danh sách nhạc chính thức CHUNITHM, website tác giả và kênh nghệ sĩ chính thức. ID3 của tệp trong game cũng ghi Melodiniq và onoken a.k.a. owl＊tree. Nhận diện âm thanh tại 40s cũng trả về Melodiniq, key 879345873, mốc khớp 39.997s. Không dùng thông tin bản long để gán cho bản trong game."
+    },
+    {
+      "name": "Linked Tune",
+      "author": "水野健治 / Kenji Mizuno",
+      "files": ["audio/Linked Tune.mp3"],
+      "urls": ["https://www.youtube.com/watch?v=gaNle7J1dq8", "https://chunithm.sega.jp/music/original/"],
+      "evidence": "Video Linked Tune / 水野健治 trên kênh ゲキ！チュウマイ公式ちゃんねる của SEGA xác nhận tên nhạc và nghệ sĩ."
+    },
+    {
+      "name": "Space Shooter Redux",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "files": ["textures/ships/enemies/", "textures/ships/meteors/", "textures/ships/lasers/"],
+      "urls": ["https://opengameart.org/node/21238"],
+      "evidence": "Gói do Kenney đăng, có tàu, đạn và thiên thạch tương ứng. Không gán nguồn này cho ảnh Gradient-Space-Cursor-Ship.png."
+    },
+    {
+      "name": "The Battle for Wesnoth water animation",
+      "author": "zookeeper; bản remix của Zabin",
+      "license": "CC0 1.0",
+      "files": ["textures/dancingline/ocean/"],
+      "urls": ["https://opengameart.org/content/the-battle-for-wesnoth-water-animation", "https://opengameart.org/forumtopic/animated-water"],
+      "evidence": "Các tệp BFWwater+Z'sremix.gif, BFWwater(342x180)&Z'sremix(160x64).gif và Info trong dự án trùng thông tin gói tác giả. Gói Animated Ocean Tileset của Leonard Pabin là một gói khác, không tự gộp giấy phép."
+    },
+    {
+      "name": "Interface Sounds, Impact Sounds, Sci-fi Sounds, RPG Audio",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "files": ["audio/story/horizon/grab.wav", "audio/story/horizon/boundary.wav", "audio/story/horizon/rumble.wav", "audio/story/horizon/pull.wav", "audio/story/flower/petal.wav"],
+      "urls": ["https://kenney.nl/assets/interface-sounds", "https://kenney.nl/assets/impact-sounds", "https://kenney.nl/assets/sci-fi-sounds", "https://kenney.nl/assets/rpg-audio"],
+      "evidence": "Đối chiếu tên bản ghi gốc và cách chỉnh sửa trong audio/story/horizon/LICENSE.txt và audio/story/flower/LICENSE.txt."
+    },
+    {
+      "name": "glass-shattering_01.ogg",
+      "author": "C_Rogers",
+      "license": "CC0 1.0",
+      "files": ["audio/story/horizon/crack.wav"],
+      "urls": ["https://freesound.org/people/C_Rogers/sounds/203375/"],
+      "evidence": "Trang bản ghi gốc và giấy phép trong thư mục horizon. Không tự gán nguồn này cho audio/story/glass_crack.ogg vì đó là tệp khác."
+    },
+    {
+      "name": "Caviar Dreams",
+      "author": "Lauren Thompson / Nymphont",
+      "files": ["fonts/caviar_dreams_vi.ttf"],
+      "urls": ["https://www.fontspace.com/nymphont", "https://www.dafont.com/caviar-dreams.font"],
+      "evidence": "Tác giả của phông gốc được xác nhận trên trang tác giả. Chưa xác định người bổ sung bộ ký tự tiếng Việt trong tệp cục bộ."
+    },
+    {
+      "name": "VHS and CRT monitor effect; VHS Scanline Glitch",
+      "author": "pend00; hailyn",
+      "license": "CC0 1.0 (mã shader)",
+      "files": ["core/src/main/java/com/tofpinger/apbn/ending/EpilogueRewind.java"],
+      "urls": ["https://godotshaders.com/shader/vhs-and-crt-monitor-effect/", "https://godotshaders.com/shader/vhs-scanline-glitch/"],
+      "evidence": "Mã trong game ghi nguồn tham khảo; cả hai trang gốc xác nhận tác giả và CC0 cho mã shader."
+    },
+    {
+      "name": "Thư viện và công cụ",
+      "urls": ["https://libgdx.com/", "https://github.com/earlygrey/shapedrawer", "https://www.lwjgl.org/", "https://www.mapeditor.org/", "https://gradle.org/", "https://github.com/libgdx/gdx-liftoff"],
+      "evidence": "Đối chiếu core/build.gradle, gradle.properties, định dạng bản đồ và README của dự án."
+    },
+    {
+      "name": "Tác phẩm tham khảo",
+      "urls": ["https://store.steampowered.com/app/1240210/", "https://investors.boombit.com/wp-content/uploads/sites/3/2021/12/BoomBitQ1219finalENG.pdf", "https://www16.big.or.jp/~zun/", "https://undertale.com/", "https://deltarune.com/", "https://store.steampowered.com/app/2132850/", "https://chunithm.sega.jp/", "https://ongeki.sega.jp/"],
+      "evidence": "Các trò chơi đã được dùng làm hướng tham khảo trong quá trình thiết kế. Mục cảm hứng không có nghĩa là dùng trực tiếp nhạc hoặc hình ảnh của tất cả các trò chơi này."
+    }
+  ]
 }

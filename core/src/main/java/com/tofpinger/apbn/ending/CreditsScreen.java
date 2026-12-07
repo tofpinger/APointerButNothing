@@ -47,7 +47,7 @@ public final class CreditsScreen extends ScreenAdapter {
     private final ShapeDrawer shapes;
     private final String title, afterText;
     private final String[] headings, bodies;
-    private final float[] offsets;
+    private final float[] offsets, bodyHeights;
     private final float scrollSeconds;
     private final float titleStartY;
     private float elapsed, afterTime, exitTime = -1f;
@@ -85,6 +85,7 @@ public final class CreditsScreen extends ScreenAdapter {
         headings = new String[sections.size];
         bodies = new String[sections.size];
         offsets = new float[sections.size];
+        bodyHeights = new float[sections.size];
         layout.setText(titleFont, title, Color.WHITE, 940f, Align.center, true);
         titleStartY = (720f + layout.height) * 0.5f;
         float cursor = titleStartY + 60f;
@@ -93,6 +94,7 @@ public final class CreditsScreen extends ScreenAdapter {
             bodies[i] = sections.get(i).getString("body");
             offsets[i] = cursor;
             layout.setText(bodyFont, bodies[i], Color.WHITE, 940f, Align.center, true);
+            bodyHeights[i] = layout.height;
             cursor += 56f + layout.height + 112f;
         }
         scrollSeconds = TITLE_HOLD_SECONDS + SCROLL_RAMP_SECONDS * 0.5f
@@ -151,7 +153,7 @@ public final class CreditsScreen extends ScreenAdapter {
                 for (int i = 0; i < headings.length; i++) {
                     float y = origin - offsets[i];
                     drawText(headingFont, headings[i], y, edgeAlpha(y));
-                    drawText(bodyFont, bodies[i], y - 56f, edgeAlpha(y - 56f));
+                    drawText(bodyFont, bodies[i], y - 56f, edgeAlpha(y - 56f, bodyHeights[i]));
                 }
             }
         }
@@ -191,7 +193,12 @@ public final class CreditsScreen extends ScreenAdapter {
     }
 
     private static float edgeAlpha(float y) {
-        return Math.min(MathUtils.clamp(y / 100f, 0, 1), MathUtils.clamp((760f - y) / 100f, 0, 1));
+        return edgeAlpha(y, 0f);
+    }
+
+    // Một mục dài vẫn còn đọc được khi đầu mục đã cuộn lên khỏi khung hình.
+    private static float edgeAlpha(float y, float height) {
+        return Math.min(MathUtils.clamp(y / 100f, 0, 1), MathUtils.clamp((760f - y + height) / 100f, 0, 1));
     }
 
     private void beginAfterCredit() {
@@ -199,7 +206,7 @@ public final class CreditsScreen extends ScreenAdapter {
         afterCredit = true;
         game.progress.markCreditsSeen();
         afterTime = 0f;
-        music.fadeOut(1.5f);
+        // Linked Tune tiếp tục xuyên suốt cảnh hậu credit; beginExit() mới hạ nhạc để về menu.
     }
 
     private void beginExit() {

@@ -26,6 +26,7 @@ import com.tofpinger.apbn.progress.Chapter;
 import com.tofpinger.apbn.ui.GameMenu;
 import com.tofpinger.apbn.ui.GameFrame;
 import com.tofpinger.apbn.ui.MenuView;
+import com.tofpinger.apbn.ui.SystemWarning;
 import java.util.Arrays;
 
 /** Cảnh III: kéo Poynting tới ranh giới biển, làm nứt chân trời rồi bóc lớp trời.
@@ -46,7 +47,6 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private static final String SEA_IMAGE = "textures/story/interlude/sea_edge_recolored.png";
     private static final String SKY_CRACK_IMAGE = "textures/story/interlude/sea_edge_crack_frames/frame_11.png";
     private static final String WATER_GLIMMER_IMAGE = "textures/story/interlude/water_glimmer.png";
-    private static final String SYSTEM_WARNING_IMAGE = "textures/story/warning/warning2.png";
     private static final String SEA_WAVES_AUDIO = "audio/story/sea_waves.wav";
     private static final Clip[] ACTION_SOUND_CLIPS = {Clip.HORIZON_GRAB, Clip.HORIZON_BOUNDARY, Clip.HORIZON_CRACK};
     private static final String FONT_FILE = "fonts/caviar_dreams_vi.ttf";
@@ -188,7 +188,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private Texture poyntingTexture;
     private Texture seaTexture;
     private Texture glimmerTexture;
-    private Texture systemWarningTexture;
+    private SystemWarning systemWarning;
     private Texture fogTexture;
     private Texture crackFillTexture;
     private TextureRegion skyRegion;
@@ -250,8 +250,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         try {
             batch = game.batch;
             queueAssets();
-            systemWarningTexture = game.assets.get(SYSTEM_WARNING_IMAGE, Texture.class);
-            systemWarningTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+            systemWarning = new SystemWarning(game.assets, batch);
             poyntingTexture = game.assets.get(POYNTING_IMAGE, Texture.class);
             poyntingTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             poynting = new Sprite(poyntingTexture);
@@ -413,6 +412,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         disposed = true;
         if (gameMenu != null) gameMenu.dispose();
         if (dialogue != null) dialogue.dispose();
+        if (systemWarning != null) systemWarning.dispose();
         if (font != null) font.dispose();
         if (fogTexture != null) fogTexture.dispose();
         if (visuals != null) visuals.dispose();
@@ -421,8 +421,8 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
 
     public void queueAssets() {
         MenuView.queueAssets(game);
-        for (String path : new String[]{POYNTING_IMAGE, SEA_IMAGE, SKY_CRACK_IMAGE, WATER_GLIMMER_IMAGE,
-                SYSTEM_WARNING_IMAGE}) {
+        SystemWarning.queueAssets(game);
+        for (String path : new String[]{POYNTING_IMAGE, SEA_IMAGE, SKY_CRACK_IMAGE, WATER_GLIMMER_IMAGE}) {
             if (!game.assets.isLoaded(path)) game.assets.load(path, Texture.class);
         }
         if (!game.assets.isLoaded(SEA_WAVES_AUDIO)) game.assets.load(SEA_WAVES_AUDIO, Music.class);
@@ -1088,7 +1088,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             if (warning) {
                 viewport.apply();
                 batch.begin();
-                drawSystemWarningImage();
+                drawSystemWarning();
                 batch.end();
             }
         }
@@ -1096,7 +1096,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
 
     private void drawCrackDialogue() {
         if (crackPhase == CrackPhase.SYSTEM) {
-            drawSystemWarningImage();
+            drawSystemWarning();
             return;
         }
         String key;
@@ -1132,24 +1132,8 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
                 Color.WHITE, true);
     }
 
-    private void drawSystemWarningImage() {
-        float fit = Math.min(WORLD_WIDTH * 0.8f / systemWarningTexture.getWidth(),
-                WORLD_HEIGHT * 0.88f / systemWarningTexture.getHeight()) * 0.72f;
-        float width = systemWarningTexture.getWidth() * fit;
-        float height = systemWarningTexture.getHeight() * fit;
-        float centerX = viewport.getCamera().position.x;
-        float centerY = viewport.getCamera().position.y;
-        float previousColor = batch.getPackedColor();
-        boolean previousBlending = batch.isBlendingEnabled();
-        try {
-            batch.enableBlending();
-            batch.setColor(Color.WHITE);
-            batch.draw(systemWarningTexture, centerX - width * 0.5f,
-                    centerY - height * 0.5f, width, height);
-        } finally {
-            batch.setPackedColor(previousColor);
-            if (!previousBlending) batch.disableBlending();
-        }
+    private void drawSystemWarning() {
+        systemWarning.draw(batch, viewport, SystemWarning.Message.RENDER_BOUNDARY, 1f);
     }
 
     private void drawSeaEdge() {

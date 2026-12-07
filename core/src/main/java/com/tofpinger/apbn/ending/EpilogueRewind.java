@@ -155,7 +155,7 @@ final class EpilogueRewind implements Disposable {
             varying vec2 v_uv;
             uniform sampler2D u_texture, u_previous;
             uniform vec2 u_resolution;
-            uniform float u_time, u_cut, u_history, u_fade;
+            uniform float u_time, u_cut, u_history, u_entry, u_fade;
             float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
             vec2 bounded(vec2 uv) { return clamp(uv, 0.001, 0.999); }
             void main() {
@@ -186,7 +186,7 @@ final class EpilogueRewind implements Disposable {
                 color += vec3(0.69, 0.78, 0.88) * tracking * 0.08;
                 // Cú cắt chỉ lệch tín hiệu ngắn, không nháy trắng toàn màn liên tục.
                 color = mix(color, vec3(0.84, 0.88, 0.93), u_cut * 0.16);
-                gl_FragColor = vec4(mix(color, vec3(1.0), u_fade), 1.0);
+                gl_FragColor = vec4(mix(color, vec3(1.0), u_fade) * u_entry, 1.0);
             }
             """);
         if (!shader.isCompiled()) {
@@ -203,7 +203,7 @@ final class EpilogueRewind implements Disposable {
             boundary += SHOT_SECONDS[i];
             cut = Math.max(cut, 1f - smooth(Math.abs(time - boundary) / 0.14f));
         }
-        float fade = Math.max(1f - smooth(time / 0.55f), smooth((time - DURATION + 0.35f) / 0.35f));
+        float fade = smooth((time - DURATION + 0.35f) / 0.35f);
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
         ShaderProgram oldShader = batch.getShader();
@@ -218,6 +218,7 @@ final class EpilogueRewind implements Disposable {
         signal.setUniformf("u_time", time);
         signal.setUniformf("u_cut", cut);
         signal.setUniformf("u_history", hasHistory ? 1f : 0f);
+        signal.setUniformf("u_entry", smooth(time / 0.55f));
         signal.setUniformf("u_fade", fade);
         batch.draw(currentImage, 0, 0, 1280, 720);
         batch.end();

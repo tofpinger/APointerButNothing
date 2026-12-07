@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.BitmapFontCache;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
@@ -28,8 +27,7 @@ import java.util.TreeSet;
 /**
  * Quản lý danh mục và hiển thị lời thoại theo ID bằng font của AssetCatalog.
  *
- * Chữ mặc định trắng; riêng các cảnh báo khác dùng đỏ sáng. Intro có thể cung cấp ảnh riêng
- * cho ACCESS DENIED. Khung thoại là hình chữ nhật đen
+ * Chữ mặc định trắng; cảnh báo hệ thống được các screen vẽ riêng bằng SystemWarning. Khung thoại là hình chữ nhật đen
  * bán trong suốt được vẽ trực tiếp bằng ShapeRenderer. Chuỗi được chuẩn hóa NFC trước khi đo và vẽ, tự xuống dòng trong vùng
  * an toàn của viewport và tự thu nhỏ nếu vẫn tràn. Chữ hiện dần trên bố cục của cả câu để
  * vị trí và xuống dòng không thay đổi trong lúc chạy chữ.
@@ -234,7 +232,6 @@ public final class DialogueRenderer implements Disposable {
 
     private final AssetCatalog assets;
     private final BitmapFont externalFont;
-    private final Texture accessDeniedImage;
     private final GlyphLayout layout = new GlyphLayout();
     private final Matrix4 previousProjection = new Matrix4();
     private final Matrix4 dialogueBoxProjection = new Matrix4();
@@ -273,17 +270,11 @@ public final class DialogueRenderer implements Disposable {
     private float previousScaleY;
 
     public DialogueRenderer(AssetCatalog assets) {
-        this(assets, null);
-    }
-
-    /** Ảnh cảnh báo chỉ được dùng cho khóa ACCESS DENIED của Intro. Texture thuộc AssetManager chung. */
-    public DialogueRenderer(AssetCatalog assets, Texture accessDeniedImage) {
         if (assets == null) {
             throw new IllegalArgumentException("DialogueRenderer: AssetCatalog không được null.");
         }
         this.assets = assets;
         this.externalFont = null;
-        this.accessDeniedImage = accessDeniedImage;
     }
 
     /** Dùng cùng kiểu thoại cho màn độc lập tự sở hữu font, không nạp AssetCatalog của Intro. */
@@ -293,7 +284,6 @@ public final class DialogueRenderer implements Disposable {
         }
         this.assets = null;
         this.externalFont = font;
-        this.accessDeniedImage = null;
     }
 
     /** Thoại ngoài danh mục Intro, giữ nguyên khung, font, vùng an toàn và hiệu ứng chạy chữ. */
@@ -355,26 +345,6 @@ public final class DialogueRenderer implements Disposable {
         safeRight = viewCenterX + viewWidth * (0.5f - marginXRatio);
         safeBottom = viewBottom + viewHeight * marginYRatio;
         safeTop = viewBottom + viewHeight * (1f - marginYRatio);
-        if (SYSTEM_ACCESS_DENIED.equals(key) && accessDeniedImage != null) {
-            // Intro đã xử lý nền riêng; hộp cảnh báo giữ sắc nét, không phủ đỏ cả phòng.
-            float fit = Math.min((safeRight - safeLeft) / accessDeniedImage.getWidth(),
-                    (safeTop - safeBottom) / accessDeniedImage.getHeight()) * 0.72f;
-            float imageWidth = accessDeniedImage.getWidth() * fit;
-            float imageHeight = accessDeniedImage.getHeight() * fit;
-            float previousColor = batch.getPackedColor();
-            boolean previousBlending = batch.isBlendingEnabled();
-            try {
-                batch.enableBlending();
-                batch.setColor(Color.WHITE);
-                batch.draw(accessDeniedImage, viewCenterX - imageWidth * 0.5f,
-                        viewCenterY - imageHeight * 0.5f, imageWidth, imageHeight);
-            } finally {
-                batch.setPackedColor(previousColor);
-                if (!previousBlending) batch.disableBlending();
-                end(batch, font);
-            }
-            return;
-        }
         boolean warning = isWarning(key, text);
         String speaker = speakerFor(key, text);
         String visible = prepareVisiblePage(key, stripSpeakerPrefix(text, speaker), speaker);

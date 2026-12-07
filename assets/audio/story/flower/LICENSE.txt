@@ -1,0 +1,10 @@
+Flower petal sound
+
+Source: Kenney, RPG Audio 1.0, Audio/cloth2.ogg.
+Pack: https://kenney.nl/assets/rpg-audio
+License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+
+petal.wav is a short soft rustle for detaching a petal in Chapter I and for the
+petal coming loose by itself in Chapter V. There is no sharp ripping or impact.
+Prepared as mono PCM WAV, 44.1 kHz / 16 bit, with a 6 kHz low-pass, DC removal,
+short fades and peak normalization to -6 dBFS. Final gain follows the SFX setting.

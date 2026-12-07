@@ -4,15 +4,16 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Align;
@@ -20,34 +21,28 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.tofpinger.apbn.APointerButNothing;
 import com.tofpinger.apbn.audio.GameAudio.Clip;
 import com.tofpinger.apbn.audio.MusicTrack;
+import com.tofpinger.apbn.audio.SoundEffect;
 import com.tofpinger.apbn.intro.AssetCatalog;
 import com.tofpinger.apbn.intro.BloomLayout;
 import com.tofpinger.apbn.intro.DialogueRenderer;
 import com.tofpinger.apbn.intro.GameConfig;
+import com.tofpinger.apbn.intro.FlowerPuzzle;
+import com.tofpinger.apbn.intro.IntroVisuals;
+import com.tofpinger.apbn.intro.LabBackdrop;
 import com.tofpinger.apbn.intro.PoyntingCursor;
 import com.tofpinger.apbn.progress.Chapter;
 import com.tofpinger.apbn.ui.GameMenu;
 import com.tofpinger.apbn.ui.GameFrame;
 import com.tofpinger.apbn.ui.MenuView;
 
-import java.util.Random;
-
-/** Màn kết độc lập, mở đầu trên nền đen với các chữ số nhị phân rồi chuyển sang cảnh thế giới tự khôi phục. */
+/** Chương V: khoảng trắng tưởng như vô hạn, lỗi ranh giới rồi thế giới tự khôi phục. */
 public final class EpilogueScreen extends ScreenAdapter {
     public enum State { WHITE_VOID, BOUNDARY_ERROR, REWIND, RESTORING, RESTORED, FIRST_PETAL }
 
     private static final float OPENING_FADE_SECONDS = 5f;
+    private static final float VOID_CURSOR_SCALE = 1.25f;
     private static final float MUSIC_FADE_SECONDS = 1.2f;
     private static final float REWIND_FADE_SECONDS = 0.6f;
-    private static final int BINARY_COLUMN_COUNT = 58;
-    private static final float BINARY_COLUMN_MARGIN = 80f;
-
-    private static final class BinaryColumn {
-        float x, y, speed, size, opacity;
-        int length, fadedLength;
-        String fadedDigits, brightDigits, lastDigit;
-    }
-
     private static final String[] WHITE_VOID_LINES = {
             "Mình... làm được rồi?",
             "Hình như... không còn ranh giới nào nữa?",
@@ -72,17 +67,24 @@ public final class EpilogueScreen extends ScreenAdapter {
     };
     private static final float BOUNDARY_FIRST_END = 5f;
     private static final float BOUNDARY_SYSTEM_END = 8.5f;
-    private static final float BOUNDARY_SECOND_END = 14f;
-    private static final float BOUNDARY_ERROR_SECONDS = 19.9f;
-    private static final float[] FREEZE_AT = {1.8f, 6.3f, 11.4f, 16.4f, 18.2f};
-    private static final float FREEZE_SECONDS = 0.13f;
+    private static final float WARNING_FADE_SECONDS = 0.55f;
+    private static final float WARNING_RECOVERY_SECONDS = 1.05f;
+    private static final float REWIND_ENTRY_FADE_SECONDS = 0.65f;
+    private static final float BOUNDARY_RECOVERY_END = BOUNDARY_SYSTEM_END + WARNING_RECOVERY_SECONDS;
+    private static final float BOUNDARY_SECOND_END = 14f + WARNING_RECOVERY_SECONDS;
+    private static final float BOUNDARY_ERROR_SECONDS = 19.9f + WARNING_RECOVERY_SECONDS;
+    private static final float[] FREEZE_AT = {1.8f, 6.3f, 12.45f, 17.45f, 19.25f};
+    private static final float FREEZE_SECONDS = 0.22f;
     private static final int TRAIL_LENGTH = 24;
+    private static final float TRAIL_SAMPLE_SECONDS = 1f / 30f;
     private static final float RESTORING_SECONDS = 2.3f;
     private static final float RESTORED_SECONDS = 2.4f;
-    private static final int FIRST_FALLING_PETAL = 11; // Layer_1_front, cánh ngoài phía trước.
-    private static final float PETAL_SHAKE_START = 0.15f;
-    private static final float PETAL_SHAKE_SECONDS = 0.8f;
-    private static final float PETAL_FALL_SECONDS = 2f;
+    private static final int FIRST_MOVING_PETAL = 11; // Layer_1_front, cánh ngoài phía trước.
+    private static final float PETAL_TILT_START = 0.95f;
+    private static final float PETAL_TILT_SECONDS = 2.3f;
+    private static final float PETAL_TILT_DEGREES = -78f;
+    private static final float PETAL_FADE_DELAY = 0.2f;
+    private static final float PETAL_FADE_SECONDS = 0.65f;
     private static final float FIRST_PETAL_DIALOGUE_START = 4.2f;
     private static final float FIRST_PETAL_TITLE_START = 10.2f;
     private static final float END_SECONDS = FIRST_PETAL_TITLE_START + 2f;
@@ -100,32 +102,33 @@ public final class EpilogueScreen extends ScreenAdapter {
     private final Vector3 mouseWorld = new Vector3();
     private final float[] trailX = new float[TRAIL_LENGTH];
     private final float[] trailY = new float[TRAIL_LENGTH];
-    private final BinaryColumn[] binaryColumns = new BinaryColumn[BINARY_COLUMN_COUNT];
     // Tất cả texture, sound và font thuộc catalog này; không dùng tài nguyên của IntroScreen đã dispose.
     private AssetCatalog assets;
     private MusicTrack endMusic, rewindSound, linkedTune;
+    private SoundEffect petalSound;
     private boolean linkedTuneStarted;
     private boolean linkedTuneHandedOff;
     private DialogueRenderer dialogue;
+    private EpilogueVisuals visuals;
     private EpilogueRewind rewind;
     private PoyntingCursor poynting;
-    private Sprite[] roomStages;
-    private Sprite[] bloomPetals;
-    private Sprite bloomBaseBack;
-    private Sprite bloomBaseFront;
-    private Sprite bloomCore;
-    private Sprite whiteFlash;
-    private Sprite boundaryGhost;
+    private LabBackdrop room;
+    private IntroVisuals roomVisuals;
+    private FlowerPuzzle bloom;
+    private Sprite tiltingPetal;
     private Texture boundaryWarningTexture;
     private Texture restoredWarningTexture;
     private Texture whiteCoverPixel;
-    private BitmapFont binaryFont;
     private float boundaryX, boundaryY, boundaryTargetX, boundaryTargetY;
     private float lastMouseMoveTime = -100f;
     private float nextRollbackTime;
     private int trailHead;
+    private float trailSampleTime;
+    private float pointerSampleTime;
+    private float voidTime;
     private float fontLineHeight;
-    private float firstPetalX, firstPetalY;
+    private BitmapFont endingTitleFont;
+    private float petalPivotX, petalPivotY;
     private float openingFadeTime;
     private final InputAdapter input = new InputAdapter() {
         @Override
@@ -158,10 +161,12 @@ public final class EpilogueScreen extends ScreenAdapter {
             boundaryWarningTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             restoredWarningTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             fontLineHeight = assets.getFont().getLineHeight();
+            endingTitleFont = game.assets.get(CreditsScreen.TITLE_FONT, BitmapFont.class);
             endMusic = new MusicTrack(game.audio, Clip.END, game.assets.get(Clip.END.path, Music.class));
             rewindSound = new MusicTrack(game.audio, Clip.REWIND, game.assets.get(Clip.REWIND.path, Music.class));
             linkedTune = new MusicTrack(game.audio, Clip.LINKED_TUNE,
                     game.assets.get(Clip.LINKED_TUNE.path, Music.class));
+            petalSound = new SoundEffect(game.audio, Clip.PETAL, game.assets.get(Clip.PETAL.path, Sound.class));
             gameMenu = new GameMenu(game, Chapter.EPILOGUE, () -> game.openChapter(Chapter.EPILOGUE),
                     this::pauseAudio, this::resumeAudio);
             dialogue = new DialogueRenderer(assets);
@@ -194,8 +199,15 @@ public final class EpilogueScreen extends ScreenAdapter {
         } else {
             stateTime += dt;
         }
-        if (state == State.WHITE_VOID || state == State.BOUNDARY_ERROR) updateBinaryColumns(dt);
+        if (state == State.WHITE_VOID || state == State.BOUNDARY_ERROR) voidTime += dt;
+        if (state == State.WHITE_VOID) poynting.placeAt(GameConfig.WORLD_WIDTH * 0.5f,
+            GameConfig.WORLD_HEIGHT * 0.5f + MathUtils.sin(voidTime * 1.4f) * 8f);
         if (state == State.BOUNDARY_ERROR) updateBoundaryError(dt);
+        if (state == State.RESTORING || state == State.RESTORED || state == State.FIRST_PETAL) {
+            roomVisuals.update(dt);
+            room.update(dt);
+            bloom.update(dt);
+        }
         if (state == State.FIRST_PETAL) updateFirstPetal();
         if (stateTime >= durationFor(state)) {
             advanceState();
@@ -203,7 +215,7 @@ public final class EpilogueScreen extends ScreenAdapter {
         updateAudio(dt);
 
         if (state == State.WHITE_VOID || state == State.BOUNDARY_ERROR) {
-            Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
+            Gdx.gl.glClearColor(0.90f, 0.91f, 0.93f, 1f);
         } else {
             // Keep any uncovered edges dark like the final room backdrop.
             float clear = state == State.FIRST_PETAL || state == State.RESTORED ? 0.015f : 1f;
@@ -213,7 +225,7 @@ public final class EpilogueScreen extends ScreenAdapter {
         if (state == State.WHITE_VOID) renderWhiteVoid();
         else if (state == State.BOUNDARY_ERROR) renderBoundaryError();
         else if (state == State.REWIND) {
-            rewind.draw(batch, assets.getFont(), stateTime);
+            rewind.draw(batch, stateTime);
             renderRestoreMessage();
         }
         else if (state == State.RESTORING) {
@@ -249,6 +261,7 @@ public final class EpilogueScreen extends ScreenAdapter {
         if (endMusic != null) endMusic.stop();
         if (rewindSound != null) rewindSound.stop();
         if (linkedTune != null && !linkedTuneHandedOff) linkedTune.stop();
+        if (petalSound != null) petalSound.stop();
     }
 
     @Override
@@ -259,20 +272,26 @@ public final class EpilogueScreen extends ScreenAdapter {
         if (gameMenu != null) gameMenu.dispose();
         if (dialogue != null) dialogue.dispose();
         if (rewind != null) rewind.dispose();
-        if (binaryFont != null) binaryFont.dispose();
+        if (visuals != null) visuals.dispose();
+        if (bloom != null) bloom.dispose();
+        if (room != null) room.dispose();
+        if (roomVisuals != null) roomVisuals.dispose();
         if (whiteCoverPixel != null) whiteCoverPixel.dispose();
         if (assets != null) assets.dispose();
     }
 
     public void queueAssets() {
         MenuView.queueAssets(game);
+        MenuView.queueFont(game, CreditsScreen.TITLE_FONT, CreditsScreen.TITLE_FONT_SIZE, 0f);
         for (Clip clip : new Clip[]{Clip.END, Clip.REWIND, Clip.LINKED_TUNE}) {
             if (!game.assets.isLoaded(clip.path)) game.assets.load(clip.path, Music.class);
         }
+        if (!game.assets.isLoaded(Clip.PETAL.path)) game.assets.load(Clip.PETAL.path, Sound.class);
         assets = new AssetCatalog(game.assets);
         assets.load();
         String[] textures = {
             "textures/story/interlude/sea_edge_recolored.png",
+            "textures/story/interlude/sea_edge_crack_frames/frame_11.png",
             BOUNDARY_WARNING_IMAGE,
             RESTORED_WARNING_IMAGE,
             "textures/ships/Gradient-Space-Cursor-Ship.png",
@@ -281,11 +300,6 @@ public final class EpilogueScreen extends ScreenAdapter {
             "textures/ships/enemies/enemyBlack2.png"
         };
         for (String path : textures) {
-            if (!game.assets.isLoaded(path)) game.assets.load(path, com.badlogic.gdx.graphics.Texture.class);
-        }
-        for (int i = 0; i < 12; i++) {
-            String path = "textures/story/interlude/sea_edge_crack_frames/frame_"
-                    + (i < 10 ? "0" : "") + i + ".png";
             if (!game.assets.isLoaded(path)) game.assets.load(path, com.badlogic.gdx.graphics.Texture.class);
         }
         game.assets.finishLoading();
@@ -301,74 +315,53 @@ public final class EpilogueScreen extends ScreenAdapter {
             rewindSound.fadeOut(Math.max(0f, EpilogueRewind.DURATION - stateTime));
         }
         if (state == State.FIRST_PETAL) {
-            if (!linkedTuneStarted && stateTime >= PETAL_SHAKE_START + PETAL_SHAKE_SECONDS) {
+            if (!linkedTuneStarted && stateTime >= PETAL_TILT_START) {
                 linkedTuneStarted = true;
+                petalSound.play();
                 linkedTune.play(false, MUSIC_FADE_SECONDS);
             }
         }
         endMusic.update(delta);
         rewindSound.update(delta);
         linkedTune.update(delta);
+        petalSound.update();
     }
 
     private void pauseAudio() {
         endMusic.pause();
         rewindSound.pause();
         linkedTune.pause();
+        petalSound.pause();
     }
 
     private void resumeAudio() {
         endMusic.resume();
         rewindSound.resume();
         linkedTune.resume();
+        petalSound.resume();
     }
 
+    // Cùng bộ dựng phòng/hoa với Chương I để ánh sáng, bụi và glow luôn đồng bộ.
     private void prepareVisuals() {
-        roomStages = new Sprite[GameConfig.ROOM_OVERVIEW_DAMAGE_IMAGES.size() + 1];
-        roomStages[0] = roomSprite(GameConfig.ROOM_OVERVIEW_IMAGE);
-        for (int i = 0; i < GameConfig.ROOM_OVERVIEW_DAMAGE_IMAGES.size(); i++) {
-            roomStages[i + 1] = roomSprite(GameConfig.ROOM_OVERVIEW_DAMAGE_IMAGES.get(i));
-        }
-        bloomBaseBack = new Sprite(assets.getBloomBaseBackTexture());
-        bloomBaseFront = new Sprite(assets.getBloomBaseFrontTexture());
-        bloomCore = new Sprite(assets.getBloomCoreTexture());
-        float x = GameConfig.FLOWER_COMPOSITION_CENTER_X;
-        float y = GameConfig.FLOWER_COMPOSITION_CENTER_Y;
-        float scale = GameConfig.OVERVIEW_FLOWER_SCALE;
-        BloomLayout.placeBaseBack(bloomBaseBack, x, y, scale);
-        BloomLayout.placeBaseFront(bloomBaseFront, x, y, scale);
-        BloomLayout.placeCore(bloomCore, x, y, scale);
-        bloomPetals = new Sprite[GameConfig.PETAL_COUNT];
-        for (int i = 0; i < bloomPetals.length; i++) {
-            bloomPetals[i] = new Sprite(assets.getPetalTexture(i));
-            BloomLayout.placePetal(bloomPetals[i], i, x, y, scale, 0f, 0f, 0f);
-        }
-        whiteFlash = new Sprite(assets.getTexture(GameConfig.WHITE_FLASH_IMAGE));
-        boundaryGhost = new Sprite(assets.getTexture(GameConfig.POYNTING_CURSOR_IMAGE));
+        roomVisuals = new IntroVisuals();
+        room = new LabBackdrop(assets, roomVisuals);
+        bloom = new FlowerPuzzle(assets, poynting, roomVisuals);
+        bloom.setPoyntingFrame(GameConfig.POYNTING_CLOSE_WIDTH, GameConfig.POYNTING_CLOSE_HEIGHT);
+        tiltingPetal = new Sprite(assets.getPetalTexture(FIRST_MOVING_PETAL));
+        resetTiltingPetal();
         createWhiteCoverPixel();
-        createBinaryFont();
-        createBinaryColumns();
+        visuals = new EpilogueVisuals(batch, whiteCoverPixel, assets.getTexture(GameConfig.POYNTING_CURSOR_IMAGE));
     }
 
-    private void createBinaryFont() {
-        com.badlogic.gdx.files.FileHandle fontFile = Gdx.files.internal("fonts/Consolas Regular.ttf");
-        if (!fontFile.exists()) {
-            String windowsDirectory = System.getenv("WINDIR");
-            if (windowsDirectory == null) return;
-            fontFile = Gdx.files.absolute(windowsDirectory + "/Fonts/consola.ttf");
-        }
-        if (!fontFile.exists()) return;
-        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(fontFile);
-        try {
-            FreeTypeFontGenerator.FreeTypeFontParameter parameter =
-                    new FreeTypeFontGenerator.FreeTypeFontParameter();
-            parameter.size = 24;
-            parameter.characters = "01";
-            parameter.color = Color.WHITE;
-            binaryFont = generator.generateFont(parameter);
-        } finally {
-            generator.dispose();
-        }
+    private void resetTiltingPetal() {
+        BloomLayout.placePetal(tiltingPetal, FIRST_MOVING_PETAL,
+            GameConfig.FLOWER_COMPOSITION_CENTER_X, GameConfig.FLOWER_COMPOSITION_CENTER_Y,
+            GameConfig.OVERVIEW_FLOWER_SCALE, 0f, 0f, 0f);
+        tiltingPetal.setScale(1f);
+        tiltingPetal.setOrigin(tiltingPetal.getWidth() * 0.5f, tiltingPetal.getHeight() * 0.10f);
+        tiltingPetal.setColor(Color.WHITE);
+        petalPivotX = tiltingPetal.getX() + tiltingPetal.getOriginX();
+        petalPivotY = tiltingPetal.getY() + tiltingPetal.getOriginY();
     }
 
     private void createWhiteCoverPixel() {
@@ -382,69 +375,6 @@ public final class EpilogueScreen extends ScreenAdapter {
         }
     }
 
-    private void createBinaryColumns() {
-        Random random = new Random(2026);
-        float spacing = GameConfig.WORLD_WIDTH / binaryColumns.length;
-        for (int i = 0; i < binaryColumns.length; i++) {
-            BinaryColumn column = new BinaryColumn();
-            column.x = (i + 0.5f) * spacing + (random.nextFloat() - 0.5f) * spacing * 0.5f;
-            column.y = GameConfig.WORLD_HEIGHT * (0.58f + random.nextFloat() * 0.52f);
-            column.speed = 5f + random.nextFloat() * 9f;
-            column.size = (36f + random.nextFloat() * 28f) / 3f;
-            column.opacity = 0.55f + random.nextFloat() * 0.35f;
-            column.length = 8 + random.nextInt(20);
-            column.fadedLength = column.length / 2;
-            StringBuilder faded = new StringBuilder();
-            StringBuilder bright = new StringBuilder();
-            for (int digitIndex = 0; digitIndex < column.length; digitIndex++) {
-                StringBuilder segment = digitIndex < column.fadedLength ? faded : bright;
-                if (segment.length() > 0) segment.append('\n');
-                char digit = random.nextBoolean() ? '0' : '1';
-                segment.append(digit);
-                if (digitIndex == column.length - 1) column.lastDigit = String.valueOf(digit);
-            }
-            column.fadedDigits = faded.toString();
-            column.brightDigits = bright.toString();
-            binaryColumns[i] = column;
-        }
-    }
-
-    private void updateBinaryColumns(float delta) {
-        if (delta <= 0f) return;
-        for (BinaryColumn column : binaryColumns) {
-            column.y -= column.speed * delta;
-            if (column.y < -BINARY_COLUMN_MARGIN) {
-                column.y = GameConfig.WORLD_HEIGHT + BINARY_COLUMN_MARGIN
-                        + column.length * column.size;
-            }
-        }
-    }
-
-    private void drawBinaryColumns() {
-        BitmapFont font = binaryFont != null ? binaryFont : assets.getFont();
-        float lineHeight = font.getLineHeight();
-        float oldScaleX = font.getData().scaleX;
-        float oldScaleY = font.getData().scaleY;
-        float oldColor = font.getColor().toFloatBits();
-        try {
-            for (BinaryColumn column : binaryColumns) {
-                font.getData().setScale(column.size / lineHeight);
-                font.setColor(0.28f, 0.58f, 1f, column.opacity * 0.35f);
-                font.draw(batch, column.fadedDigits, column.x, column.y);
-                font.setColor(0.38f, 0.76f, 1f, column.opacity);
-                font.draw(batch, column.brightDigits, column.x,
-                        column.y - column.fadedLength * column.size);
-                font.setColor(0.55f, 0.9f, 1f, Math.min(1f, column.opacity + 0.1f));
-                font.draw(batch, column.lastDigit, column.x,
-                        column.y - (column.length - 1) * column.size);
-            }
-        } finally {
-            font.getData().setScale(oldScaleX, oldScaleY);
-            Color.abgr8888ToColor(font.getColor(), oldColor);
-            batch.setColor(Color.WHITE);
-        }
-    }
-
     private boolean updateBoundaryPointer(int screenX, int screenY) {
         if (state != State.BOUNDARY_ERROR || stateTime >= 16f) return false;
         viewport.unproject(mouseWorld.set(screenX, screenY, 0f));
@@ -454,90 +384,35 @@ public final class EpilogueScreen extends ScreenAdapter {
         return true;
     }
 
-    private Sprite roomSprite(String path) {
-        Sprite sprite = new Sprite(assets.getTexture(path));
-        float width = GameConfig.fitWidth(sprite.getTexture().getWidth(), sprite.getTexture().getHeight(),
-                GameConfig.ROOM_WIDTH, GameConfig.ROOM_HEIGHT);
-        float height = GameConfig.fitHeight(sprite.getTexture().getWidth(), sprite.getTexture().getHeight(),
-                GameConfig.ROOM_WIDTH, GameConfig.ROOM_HEIGHT);
-        sprite.setBounds(GameConfig.ROOM_X + (GameConfig.ROOM_WIDTH - width) * 0.5f,
-                GameConfig.ROOM_Y + (GameConfig.ROOM_HEIGHT - height) * 0.5f, width, height);
-        return sprite;
-    }
-
+    // Ký ức cuối lóe trắng, rồi hiện nguyên căn phòng đã khôi phục; không ráp lại từng đồ vật.
     private void renderRestoring() {
-        // Repeat a few visual frames while the room rebuilds; the render loop keeps running.
-        float held = stateTime > 1.12f && stateTime < 1.25f ? 1.12f : stateTime;
-        float sampled = (float) Math.floor(held * 40f) / 40f;
-        float progress = MathUtils.clamp(sampled / RESTORING_SECONDS, 0f, 1f);
-        float reveal = MathUtils.clamp(progress / 0.12f, 0f, 1f);
-        float repair = MathUtils.clamp((progress - 0.08f) / 0.92f, 0f, 1f)
-                * (roomStages.length - 1);
-        int step = Math.min((int) repair, roomStages.length - 2);
-        float blend = repair >= roomStages.length - 1 ? 1f : repair - step;
-        int damagedIndex = roomStages.length - 1 - step;
-        int restoredIndex = Math.max(0, damagedIndex - 1);
-
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
-        drawRestoringStage(roomStages[damagedIndex], reveal);
-        if (blend > 0f) drawRestoringStage(roomStages[restoredIndex], reveal * blend);
-        if (progress > 0.23f) {
-            float closure = MathUtils.clamp((progress - 0.23f) / 0.77f, 0f, 1f);
-            closure = closure * closure * (3f - 2f * closure);
-            drawClosedFlower(closure, true);
+        room.drawRestored(batch, 1f);
+        room.drawParticles(batch, 1f);
+        drawClosedFlower();
+        float white = 1f - smooth(MathUtils.clamp((stateTime - 0.10f) / 0.75f, 0f, 1f));
+        if (white > 0f) {
+            batch.setColor(1f, 1f, 1f, white);
+            batch.draw(whiteCoverPixel, 0f, 0f, GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
+            batch.setColor(Color.WHITE);
         }
-        float warning = ((int) (stateTime * 23f) % 19 < 2) ? 0.12f : 0.055f;
-        whiteFlash.setBounds(0f, 0f, GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
-        whiteFlash.setColor(0.95f, 0.06f, 0.10f, warning);
-        whiteFlash.draw(batch);
-        whiteFlash.setColor(Color.WHITE);
-        batch.setColor(Color.WHITE);
         batch.end();
     }
 
-    private void drawClosedFlower(float closure, boolean returning) {
-        // Keep the same front/back petal order as the opening flower, so Poynting
-        // finishes inside the bud instead of being painted over its closed petals.
-        for (int i = 0; i < bloomPetals.length; i++) {
-            Sprite petal = bloomPetals[i];
-            BloomLayout.placePetal(petal, i, GameConfig.FLOWER_COMPOSITION_CENTER_X,
-                    GameConfig.FLOWER_COMPOSITION_CENTER_Y, GameConfig.OVERVIEW_FLOWER_SCALE, 0f, 0f, 0f);
-            if (returning) {
-                float angle = MathUtils.PI2 * i / bloomPetals.length;
-                petal.translate(MathUtils.cos(angle) * (1f - closure) * 220f,
-                        MathUtils.sin(angle) * (1f - closure) * 170f);
-            }
-        }
-        bloomBaseBack.draw(batch);
-        for (int first = bloomPetals.length - BloomLayout.PETALS_PER_LAYER;
-             first >= 0; first -= BloomLayout.PETALS_PER_LAYER) {
-            bloomPetals[first].draw(batch);
-        }
-        bloomCore.draw(batch);
-        if (returning) {
-            float fromX = GameConfig.WINDOW_CENTER_X;
-            float fromY = GameConfig.WINDOW_CENTER_Y;
-            float toX = bloomCore.getX() + bloomCore.getWidth() * 0.5f;
-            float toY = bloomCore.getY() + bloomCore.getHeight() * 0.5f;
-            poynting.placeAt(MathUtils.lerp(fromX, toX, closure), MathUtils.lerp(fromY, toY, closure));
-        }
-        poynting.render(batch);
-        for (int first = 0; first < bloomPetals.length; first += BloomLayout.PETALS_PER_LAYER) {
-            for (int i = first + 1; i < first + BloomLayout.PETALS_PER_LAYER; i++) {
-                bloomPetals[i].draw(batch);
-            }
-        }
-        bloomBaseFront.draw(batch);
+    private void drawClosedFlower() {
+        roomVisuals.drawFlowerAura(batch, bloom);
+        bloom.render(batch);
     }
 
     private void renderRestored() {
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
-        roomStages[0].draw(batch);
-        drawClosedFlower(1f, false);
+        room.drawRestored(batch, 1f);
+        room.drawParticles(batch, 1f);
+        drawClosedFlower();
         batch.end();
         drawSystemNotice("SYSTEM RESTORED\nAll changes have been reverted.\nNo progress saved.");
     }
@@ -547,10 +422,11 @@ public final class EpilogueScreen extends ScreenAdapter {
     }
 
     private void drawSystemNotice(String message) {
-        drawSystemNotice(message, 0f, 0f);
+        drawSystemNotice(message, 1f);
     }
 
-    private void drawSystemNotice(String message, float offsetX, float offsetY) {
+    private void drawSystemNotice(String message, float opacity) {
+        if (opacity <= 0f) return;
         textViewport.apply();
         batch.setProjectionMatrix(textViewport.getCamera().combined);
         batch.begin();
@@ -560,17 +436,17 @@ public final class EpilogueScreen extends ScreenAdapter {
         if (warningImage != null) {
             float width = textViewport.getWorldWidth();
             float height = textViewport.getWorldHeight();
-            // Giữ lớp phủ đỏ của cảnh báo nhưng không vẽ chữ cũ chồng lên ảnh.
-            dialogue.drawText(batch, textViewport,
-                    boundaryWarning ? "epilogue.boundary.1" : "epilogue.system-restored.warning",
-                    "", DialogueRenderer.ANCHOR_CENTER, Color.WHITE, false);
+            // Cảnh đầu tự điều khiển màu nền và đoạn hồi phục; cảnh đã khôi phục giữ lớp phủ riêng.
+            if (!boundaryWarning) dialogue.drawText(batch, textViewport,
+                    "epilogue.system-restored.warning", "", DialogueRenderer.ANCHOR_CENTER, Color.WHITE, false);
             float fit = Math.min(width * 0.8f / warningImage.getWidth(),
-                    height * 0.88f / warningImage.getHeight()) * WARNING_IMAGE_SCALE;
+                    height * 0.88f / warningImage.getHeight()) * (boundaryWarning ? 0.70f : WARNING_IMAGE_SCALE);
             float imageWidth = warningImage.getWidth() * fit;
             float imageHeight = warningImage.getHeight() * fit;
-            batch.setColor(Color.WHITE);
+            batch.setColor(1f, 1f, 1f, opacity);
             batch.draw(warningImage, (width - imageWidth) * 0.5f,
                     (height - imageHeight) * 0.5f, imageWidth, imageHeight);
+            batch.setColor(Color.WHITE);
             batch.end();
             return;
         }
@@ -587,8 +463,8 @@ public final class EpilogueScreen extends ScreenAdapter {
             if (textLayout.height <= height * 0.78f || scale <= 0.2f) break;
             scale *= 0.9f;
         } while (true);
-        float x = (width - wrapWidth) * 0.5f + offsetX;
-        float y = height * (1f - RESTORING_TOP_MARGIN_RATIO) + offsetY;
+        float x = (width - wrapWidth) * 0.5f;
+        float y = height * (1f - RESTORING_TOP_MARGIN_RATIO);
         textLayout.setText(font, message, SYSTEM_TEXT_SHADOW, wrapWidth, Align.center, true);
         font.draw(batch, textLayout, x + 2f, y - 2f);
         textLayout.setText(font, message, SYSTEM_TEXT_COLOR, wrapWidth, Align.center, true);
@@ -598,32 +474,16 @@ public final class EpilogueScreen extends ScreenAdapter {
         batch.end();
     }
 
-    private void drawRestoringStage(Sprite stage, float alpha) {
-        stage.setAlpha(alpha);
-        stage.draw(batch);
-        stage.setColor(Color.WHITE);
-    }
-
+    // Giữ gốc cánh làm trục: nghiêng ra ngoài nụ, dừng một nhịp rồi tan nhẹ tại chỗ.
     private void updateFirstPetal() {
-        Sprite petal = bloomPetals[FIRST_FALLING_PETAL];
-        petal.setPosition(firstPetalX, firstPetalY);
-        petal.setRotation(0f);
-        float elapsed = stateTime - PETAL_SHAKE_START;
-        if (elapsed > 0f && elapsed < PETAL_SHAKE_SECONDS) {
-            float strength = elapsed / PETAL_SHAKE_SECONDS;
-            petal.setPosition(firstPetalX + MathUtils.sin(elapsed * 38f) * 7f * strength, firstPetalY);
-            petal.setRotation(MathUtils.sin(elapsed * 32f) * 5f * strength);
-        } else if (elapsed >= PETAL_SHAKE_SECONDS) {
-            float fallTime = elapsed - PETAL_SHAKE_SECONDS;
-            float progress = Math.min(1f, fallTime / PETAL_FALL_SECONDS);
-            float drift = progress * progress * (3f - 2f * progress);
-            float floorY = bloomBaseFront.getY() - 90f;
-            float y = MathUtils.lerp(firstPetalY, floorY, progress * progress);
-            float x = firstPetalX - 180f * drift + MathUtils.sin(fallTime * 11f) * 7f * (1f - progress);
-            petal.setPosition(x, y);
-            petal.setRotation(-75f * drift);
-        }
-
+        float elapsed = stateTime - PETAL_TILT_START;
+        float progress = MathUtils.clamp(elapsed / PETAL_TILT_SECONDS, 0f, 1f);
+        tiltingPetal.setPosition(petalPivotX - tiltingPetal.getOriginX(),
+            petalPivotY - tiltingPetal.getOriginY());
+        tiltingPetal.setRotation(PETAL_TILT_DEGREES * smooth(progress));
+        float fade = MathUtils.clamp((elapsed - PETAL_TILT_SECONDS - PETAL_FADE_DELAY)
+            / PETAL_FADE_SECONDS, 0f, 1f);
+        tiltingPetal.setAlpha(1f - smooth(fade));
     }
 
     private void renderFirstPetal() {
@@ -631,28 +491,14 @@ public final class EpilogueScreen extends ScreenAdapter {
             renderEndTitle();
             return;
         }
+        boolean tilting = stateTime >= PETAL_TILT_START;
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
-        roomStages[0].draw(batch);
-        bloomBaseBack.draw(batch);
-        for (int first = bloomPetals.length - BloomLayout.PETALS_PER_LAYER;
-             first >= 0; first -= BloomLayout.PETALS_PER_LAYER) {
-            bloomPetals[first].draw(batch);
-        }
-        bloomCore.draw(batch);
-        poynting.render(batch); // Ở trong nụ, bị các cánh phía trước che.
-        for (int first = 0; first < bloomPetals.length; first += BloomLayout.PETALS_PER_LAYER) {
-            for (int i = first + 1; i < first + BloomLayout.PETALS_PER_LAYER; i++) {
-                if (i != FIRST_FALLING_PETAL || stateTime < PETAL_SHAKE_START + PETAL_SHAKE_SECONDS) {
-                    bloomPetals[i].draw(batch);
-                }
-            }
-        }
-        bloomBaseFront.draw(batch);
-        if (stateTime >= PETAL_SHAKE_START + PETAL_SHAKE_SECONDS) {
-            bloomPetals[FIRST_FALLING_PETAL].draw(batch);
-        }
+        room.drawRestored(batch, 1f);
+        room.drawParticles(batch, 1f);
+        roomVisuals.drawFlowerAura(batch, bloom);
+        bloom.render(batch, tilting ? FIRST_MOVING_PETAL : -1, tilting ? tiltingPetal : null);
         batch.end();
         if (stateTime >= FIRST_PETAL_DIALOGUE_START) {
             drawDialogueText("epilogue.first-petal", FIRST_PETAL_LINE);
@@ -664,35 +510,31 @@ public final class EpilogueScreen extends ScreenAdapter {
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
         float fade = MathUtils.clamp((stateTime - FIRST_PETAL_TITLE_START) / 1.1f, 0f, 1f);
-        roomStages[0].setColor(0.58f, 0.61f, 0.74f, 1f - fade);
-        roomStages[0].draw(batch);
-        roomStages[0].setColor(Color.WHITE);
+        room.drawRestored(batch, 1f - fade);
         batch.end();
 
         textViewport.apply();
         batch.setProjectionMatrix(textViewport.getCamera().combined);
         batch.begin();
-        BitmapFont font = assets.getFont();
-        float width = textViewport.getWorldWidth();
-        float height = textViewport.getWorldHeight();
+        // Cùng font và vị trí với phần mở credit, nên khi bàn giao tiêu đề vẫn đứng nguyên giữa.
+        BitmapFont font = endingTitleFont;
+        float oldX = font.getData().scaleX, oldY = font.getData().scaleY;
+        float oldColor = font.getColor().toFloatBits();
+        float width = textViewport.getWorldWidth(), height = textViewport.getWorldHeight();
         float wrapWidth = width * 0.9f;
-        float scale = MathUtils.clamp(Math.min(width * 0.065f, height * 0.11f), 22f, 72f)
-                / fontLineHeight;
-        do {
-            font.getData().setScale(scale);
-            textLayout.setText(font, END_TITLE, Color.WHITE, wrapWidth, Align.center, true);
-            if (textLayout.height <= height * 0.7f || scale <= 0.15f) break;
-            scale *= 0.9f;
-        } while (true);
+        font.getData().setScale(width / APointerButNothing.V_WIDTH);
         font.setColor(1f, 1f, 1f, fade);
+        textLayout.setText(font, END_TITLE, font.getColor(), wrapWidth, Align.center, true);
         font.draw(batch, textLayout, (width - wrapWidth) * 0.5f, (height + textLayout.height) * 0.5f);
-        font.setColor(Color.WHITE);
-        font.getData().setScale(1f);
+        font.getData().setScale(oldX, oldY);
+        Color.abgr8888ToColor(font.getColor(), oldColor);
         batch.end();
     }
 
     private void updateBoundaryError(float delta) {
+        if (delta <= 0f) return;
         float dt = MathUtils.clamp(delta, 0f, 0.1f);
+        pointerSampleTime += dt;
         boolean frozen = false;
         for (float start : FREEZE_AT) {
             if (stateTime >= start && stateTime < start + FREEZE_SECONDS) {
@@ -700,95 +542,109 @@ public final class EpilogueScreen extends ScreenAdapter {
                 break;
             }
         }
-        if (!frozen) {
-            float targetX = boundaryTargetX;
-            float targetY = boundaryTargetY;
+        float stutter = stateTime % 1.35f;
+        frozen |= stutter >= 0.52f && stutter < 0.68f;
+        float sampleSeconds = stateTime < BOUNDARY_FIRST_END ? 1f / 15f : 1f / 10f;
+        if (!frozen && pointerSampleTime >= sampleSeconds) {
+            float sampledDelta = Math.min(pointerSampleTime, 0.18f);
+            pointerSampleTime = 0f;
+            float targetX = boundaryTargetX, targetY = boundaryTargetY;
+            float autoX = GameConfig.WORLD_WIDTH * 0.5f + MathUtils.sin(stateTime * 1.1f) * 140f;
+            float autoY = GameConfig.WORLD_HEIGHT * 0.5f + MathUtils.sin(stateTime * 1.9f) * 24f;
             if (stateTime - lastMouseMoveTime > 1.2f) {
-                targetX = GameConfig.WORLD_WIDTH * 0.5f + MathUtils.sin(stateTime * 1.3f) * 125f;
-                targetY = GameConfig.WORLD_HEIGHT * 0.5f + MathUtils.cos(stateTime * 0.9f) * 65f;
+                targetX = autoX;
+                targetY = autoY;
             }
-            // Pointer input fades out before the forced rollback fully takes over.
-            float rollback = MathUtils.clamp((stateTime - 8f) / 8f, 0f, 1f);
-            rollback = rollback * rollback * (3f - 2f * rollback);
-            targetX = MathUtils.lerp(targetX,
-                    GameConfig.WORLD_WIDTH * 0.5f + MathUtils.sin(stateTime * 1.3f) * 125f, rollback);
-            targetY = MathUtils.lerp(targetY,
-                    GameConfig.WORLD_HEIGHT * 0.5f + MathUtils.cos(stateTime * 0.9f) * 65f, rollback);
-            float follow = 1f - (float) Math.exp(-5f * dt);
-            boundaryX = MathUtils.lerp(boundaryX, targetX, follow);
-            boundaryY = MathUtils.lerp(boundaryY, targetY, follow);
+            float rollback = smooth(MathUtils.clamp((stateTime - 8f) / 8f, 0f, 1f));
+            float follow = 1f - (float)Math.exp(-10f * sampledDelta);
+            boundaryX = MathUtils.lerp(boundaryX, MathUtils.lerp(targetX, autoX, rollback), follow);
+            boundaryY = MathUtils.lerp(boundaryY, MathUtils.lerp(targetY, autoY, rollback), follow);
             if (stateTime >= nextRollbackTime) {
-                boundaryX = trailX[(trailHead + TRAIL_LENGTH - 14) % TRAIL_LENGTH];
-                boundaryY = trailY[(trailHead + TRAIL_LENGTH - 14) % TRAIL_LENGTH];
-                nextRollbackTime += 2.7f;
+                boundaryX = trailX[(trailHead + TRAIL_LENGTH - 18) % TRAIL_LENGTH];
+                boundaryY = trailY[(trailHead + TRAIL_LENGTH - 18) % TRAIL_LENGTH];
+                nextRollbackTime = stateTime + 1.4f;
             }
+            poynting.placeAt(boundaryX, boundaryY);
+        }
+        // Lịch sử vẫn lấy 30 mẫu/giây để lưu cả những khung con trỏ bị giữ lại.
+        trailSampleTime += dt;
+        while (trailSampleTime >= TRAIL_SAMPLE_SECONDS) {
+            trailSampleTime -= TRAIL_SAMPLE_SECONDS;
             trailHead = (trailHead + 1) % TRAIL_LENGTH;
             trailX[trailHead] = boundaryX;
             trailY[trailHead] = boundaryY;
-            poynting.placeAt(boundaryX, boundaryY);
         }
     }
 
+    /** Cảnh lỗi vẫn ở cùng khoảng trắng; bóng trễ nhẹ và một bản phân thân chỉ hiện theo từng cơn. */
     private void renderBoundaryError() {
-        boolean systemWarning = stateTime >= BOUNDARY_FIRST_END && stateTime < BOUNDARY_SYSTEM_END;
-        float shakeX = 0f, shakeY = 0f;
-        if (systemWarning) {
-            float elapsed = stateTime - BOUNDARY_FIRST_END;
-            // The whole warning scene keeps shaking, with a stronger jolt on entry.
-            float impact = 1f - smooth(MathUtils.clamp(elapsed / 0.28f, 0f, 1f));
-            float strength = 5f + 7f * impact;
-            shakeX = MathUtils.sin(stateTime * 73f) * strength;
-            shakeY = MathUtils.cos(stateTime * 61f) * strength * 0.65f;
-        }
-        float cameraX = viewport.getCamera().position.x;
-        float cameraY = viewport.getCamera().position.y;
-        viewport.getCamera().position.add(-shakeX * viewport.getWorldWidth() / viewport.getScreenWidth(),
-                -shakeY * viewport.getWorldHeight() / viewport.getScreenHeight(), 0f);
-        viewport.getCamera().update();
+        float warning = boundaryWarningStrength();
+        float pulse = 0.5f + 0.5f * MathUtils.sin(stateTime * 23f);
+        float shake = warning * (10f + pulse * 10f);
+        OrthographicCamera camera = (OrthographicCamera)viewport.getCamera();
+        camera.zoom = 1f - warning * 0.025f;
+        camera.position.set(GameConfig.WORLD_WIDTH * 0.5f + MathUtils.sin(voidTime * 63f) * shake,
+                GameConfig.WORLD_HEIGHT * 0.5f + MathUtils.sin(voidTime * 79f) * shake * 0.55f, 0f);
+        camera.update();
         viewport.apply();
-        batch.setProjectionMatrix(viewport.getCamera().combined);
+        batch.setProjectionMatrix(camera.combined);
+        batch.setColor(Color.WHITE);
         batch.begin();
-        drawBinaryColumns();
-        for (int i = 4; i >= 1; i--) {
-            drawBoundaryGhost(trailHead - i * 3, 0f, 0f, 0.05f + (5 - i) * 0.035f, Color.CYAN);
+        float error = 0.16f + warning * 0.65f
+            + smooth(MathUtils.clamp((stateTime - BOUNDARY_SECOND_END) / 4f, 0f, 1f)) * 0.20f;
+        visuals.drawVoid(batch, voidTime, error, warning);
+        for (int i = 3; i >= 1; i--) {
+            int index = (trailHead - i * 3 + TRAIL_LENGTH) % TRAIL_LENGTH;
+            visuals.drawTrail(batch, trailX[index], trailY[index], poynting.getWidth(), (4 - i) * 0.025f);
         }
-        drawBoundaryGhost(trailHead - 8, -70f, 25f, 0.33f, Color.CYAN);
-        drawBoundaryGhost(trailHead - 16, 80f, -35f, 0.26f, SYSTEM_TEXT_COLOR);
-        poynting.render(batch);
+        float splitPhase = stateTime % 1.4f;
+        float split = smooth(MathUtils.clamp((splitPhase - 0.18f) / 0.10f, 0f, 1f))
+            * (1f - smooth(MathUtils.clamp((splitPhase - 0.66f) / 0.22f, 0f, 1f)));
+        drawBoundaryEcho(trailHead - 14, split * 0.30f);
+        visuals.drawPoynting(batch, poynting, stateTime, error);
         batch.end();
-        viewport.getCamera().position.set(cameraX, cameraY, 0f);
-        viewport.getCamera().update();
-        if (systemWarning) {
-            viewport.apply();
-            batch.setProjectionMatrix(viewport.getCamera().combined);
-            batch.begin();
-            float warning = 0.10f + 0.04f * (0.5f + 0.5f * MathUtils.sin(stateTime * 12f));
-            whiteFlash.setBounds(0f, 0f, GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
-            whiteFlash.setColor(0.95f, 0.06f, 0.10f, warning);
-            whiteFlash.draw(batch);
-            whiteFlash.setColor(Color.WHITE);
-            batch.end();
-        }
+        camera.zoom = 1f;
+        camera.position.set(GameConfig.WORLD_WIDTH * 0.5f, GameConfig.WORLD_HEIGHT * 0.5f, 0f);
+        camera.update();
 
         if (stateTime < BOUNDARY_FIRST_END) {
             drawDialogueText("epilogue.boundary.0", BOUNDARY_LINES[0]);
-        } else if (stateTime < BOUNDARY_SYSTEM_END) {
-            drawSystemNotice(BOUNDARY_LINES[1], shakeX, shakeY);
+        } else if (stateTime < BOUNDARY_RECOVERY_END) {
+            float opacity = stateTime < BOUNDARY_SYSTEM_END
+                ? smooth(MathUtils.clamp((stateTime - BOUNDARY_FIRST_END) / 0.18f, 0f, 1f))
+                : 1f - smooth(MathUtils.clamp((stateTime - BOUNDARY_SYSTEM_END) / WARNING_FADE_SECONDS, 0f, 1f));
+            drawSystemNotice(BOUNDARY_LINES[1], opacity);
         } else if (stateTime < BOUNDARY_SECOND_END) {
             drawDialogueText("epilogue.boundary.2", BOUNDARY_LINES[2]);
         } else {
             drawDialogueText("epilogue.boundary.3", BOUNDARY_LINES[3]);
         }
+        // Nối với khung trắng đầu của đoạn tua ngược, tránh cắt cảnh đột ngột.
+        float exit = smooth(MathUtils.clamp((stateTime - (BOUNDARY_ERROR_SECONDS - REWIND_ENTRY_FADE_SECONDS))
+            / REWIND_ENTRY_FADE_SECONDS, 0f, 1f));
+        if (exit > 0f) {
+            textViewport.apply();
+            batch.setProjectionMatrix(textViewport.getCamera().combined);
+            batch.begin();
+            batch.setColor(1f, 1f, 1f, exit);
+            batch.draw(whiteCoverPixel, 0f, 0f, GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
+            batch.setColor(Color.WHITE);
+            batch.end();
+        }
     }
 
-    private void drawBoundaryGhost(int historyIndex, float offsetX, float offsetY, float alpha, Color color) {
+    private float boundaryWarningStrength() {
+        return stateTime < BOUNDARY_SYSTEM_END
+            ? smooth(MathUtils.clamp((stateTime - BOUNDARY_FIRST_END) / 0.18f, 0f, 1f))
+            : MathUtils.lerp(1f, 0.55f, smooth(MathUtils.clamp(
+                (stateTime - BOUNDARY_SYSTEM_END) / WARNING_RECOVERY_SECONDS, 0f, 1f)));
+    }
+
+    private void drawBoundaryEcho(int historyIndex, float alpha) {
         int index = (historyIndex % TRAIL_LENGTH + TRAIL_LENGTH) % TRAIL_LENGTH;
-        float width = poynting.getWidth();
-        float height = poynting.getHeight();
-        boundaryGhost.setBounds(trailX[index] + offsetX - width * 0.5f,
-                trailY[index] + offsetY - height * 0.5f, width, height);
-        boundaryGhost.setColor(color.r, color.g, color.b, alpha);
-        boundaryGhost.draw(batch);
+        float dx = trailX[index] - boundaryX, dy = trailY[index] - boundaryY;
+        if (dx * dx + dy * dy < 144f) return;
+        visuals.drawEcho(batch, trailX[index], trailY[index], poynting.getWidth(), poynting.getHeight(), alpha);
     }
 
     private void renderWhiteVoid() {
@@ -796,8 +652,8 @@ public final class EpilogueScreen extends ScreenAdapter {
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.setColor(Color.WHITE);
         batch.begin();
-        drawBinaryColumns();
-        poynting.render(batch);
+        visuals.drawVoid(batch, voidTime, 0f, 0f);
+        visuals.drawPoynting(batch, poynting);
         if (openingFadeTime < OPENING_FADE_SECONDS) {
             float progress = MathUtils.clamp(openingFadeTime / OPENING_FADE_SECONDS, 0f, 1f);
             batch.setColor(1f, 1f, 1f, 1f - smooth(progress));
@@ -838,6 +694,9 @@ public final class EpilogueScreen extends ScreenAdapter {
                 nextTime = BOUNDARY_FIRST_END;
             } else if (stateTime < BOUNDARY_SYSTEM_END) {
                 // The system warning must finish on its own, even if the player clicks.
+                return true;
+            } else if (stateTime < BOUNDARY_RECOVERY_END) {
+                // Chờ bảng cảnh báo mờ hết; viền đỏ và nhiễu vẫn giữ khi nói tiếp.
                 return true;
             } else if (stateTime < BOUNDARY_SECOND_END) {
                 key = "epilogue.boundary.2";
@@ -922,11 +781,14 @@ public final class EpilogueScreen extends ScreenAdapter {
         if (poynting != null) {
             if (next == State.WHITE_VOID) {
                 openingFadeTime = 0f;
-                poynting.setFrame(GameConfig.POYNTING_CLOSE_WIDTH, GameConfig.POYNTING_CLOSE_HEIGHT);
+                voidTime = 0f;
+                poynting.setFrame(GameConfig.POYNTING_CLOSE_WIDTH * VOID_CURSOR_SCALE,
+                        GameConfig.POYNTING_CLOSE_HEIGHT * VOID_CURSOR_SCALE);
                 poynting.placeAt(GameConfig.WORLD_WIDTH * 0.5f, GameConfig.WORLD_HEIGHT * 0.5f);
                 poynting.setVisible(true);
             } else if (next == State.BOUNDARY_ERROR) {
-                poynting.setFrame(GameConfig.POYNTING_CLOSE_WIDTH, GameConfig.POYNTING_CLOSE_HEIGHT);
+                poynting.setFrame(GameConfig.POYNTING_CLOSE_WIDTH * VOID_CURSOR_SCALE,
+                        GameConfig.POYNTING_CLOSE_HEIGHT * VOID_CURSOR_SCALE);
                 boundaryX = boundaryTargetX = GameConfig.WORLD_WIDTH * 0.5f;
                 boundaryY = boundaryTargetY = GameConfig.WORLD_HEIGHT * 0.5f;
                 for (int i = 0; i < TRAIL_LENGTH; i++) {
@@ -934,28 +796,19 @@ public final class EpilogueScreen extends ScreenAdapter {
                     trailY[i] = boundaryY;
                 }
                 trailHead = 0;
+                trailSampleTime = 0f;
                 lastMouseMoveTime = -100f;
-                nextRollbackTime = 2.7f;
+                nextRollbackTime = 1.4f;
+                pointerSampleTime = 0f;
                 poynting.placeAt(boundaryX, boundaryY);
                 poynting.setVisible(true);
             } else if (next == State.RESTORING || next == State.RESTORED || next == State.FIRST_PETAL) {
                 viewport.getCamera().position.set(GameConfig.WORLD_WIDTH * 0.5f,
                         GameConfig.WORLD_HEIGHT * 0.5f, 0f);
                 viewport.getCamera().update();
-                for (int i = 0; i < bloomPetals.length; i++) {
-                    BloomLayout.placePetal(bloomPetals[i], i,
-                            GameConfig.FLOWER_COMPOSITION_CENTER_X, GameConfig.FLOWER_COMPOSITION_CENTER_Y,
-                            GameConfig.OVERVIEW_FLOWER_SCALE, 0f, 0f, 0f);
-                }
-                BloomLayout.placePetal(bloomPetals[FIRST_FALLING_PETAL], FIRST_FALLING_PETAL,
-                        GameConfig.FLOWER_COMPOSITION_CENTER_X, GameConfig.FLOWER_COMPOSITION_CENTER_Y,
-                        GameConfig.OVERVIEW_FLOWER_SCALE, 0f, 0f, 0f);
-                firstPetalX = bloomPetals[FIRST_FALLING_PETAL].getX();
-                firstPetalY = bloomPetals[FIRST_FALLING_PETAL].getY();
-                poynting.setFrame(GameConfig.POYNTING_WIDE_WIDTH, GameConfig.POYNTING_WIDE_HEIGHT);
-                poynting.placeAt(bloomCore.getX() + bloomCore.getWidth() * 0.5f,
-                        bloomCore.getY() + bloomCore.getHeight() * 0.5f);
-                poynting.setVisible(true);
+                resetTiltingPetal();
+                poynting.setFrame(GameConfig.POYNTING_CLOSE_WIDTH, GameConfig.POYNTING_CLOSE_HEIGHT);
+                poynting.setVisible(false);
             } else {
                 poynting.setVisible(false);
             }

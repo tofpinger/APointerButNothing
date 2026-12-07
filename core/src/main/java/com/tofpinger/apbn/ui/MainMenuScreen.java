@@ -59,12 +59,12 @@ public final class MainMenuScreen extends ScreenAdapter {
                 begin, new MenuItem("Chọn chương", this::showChapters),
                 new MenuItem("Chơi từ đầu", this::confirmNewGame),
                 new MenuItem("Cài đặt", () -> settings.show(this::showMain, true)),
-                new MenuItem("Thoát trò chơi", this::confirmQuit));
+                new MenuItem("Thoát", this::confirmQuit));
         } else {
             menu.show("A POINTER\nBUT NOTHING", "", true, null,
                 begin, new MenuItem("Chọn chương", this::showChapters),
                 new MenuItem("Cài đặt", () -> settings.show(this::showMain, true)),
-                new MenuItem("Thoát trò chơi", this::confirmQuit));
+                new MenuItem("Thoát", this::confirmQuit));
         }
     }
 
@@ -102,10 +102,10 @@ public final class MainMenuScreen extends ScreenAdapter {
     }
 
     private void confirmQuit() {
-        menu.show("Thoát trò chơi?", "",
+        menu.show("Thoát?", "",
             false, this::showMain,
             new MenuItem("Quay lại", this::showMain),
-            new MenuItem("Thoát trò chơi", () -> Gdx.app.exit()));
+            new MenuItem("Thoát", () -> Gdx.app.exit()));
     }
 
 }

@@ -30,7 +30,10 @@ import space.earlygrey.shapedrawer.ShapeDrawer;
  * Nhận stream từ chương V để Linked Tune tiếp tục liền mạch; menu cũng có thể mở riêng.
  */
 public final class CreditsScreen extends ScreenAdapter {
+    static final String TITLE_FONT = "credits-title.ttf";
+    static final int TITLE_FONT_SIZE = 48;
     private static final String HEADING_FONT = "credits-heading.ttf", BODY_FONT = "credits-body.ttf";
+    private static final float TITLE_HOLD_SECONDS = 3f, SCROLL_RAMP_SECONDS = 1.2f;
     private static final float SCROLL_SPEED = 46f, AFTER_SECONDS = 5f, EXIT_SECONDS = 0.8f;
     private final APointerButNothing game;
     private final FitViewport viewport = new FitViewport(1280, 720);
@@ -39,13 +42,14 @@ public final class CreditsScreen extends ScreenAdapter {
     private final Rectangle skipButton = new Rectangle(978, 28, 252, 48);
     private final MusicTrack music;
     private final boolean inheritedMusic;
-    private final BitmapFont headingFont, bodyFont;
+    private final BitmapFont titleFont, headingFont, bodyFont;
     private final Texture pixel;
     private final ShapeDrawer shapes;
     private final String title, afterText;
     private final String[] headings, bodies;
     private final float[] offsets;
     private final float scrollSeconds;
+    private final float titleStartY;
     private float elapsed, afterTime, exitTime = -1f;
     private boolean afterCredit, skipRequested, waitingForRelease = true, disposed;
 
@@ -71,6 +75,7 @@ public final class CreditsScreen extends ScreenAdapter {
         inheritedMusic = inherited != null;
         music = inheritedMusic ? inherited : new MusicTrack(game.audio, Clip.LINKED_TUNE,
                 game.assets.get(Clip.LINKED_TUNE.path, Music.class));
+        titleFont = game.assets.get(TITLE_FONT, BitmapFont.class);
         headingFont = game.assets.get(HEADING_FONT, BitmapFont.class);
         bodyFont = game.assets.get(BODY_FONT, BitmapFont.class);
         JsonValue data = new JsonReader().parse(Gdx.files.internal("credits.json"));
@@ -80,7 +85,9 @@ public final class CreditsScreen extends ScreenAdapter {
         headings = new String[sections.size];
         bodies = new String[sections.size];
         offsets = new float[sections.size];
-        float cursor = 180f;
+        layout.setText(titleFont, title, Color.WHITE, 940f, Align.center, true);
+        titleStartY = (720f + layout.height) * 0.5f;
+        float cursor = titleStartY + 60f;
         for (int i = 0; i < sections.size; i++) {
             headings[i] = sections.get(i).getString("title");
             bodies[i] = sections.get(i).getString("body");
@@ -88,7 +95,8 @@ public final class CreditsScreen extends ScreenAdapter {
             layout.setText(bodyFont, bodies[i], Color.WHITE, 940f, Align.center, true);
             cursor += 56f + layout.height + 112f;
         }
-        scrollSeconds = (cursor + 850f) / SCROLL_SPEED;
+        scrollSeconds = TITLE_HOLD_SECONDS + SCROLL_RAMP_SECONDS * 0.5f
+            + (cursor + 720f - titleStartY) / SCROLL_SPEED;
         Pixmap map = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         map.setColor(Color.WHITE); map.fill();
         pixel = new Texture(map); map.dispose();
@@ -137,12 +145,14 @@ public final class CreditsScreen extends ScreenAdapter {
             float alpha = MathUtils.clamp(afterTime / 1.2f, 0, 1);
             drawText(bodyFont, afterText, 390, alpha);
         } else {
-            float origin = -80f + elapsed * SCROLL_SPEED;
-            drawText(headingFont, title, origin, edgeAlpha(origin));
-            for (int i = 0; i < headings.length; i++) {
-                float y = origin - offsets[i];
-                drawText(headingFont, headings[i], y, edgeAlpha(y));
-                drawText(bodyFont, bodies[i], y - 56f, edgeAlpha(y - 56f));
+            float origin = titleStartY + scrollDistance();
+            drawText(titleFont, title, origin, edgeAlpha(origin));
+            if (elapsed > TITLE_HOLD_SECONDS) {
+                for (int i = 0; i < headings.length; i++) {
+                    float y = origin - offsets[i];
+                    drawText(headingFont, headings[i], y, edgeAlpha(y));
+                    drawText(bodyFont, bodies[i], y - 56f, edgeAlpha(y - 56f));
+                }
             }
         }
         viewport.unproject(pointer.set(Gdx.input.getX(), Gdx.input.getY()));
@@ -166,10 +176,18 @@ public final class CreditsScreen extends ScreenAdapter {
 
     private void drawText(BitmapFont font, String text, float y, float alpha) {
         if (alpha <= 0f) return;
-        font.setColor(0.94f, 0.95f, 0.94f, alpha);
+        font.setColor(font == titleFont ? 1f : 0.94f,
+            font == titleFont ? 1f : 0.95f, font == titleFont ? 1f : 0.94f, alpha);
         layout.setText(font, text, font.getColor(), 940f, Align.center, true);
         font.draw(game.batch, layout, 170f, y);
         font.setColor(Color.WHITE);
+    }
+
+    /** Tiêu đề đứng giữa trước; cả khối credit tăng tốc nhẹ từ chính vị trí đó, không cắt sang bố cục khác. */
+    private float scrollDistance() {
+        float time = Math.max(0f, elapsed - TITLE_HOLD_SECONDS);
+        if (time < SCROLL_RAMP_SECONDS) return SCROLL_SPEED * time * time / (2f * SCROLL_RAMP_SECONDS);
+        return SCROLL_SPEED * (time - SCROLL_RAMP_SECONDS * 0.5f);
     }
 
     private static float edgeAlpha(float y) {
@@ -212,6 +230,7 @@ public final class CreditsScreen extends ScreenAdapter {
     }
 
     private void queueAssets() {
+        MenuView.queueFont(game, TITLE_FONT, TITLE_FONT_SIZE, 0f);
         MenuView.queueFont(game, HEADING_FONT, 36, 0f);
         MenuView.queueFont(game, BODY_FONT, 25, 0f);
         if (!game.assets.isLoaded(Clip.LINKED_TUNE.path)) game.assets.load(Clip.LINKED_TUNE.path, Music.class);

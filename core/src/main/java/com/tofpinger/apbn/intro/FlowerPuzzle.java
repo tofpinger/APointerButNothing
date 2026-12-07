@@ -63,6 +63,7 @@ public final class FlowerPuzzle implements Disposable {
     private float coreFlashTime = -1f;
     private float sparkleTime;
     private boolean finished;
+    private boolean petalDetached;
 
     public FlowerPuzzle(AssetCatalog assets, PoyntingCursor poynting, IntroVisuals visuals) {
         if (assets == null || poynting == null || visuals == null) {
@@ -122,6 +123,13 @@ public final class FlowerPuzzle implements Disposable {
     public boolean isCompleted() { return removedCount == count; }
     public boolean isFinished() { return finished; }
     public int getDraggedPetal() { return dragged; }
+
+    /** Một sự kiện cho mỗi cánh người chơi vừa kéo rời; cánh lưng tự mờ không phát thêm. */
+    public boolean consumePetalDetached() {
+        boolean detached = petalDetached;
+        petalDetached = false;
+        return detached;
+    }
 
     /** Nhịp sáng 0..1 dùng chung cho white flash và sprite Poynting khi xuất hiện. */
     public float getRevealLightStrength() {
@@ -194,6 +202,7 @@ public final class FlowerPuzzle implements Disposable {
         float distance = (float) Math.sqrt(offX[d] * offX[d] + offY[d] * offY[d]);
         if (distance >= PETAL_DETACH_DISTANCE * zoom) {
             fadePetal(d);
+            petalDetached = true;
             dragged = -1;
         }
     }
@@ -255,6 +264,11 @@ public final class FlowerPuzzle implements Disposable {
     }
 
     public void render(SpriteBatch batch) {
+        render(batch, -1, null);
+    }
+
+    /** Màn kết thay tư thế một cánh; vẫn vẽ đúng glow và thứ tự lớp của bông hoa. */
+    public void render(SpriteBatch batch, int replacedPetal, Sprite replacement) {
         if (!visible) return;
         float baseLeavesAlpha = 1f - MathUtils.clamp(coreFlashTime / CORE_FLASH_DURATION_SECONDS, 0f, 1f);
         drawFlowerGlow(batch, baseLeavesAlpha);
@@ -264,7 +278,7 @@ public final class FlowerPuzzle implements Disposable {
         baseBackSprite.setAlpha(1f);
         // Cánh lưng ngoài nằm sau cánh lưng trong và lõi, tạo các lớp ôm nhau.
         for (int first = count - PETALS_PER_LAYER; first >= 0; first -= PETALS_PER_LAYER) {
-            drawPetal(batch, first);
+            drawPetal(batch, first, replacedPetal, replacement);
         }
         if (!finished) {
             BloomLayout.placeCore(coreSprite, centerX, centerY, zoom);
@@ -274,10 +288,10 @@ public final class FlowerPuzzle implements Disposable {
         // Phía trước vẽ từ trong ra ngoài để lớp ngoài bao lấy nụ bên trong.
         for (int first = 0; first < count; first += PETALS_PER_LAYER) {
             for (int i = first + 1; i < first + PETALS_PER_LAYER; i++) {
-                if (i != dragged) drawPetal(batch, i);
+                if (i != dragged) drawPetal(batch, i, replacedPetal, replacement);
             }
         }
-        if (dragged != -1) drawPetal(batch, dragged);
+        if (dragged != -1) drawPetal(batch, dragged, replacedPetal, replacement);
         // Đế lá trước phủ nhẹ lên gốc cánh để nối cụm hoa với phần thân bên dưới.
         BloomLayout.placeBaseFront(baseFrontSprite, centerX, centerY, zoom);
         baseFrontSprite.setAlpha(baseLeavesAlpha);
@@ -410,17 +424,22 @@ public final class FlowerPuzzle implements Disposable {
         coreFlashShader.dispose();
     }
 
-    private void drawPetal(SpriteBatch batch, int i) {
+    private void drawPetal(SpriteBatch batch, int i, int replacedPetal, Sprite replacement) {
         if (states[i] == PetalState.REMOVED) return;
-        Sprite sprite = petalSprites[i];
-        placePetalSprite(i);
-        float alpha = states[i] == PetalState.FADING
+        boolean replaced = i == replacedPetal;
+        if (replaced && replacement == null) return;
+        Sprite sprite = replaced ? replacement : petalSprites[i];
+        if (!replaced) placePetalSprite(i);
+        float color = sprite.getPackedColor();
+        float alpha = replaced ? sprite.getColor().a : states[i] == PetalState.FADING
                 ? MathUtils.clamp(fadeTimeRemaining[i] / PETAL_FADE_DURATION_SECONDS, 0f, 1f)
                 : 1f;
+        if (alpha <= 0f) return;
         drawPetalHalo(batch, sprite, alpha);
         sprite.setAlpha(alpha);
         sprite.draw(batch);
         drawPetalSurfaceGlow(batch, sprite, alpha, i);
+        if (replaced) sprite.setPackedColor(color);
     }
 
     /** Viền sáng riêng cho từng cánh, nằm dưới chính sprite để không che hình gốc. */

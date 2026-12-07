@@ -4,8 +4,10 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -31,10 +33,10 @@ import java.util.Arrays;
 public final class HorizonInterludeScreen extends ScreenAdapter {
     public enum State { SEA_EDGE, HORIZON_CRACK, PEEL_SKY }
     private enum CrackPhase {
-        WAITING, SYSTEM, FOREST_AND_SEA, FOREST_QUESTION, NEVER_ESCAPED,
-        SILENCE, TURN, STILL_GOING, STILL_WENT, STILL_CONTINUE, REVEAL_EDGE
+        WAITING, SYSTEM, RECOVERY, FOREST_AND_SEA, FOREST_QUESTION, NEVER_ESCAPED,
+        SILENCE, RESOLVE, STILL_GOING, STILL_WENT, STILL_CONTINUE, REVEAL_EDGE
     }
-    private enum PeelPhase { DOUBT, DOUBT_RETURN, TREMBLE, CRACK_GROW, SUCTION, FOG_WHITEOUT }
+    private enum PeelPhase { DOUBT, DOUBT_RETURN, TREMBLE, CRACK_GROW, SUCTION, SPACE_FADE, QUIET }
 
     private static final float WORLD_WIDTH = 1920f;
     private static final float WORLD_HEIGHT = 1080f;
@@ -42,16 +44,16 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private static final float POYNTING_FRAME_HEIGHT = 96f;
     private static final String POYNTING_IMAGE = "textures/story/poynting_cursor.png";
     private static final String SEA_IMAGE = "textures/story/interlude/sea_edge_recolored.png";
-    private static final String CRACK_FRAME_DIRECTORY = "textures/story/interlude/sea_edge_crack_frames/frame_";
-    private static final int CRACK_FRAME_COUNT = 12;
+    private static final String SKY_CRACK_IMAGE = "textures/story/interlude/sea_edge_crack_frames/frame_11.png";
     private static final String WATER_GLIMMER_IMAGE = "textures/story/interlude/water_glimmer.png";
     private static final String SYSTEM_WARNING_IMAGE = "textures/story/warning/warning2.png";
     private static final String SEA_WAVES_AUDIO = "audio/story/sea_waves.wav";
+    private static final Clip[] ACTION_SOUND_CLIPS = {Clip.HORIZON_GRAB, Clip.HORIZON_BOUNDARY, Clip.HORIZON_CRACK};
     private static final String FONT_FILE = "fonts/caviar_dreams_vi.ttf";
     private static final float SEA_HORIZON_Y = 460f;
     private static final float SEA_BOUNDARY_Y = 530f;
     private static final float POYNTING_HOME_X = WORLD_WIDTH * 0.5f;
-    private static final float POYNTING_HOME_Y = 405f;
+    private static final float POYNTING_HOME_Y = 424f;
     private static final float BOUNCE_SECONDS = 0.8f;
     private static final float BOUNDARY_REVEAL_SECONDS = 0.9f;
     private static final int CRACK_ATTEMPTS_REQUIRED = 3;
@@ -59,18 +61,21 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private static final float CRACK_GAP_PER_ATTEMPT = 12f;
     private static final float CRACK_RESTORE_SPEED = 2.2f;
     private static final float TREMBLE_SECONDS = 3f;
-    private static final float CRACK_GROW_SECONDS = 2f;
-    private static final float SUCTION_SECONDS = 1.1f;
-    private static final float FOG_WHITEOUT_SECONDS = 6.5f;
-    private static final float SHAKE_MAX = 34f;
-    private static final float SHAKE_OVERSCAN = 44f;
+    private static final float CRACK_GROW_SECONDS = 3.4f;
+    private static final float SUCTION_SECONDS = 1.8f;
+    private static final float SPACE_FADE_SECONDS = 4.2f;
+    private static final float DARK_FLOOD_START = SUCTION_SECONDS * 0.55f;
+    private static final float QUIET_SECONDS = 1.5f;
+    private static final float WARNING_RECOVERY_SECONDS = 0.65f;
+    private static final float WARNING_NOISE_GAIN = 1.5f;
+    private static final float[] CRACK_STEP_TIMES = {0f, 0.65f, 1.28f, 1.90f, 2.55f};
+    private static final float SHAKE_MAX = 42f;
+    private static final float SHAKE_OVERSCAN = 64f;
     private static final float RIFT_X_RATIO = 0.5f;
     private static final float RIFT_Y_RATIO = 0.72f;
-    private static final float CLOUD_DRIFT_MARGIN = 64f;
-    private static final float CLOUD_DRIFT_DISTANCE = 52f;
     private static final int FOG_TEXTURE_WIDTH = 512;
     private static final int FOG_TEXTURE_HEIGHT = 256;
-    private static final float FOG_FADE_SECONDS = 12f;
+    private static final float FOG_FADE_SECONDS = 3.2f;
     private static final int WATER_WAVE_COLUMNS = 24;
     private static final int WATER_WAVE_ROWS = 16;
     private static final String CRACK_FOREST_LINE =
@@ -89,7 +94,6 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             "Poynting: Có cách nào khác không nhỉ...?";
     private static final String PEEL_DOUBT_RETURN_LINE =
             "Poynting: Chẳng lẽ lại phải quay về sao...";
-    private static final Color SYSTEM_COLOR = new Color(1f, 0.2f, 0.2f, 1f);
     private static final int HOVER_EFFECT_COUNT = 9;
     private static final String[] SEA_LINES = {
             "Poynting: Hết rồi sao?",
@@ -183,19 +187,13 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private SpriteBatch batch;
     private Texture poyntingTexture;
     private Texture seaTexture;
-    private Texture[] crackFrames;
     private Texture glimmerTexture;
     private Texture systemWarningTexture;
     private Texture fogTexture;
-    private Texture closingFogTexture;
     private Texture crackFillTexture;
     private TextureRegion skyRegion;
-    private TextureRegion cloudRegion;
-    private TextureRegion lightRegion;
     private TextureRegion waterRegion;
     private float waterRegionHeight;
-    private float lightRegionHeight;
-    private float cloudRegionHeight;
     private float environmentTime;
     private Sprite poynting;
     private Sprite seaBackground;
@@ -203,6 +201,17 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private DialogueRenderer dialogue;
     private Music seaWaves;
     private MusicTrack beachMusic, seaWavesTrack;
+    private MusicTrack fractureNoise;
+    private MusicTrack riftRumble, riftPull;
+    private final Sound[] actionSounds = new Sound[ACTION_SOUND_CLIPS.length];
+    private final long[] actionSoundIds = new long[ACTION_SOUND_CLIPS.length];
+    private final float[] actionSoundLevels = new float[ACTION_SOUND_CLIPS.length];
+    private HorizonVisuals visuals;
+    private float crackImpact;
+    private float crackAudioTime = 1f;
+    private boolean crackAudioActive;
+    private boolean warningAudioActive;
+    private int nextCrackStep;
     private State state;
     private boolean draggingPoynting;
     private boolean disposed;
@@ -228,7 +237,6 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private float crackBounceY;
     private CrackPhase crackPhase = CrackPhase.WAITING;
     private float crackPhaseTime;
-    private float turnAngle;
     private PeelPhase peelPhase = PeelPhase.DOUBT;
     private float peelPhaseTime;
     private float waveIntensity = 1f;
@@ -260,31 +268,14 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             float seaHeight = seaTexture.getHeight() * seaScale;
             seaBackground.setBounds((WORLD_WIDTH - seaWidth) * 0.5f,
                     (WORLD_HEIGHT - seaHeight) * 0.5f, seaWidth, seaHeight);
-            crackFrames = new Texture[CRACK_FRAME_COUNT];
-            for (int i = 0; i < crackFrames.length; i++) {
-                String path = CRACK_FRAME_DIRECTORY + (i < 10 ? "0" : "") + i + ".png";
-                crackFrames[i] = game.assets.get(path, Texture.class);
-                if (crackFrames[i].getWidth() != seaTexture.getWidth()
-                        || crackFrames[i].getHeight() != seaTexture.getHeight()) {
-                    throw new IllegalStateException("Crack frame does not match sea background: " + path);
-                }
-                crackFrames[i].setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-            }
             int horizonPixel = Math.round(seaTexture.getHeight() * (1f - SEA_HORIZON_Y / WORLD_HEIGHT));
             skyRegion = new TextureRegion(seaTexture, 0, 0, seaTexture.getWidth(), horizonPixel);
-            int cloudPixel = Math.round(seaTexture.getHeight() * (1f - 730f / WORLD_HEIGHT));
-            cloudRegion = new TextureRegion(seaTexture, 0, 0, seaTexture.getWidth(), cloudPixel);
-            lightRegion = new TextureRegion(seaTexture, 0, cloudPixel, seaTexture.getWidth(),
-                    horizonPixel - cloudPixel);
             waterRegion = new TextureRegion(seaTexture, 0, horizonPixel, seaTexture.getWidth(),
                     seaTexture.getHeight() - horizonPixel);
             waterRegionHeight = waterRegion.getRegionHeight() * seaScale;
-            lightRegionHeight = lightRegion.getRegionHeight() * seaScale;
-            cloudRegionHeight = cloudRegion.getRegionHeight() * seaScale;
             glimmerTexture = game.assets.get(WATER_GLIMMER_IMAGE, Texture.class);
             glimmerTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             fogTexture = createWhiteFogTexture();
-            closingFogTexture = createClosingFogTexture();
             Pixmap crackFill = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
             try {
                 crackFill.setColor(Color.WHITE);
@@ -293,12 +284,24 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             } finally {
                 crackFill.dispose();
             }
+            visuals = new HorizonVisuals(batch, crackFillTexture,
+                game.assets.get(SKY_CRACK_IMAGE, Texture.class), SKY_CRACK_IMAGE);
             seaWaves = game.assets.get(SEA_WAVES_AUDIO, Music.class);
             seaWaves.setLooping(true);
             seaWavesTrack = new MusicTrack(game.audio, Clip.SEA_WAVES, seaWaves);
             seaWavesTrack.setLevel(0.38f);
             beachMusic = new MusicTrack(game.audio, Clip.BEACH,
                     game.assets.get(Clip.BEACH.path, Music.class));
+            fractureNoise = new MusicTrack(game.audio, Clip.REWIND,
+                    game.assets.get(Clip.REWIND.path, Music.class));
+            riftRumble = new MusicTrack(game.audio, Clip.HORIZON_RUMBLE,
+                    game.assets.get(Clip.HORIZON_RUMBLE.path, Music.class));
+            riftPull = new MusicTrack(game.audio, Clip.HORIZON_PULL,
+                    game.assets.get(Clip.HORIZON_PULL.path, Music.class));
+            for (int i = 0; i < ACTION_SOUND_CLIPS.length; i++) {
+                actionSounds[i] = game.assets.get(ACTION_SOUND_CLIPS[i].path, Sound.class);
+            }
+            Arrays.fill(actionSoundIds, -1L);
             dialogue = new DialogueRenderer(font);
             gameMenu = new GameMenu(game, Chapter.HORIZON, () -> game.openChapter(Chapter.HORIZON),
                     this::pauseAudio, this::resumeAudio);
@@ -323,10 +326,14 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     public void render(float delta) {
         if (disposed || gameMenu.renderIfOpen(delta)) return;
         float dt = gameMenu.gameplayDelta(MathUtils.clamp(delta, 0f, 0.1f));
-        beachMusic.update(dt);
-        seaWavesTrack.update(dt);
         dialogue.update(dt);
         if (dt > 0f) update(dt);
+        if (dt > 0f) updateFractureAudio(dt);
+        beachMusic.update(dt);
+        seaWavesTrack.update(dt);
+        fractureNoise.update(dt);
+        riftRumble.update(dt);
+        riftPull.update(dt);
         draw();
         gameMenu.afterRender();
         if (sceneFinished && dt > 0f) game.completeChapter(Chapter.HORIZON);
@@ -351,17 +358,52 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         if (gameMenu != null) gameMenu.hide();
         if (wasShown && seaWaves != null) seaWaves.stop();
         if (beachMusic != null) beachMusic.stop();
+        if (fractureNoise != null) fractureNoise.stop();
+        if (riftRumble != null) riftRumble.stop();
+        if (riftPull != null) riftPull.stop();
+        stopActionSounds();
+        warningAudioActive = crackAudioActive = false;
         draggingPoynting = false;
     }
 
     private void pauseAudio() {
         beachMusic.pause();
         seaWavesTrack.pause();
+        fractureNoise.pause();
+        riftRumble.pause();
+        riftPull.pause();
+        for (Sound sound : actionSounds) sound.pause();
     }
 
     private void resumeAudio() {
         beachMusic.resume();
         seaWavesTrack.resume();
+        fractureNoise.resume();
+        riftRumble.resume();
+        riftPull.resume();
+        for (int i = 0; i < actionSounds.length; i++) {
+            // Áp dụng cả âm lượng SFX vừa chỉnh trong menu cho tiếng đang tạm dừng.
+            if (actionSoundIds[i] >= 0L) actionSounds[i].setVolume(actionSoundIds[i],
+                game.audio.volume(ACTION_SOUND_CLIPS[i]) * actionSoundLevels[i]);
+            actionSounds[i].resume();
+        }
+    }
+
+    /** Mỗi hành động có một tiếng ngắn; không phát theo hover và không chồng nhiều bản cùng tiếng. */
+    private void playActionSound(Clip clip, float level, float pitch, float worldX) {
+        for (int i = 0; i < ACTION_SOUND_CLIPS.length; i++) {
+            if (ACTION_SOUND_CLIPS[i] != clip) continue;
+            actionSounds[i].stop();
+            actionSoundLevels[i] = level;
+            float pan = MathUtils.clamp(worldX / WORLD_WIDTH * 2f - 1f, -1f, 1f) * 0.45f;
+            actionSoundIds[i] = actionSounds[i].play(game.audio.volume(clip) * level, pitch, pan);
+            return;
+        }
+    }
+
+    private void stopActionSounds() {
+        for (Sound sound : actionSounds) if (sound != null) sound.stop();
+        Arrays.fill(actionSoundIds, -1L);
     }
 
     @Override
@@ -373,22 +415,25 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         if (dialogue != null) dialogue.dispose();
         if (font != null) font.dispose();
         if (fogTexture != null) fogTexture.dispose();
-        if (closingFogTexture != null) closingFogTexture.dispose();
+        if (visuals != null) visuals.dispose();
         if (crackFillTexture != null) crackFillTexture.dispose();
     }
 
     public void queueAssets() {
         MenuView.queueAssets(game);
-        for (String path : new String[]{POYNTING_IMAGE, SEA_IMAGE, WATER_GLIMMER_IMAGE,
+        for (String path : new String[]{POYNTING_IMAGE, SEA_IMAGE, SKY_CRACK_IMAGE, WATER_GLIMMER_IMAGE,
                 SYSTEM_WARNING_IMAGE}) {
-            if (!game.assets.isLoaded(path)) game.assets.load(path, Texture.class);
-        }
-        for (int i = 0; i < CRACK_FRAME_COUNT; i++) {
-            String path = CRACK_FRAME_DIRECTORY + (i < 10 ? "0" : "") + i + ".png";
             if (!game.assets.isLoaded(path)) game.assets.load(path, Texture.class);
         }
         if (!game.assets.isLoaded(SEA_WAVES_AUDIO)) game.assets.load(SEA_WAVES_AUDIO, Music.class);
         if (!game.assets.isLoaded(Clip.BEACH.path)) game.assets.load(Clip.BEACH.path, Music.class);
+        if (!game.assets.isLoaded(Clip.REWIND.path)) game.assets.load(Clip.REWIND.path, Music.class);
+        for (Clip clip : ACTION_SOUND_CLIPS) {
+            if (!game.assets.isLoaded(clip.path)) game.assets.load(clip.path, Sound.class);
+        }
+        for (Clip clip : new Clip[]{Clip.HORIZON_RUMBLE, Clip.HORIZON_PULL}) {
+            if (!game.assets.isLoaded(clip.path)) game.assets.load(clip.path, Music.class);
+        }
         game.assets.finishLoading();
 
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal(FONT_FILE));
@@ -446,6 +491,9 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     }
 
     private void resetCycle() {
+        stopActionSounds();
+        riftRumble.stop();
+        riftPull.stop();
         if (seaWaves != null) {
             seaWaves.stop();
             seaWaves.setPosition(0f);
@@ -479,7 +527,9 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         crackBounceY = 0f;
         crackPhase = CrackPhase.WAITING;
         crackPhaseTime = 0f;
-        turnAngle = 0f;
+        crackImpact = 0f;
+        crackAudioTime = 1f;
+        nextCrackStep = 0;
         peelPhase = PeelPhase.DOUBT;
         peelPhaseTime = 0f;
         waveIntensity = 1f;
@@ -499,6 +549,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         draggingPoynting = true;
         dragOffsetX = poynting.getX() + poynting.getWidth() * 0.5f - x;
         dragOffsetY = poynting.getY() + poynting.getHeight() * 0.5f - y;
+        playActionSound(Clip.HORIZON_GRAB, 1f, 1f, x);
         return true;
     }
 
@@ -599,6 +650,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         seaBounceTime = 0f;
         seaBouncing = true;
         placePoynting(seaBounceX, seaBounceY);
+        playActionSound(Clip.HORIZON_BOUNDARY, 1f, 0.94f + seaBoundaryAttempts * 0.04f, seaBounceX);
         if (seaBoundaryAttempts == 2) boundaryRevealRemaining = BOUNDARY_REVEAL_SECONDS;
     }
 
@@ -610,8 +662,8 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         crackBounceTime = 0f;
         crackBouncing = true;
         placePoynting(crackBounceX, crackBounceY);
+        triggerCrackImpact();
         if (crackAttempts == CRACK_ATTEMPTS_REQUIRED) {
-            crackSeparation = CRACK_ATTEMPTS_REQUIRED;
             enterCrackPhase(CrackPhase.SYSTEM);
         }
     }
@@ -635,9 +687,57 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     private void update(float delta) {
         stateSeconds[state.ordinal()] += delta;
         environmentTime += delta;
+        crackImpact = Math.max(0f, crackImpact - delta * 4.5f);
         if (state == State.SEA_EDGE) updateSeaEdge(delta);
         else if (state == State.HORIZON_CRACK) updateHorizonCrack(delta);
         else if (state == State.PEEL_SKY) updatePeelSky(delta);
+        boolean travelling = state == State.PEEL_SKY
+            && (peelPhase == PeelPhase.SUCTION || peelPhase == PeelPhase.SPACE_FADE || peelPhase == PeelPhase.QUIET);
+        if (!draggingPoynting && !seaBouncing && !crackBouncing && !travelling) {
+            placePoynting(POYNTING_HOME_X, POYNTING_HOME_Y + MathUtils.sin(environmentTime * 1.65f) * 5f);
+        }
+    }
+
+    // Mỗi đợt nứt làm nhạc hụt một nhịp rồi trở lại; không tua hay phát lại file OGG.
+    private void triggerCrackImpact() {
+        crackImpact = 1f;
+        crackAudioTime = 0f;
+        crackAudioActive = true;
+        boolean skyOpening = state == State.PEEL_SKY;
+        playActionSound(Clip.HORIZON_CRACK, skyOpening ? 1f : 0.7f,
+            skyOpening ? 0.84f + nextCrackStep * 0.035f : 0.92f,
+            skyOpening ? WORLD_WIDTH * RIFT_X_RATIO : crackBounceX);
+    }
+
+    private void updateFractureAudio(float delta) {
+        boolean warning = state == State.HORIZON_CRACK && crackPhase == CrackPhase.SYSTEM;
+        if (warning) {
+            if (!warningAudioActive) {
+                fractureNoise.play(true, 0.06f);
+                warningAudioActive = true;
+                crackAudioActive = false;
+            }
+            float pulse = HorizonVisuals.warningPulse(crackPhaseTime);
+            float gate = crackPhaseTime % 0.12f;
+            boolean interrupted = pulse > 0.5f && gate >= 0.075f;
+            beachMusic.setInterrupted(interrupted);
+            beachMusic.setLevel(0.82f - 0.62f * pulse);
+            fractureNoise.setLevel((0.12f + pulse * 0.43f + (interrupted ? 0.10f : 0f)) * WARNING_NOISE_GAIN);
+            return;
+        }
+        if (warningAudioActive) {
+            warningAudioActive = false;
+            beachMusic.setInterrupted(false);
+            beachMusic.fadeToLevel(1f, WARNING_RECOVERY_SECONDS);
+            fractureNoise.fadeOut(0.22f);
+        }
+        if (!crackAudioActive) return;
+        crackAudioTime += delta;
+        beachMusic.setInterrupted(crackAudioTime < 0.055f);
+        beachMusic.setLevel(MathUtils.lerp(0.22f, 1f, smoothStep01(crackAudioTime / 0.45f)));
+        if (crackAudioTime >= 0.45f) {
+            crackAudioActive = false;
+        }
     }
 
     private void updateSeaEdge(float delta) {
@@ -691,11 +791,6 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             return;
         }
         crackPhaseTime += delta;
-        if (crackPhase == CrackPhase.TURN) {
-            float progress = Math.min(1f, crackPhaseTime / 1.5f);
-            float eased = progress * progress * (3f - 2f * progress);
-            poynting.setRotation(MathUtils.lerpAngleDeg(0f, turnAngle, eased));
-        }
         if (crackPhaseTime < crackPhaseDuration(crackPhase)) return;
         String dialogueKey = currentCrackDialogueKey();
         // Ảnh SYSTEM không dùng bộ chạy chữ; pha vẫn kết thúc sau đúng 5,5 giây.
@@ -706,12 +801,13 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
 
     private void advanceCrackPhase() {
         switch (crackPhase) {
-            case SYSTEM: enterCrackPhase(CrackPhase.FOREST_AND_SEA); break;
+            case SYSTEM: enterCrackPhase(CrackPhase.RECOVERY); break;
+            case RECOVERY: enterCrackPhase(CrackPhase.FOREST_AND_SEA); break;
             case FOREST_AND_SEA: enterCrackPhase(CrackPhase.FOREST_QUESTION); break;
             case FOREST_QUESTION: enterCrackPhase(CrackPhase.NEVER_ESCAPED); break;
             case NEVER_ESCAPED: enterCrackPhase(CrackPhase.SILENCE); break;
-            case SILENCE: enterCrackPhase(CrackPhase.TURN); break;
-            case TURN: enterCrackPhase(CrackPhase.STILL_GOING); break;
+            case SILENCE: enterCrackPhase(CrackPhase.RESOLVE); break;
+            case RESOLVE: enterCrackPhase(CrackPhase.STILL_GOING); break;
             case STILL_GOING: enterCrackPhase(CrackPhase.STILL_WENT); break;
             case STILL_WENT: enterCrackPhase(CrackPhase.STILL_CONTINUE); break;
             case STILL_CONTINUE: enterCrackPhase(CrackPhase.REVEAL_EDGE); break;
@@ -737,19 +833,23 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         peelPhaseTime += delta;
         if (peelPhase == PeelPhase.TREMBLE) {
             float progress = Math.min(1f, peelPhaseTime / TREMBLE_SECONDS);
-            waveIntensity = MathUtils.lerp(1f, 2.7f, progress);
+            waveIntensity = MathUtils.lerp(1f, 1.8f, progress);
+            riftRumble.setLevel(smoothStep01(peelPhaseTime / 0.45f) * MathUtils.lerp(0.20f, 0.70f, progress));
             if (seaWavesTrack != null) seaWavesTrack.setLevel(MathUtils.lerp(0.38f, 1f, progress));
-        } else if (peelPhase == PeelPhase.CRACK_GROW || peelPhase == PeelPhase.SUCTION) {
-            float suctionTime = peelPhase == PeelPhase.CRACK_GROW
-                    ? peelPhaseTime : CRACK_GROW_SECONDS + peelPhaseTime;
-            float progress = Math.min(1f, suctionTime / (CRACK_GROW_SECONDS + SUCTION_SECONDS));
+        } else if (peelPhase == PeelPhase.CRACK_GROW) {
+            if (nextCrackStep < CRACK_STEP_TIMES.length && peelPhaseTime >= CRACK_STEP_TIMES[nextCrackStep]) {
+                nextCrackStep++;
+                triggerCrackImpact();
+            }
+            waveIntensity = 1.8f;
+            riftRumble.setLevel(0.65f + crackImpact * 0.15f);
+        } else if (peelPhase == PeelPhase.SUCTION) {
+            float progress = smoothStep01(peelPhaseTime / SUCTION_SECONDS);
             float targetX = seaBackground.getX() + seaBackground.getWidth() * RIFT_X_RATIO;
             float targetY = seaBackground.getY() + seaBackground.getHeight() * RIFT_Y_RATIO;
             placePoynting(MathUtils.lerp(suctionStartX, targetX, progress),
                     MathUtils.lerp(suctionStartY, targetY, progress));
-            poynting.setScale(MathUtils.lerp(1f, 0.08f, progress));
-            poynting.setRotation(360f * progress);
-            waveIntensity = 2.7f;
+            waveIntensity = 1.8f;
         }
         if (peelPhaseTime >= peelPhaseDuration(peelPhase)) {
             String dialogueKey = currentPeelDialogueKey();
@@ -761,13 +861,30 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         peelPhase = next;
         peelPhaseTime = 0f;
         dialogueClickReady = false;
-        if (next == PeelPhase.CRACK_GROW) {
+        if (next == PeelPhase.TREMBLE) {
+            riftRumble.play(true, 0.45f);
+        } else if (next == PeelPhase.CRACK_GROW) {
+            nextCrackStep = 0;
+        } else if (next == PeelPhase.SUCTION) {
+            riftRumble.fadeOut(0.7f);
+            riftPull.play(false, 0.14f);
             suctionStartX = poynting.getX() + poynting.getWidth() * 0.5f;
             suctionStartY = poynting.getY() + poynting.getHeight() * 0.5f;
-        } else if (next == PeelPhase.FOG_WHITEOUT) {
-            poynting.setScale(0f);
-            beachMusic.fadeOut(FOG_WHITEOUT_SECONDS);
-            seaWavesTrack.fadeOut(FOG_WHITEOUT_SECONDS);
+        } else if (next == PeelPhase.SPACE_FADE) {
+            beachMusic.setInterrupted(false);
+            fractureNoise.stop();
+            crackAudioActive = false;
+            beachMusic.fadeOut(SPACE_FADE_SECONDS);
+            seaWavesTrack.fadeOut(SPACE_FADE_SECONDS);
+            riftPull.fadeOut(0.65f);
+        } else if (next == PeelPhase.QUIET) {
+            // Một nhịp nghỉ thật sự: không để sóng biển hay tiếng lỗi lấn sang nhạc Chương IV.
+            beachMusic.stop();
+            seaWavesTrack.stop();
+            fractureNoise.stop();
+            riftRumble.stop();
+            riftPull.stop();
+            stopActionSounds();
         }
     }
 
@@ -777,8 +894,9 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             case DOUBT_RETURN: enterPeelPhase(PeelPhase.TREMBLE); break;
             case TREMBLE: enterPeelPhase(PeelPhase.CRACK_GROW); break;
             case CRACK_GROW: enterPeelPhase(PeelPhase.SUCTION); break;
-            case SUCTION: enterPeelPhase(PeelPhase.FOG_WHITEOUT); break;
-            case FOG_WHITEOUT: finishScene(); break;
+            case SUCTION: enterPeelPhase(PeelPhase.SPACE_FADE); break;
+            case SPACE_FADE: enterPeelPhase(PeelPhase.QUIET); break;
+            case QUIET: finishScene(); break;
             default: break;
         }
     }
@@ -798,7 +916,8 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             case TREMBLE: return TREMBLE_SECONDS;
             case CRACK_GROW: return CRACK_GROW_SECONDS;
             case SUCTION: return SUCTION_SECONDS;
-            case FOG_WHITEOUT: return FOG_WHITEOUT_SECONDS;
+            case SPACE_FADE: return SPACE_FADE_SECONDS;
+            case QUIET: return QUIET_SECONDS;
             default: return Float.POSITIVE_INFINITY;
         }
     }
@@ -812,24 +931,17 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         crackPhase = next;
         crackPhaseTime = 0f;
         dialogueClickReady = next == CrackPhase.SYSTEM;
-        if (next != CrackPhase.TURN) return;
-        float turnStartX = poynting.getX() + poynting.getWidth() * 0.5f;
-        float turnStartY = poynting.getY() + poynting.getHeight() * 0.5f;
-        viewport.unproject(pointerWorld.set(Gdx.input.getX(), Gdx.input.getY(), 0f));
-        float dx = pointerWorld.x - turnStartX;
-        float dy = pointerWorld.y - turnStartY;
-        if (dx * dx + dy * dy < 1f) dx = 120f;
-        turnAngle = MathUtils.atan2(dy, dx) * MathUtils.radiansToDegrees;
     }
 
     private static float crackPhaseDuration(CrackPhase phase) {
         switch (phase) {
             case SYSTEM: return 5.5f;
+            case RECOVERY: return WARNING_RECOVERY_SECONDS;
             case FOREST_AND_SEA: return 3f;
             case FOREST_QUESTION: return 3f;
             case NEVER_ESCAPED: return 4.5f;
             case SILENCE: return 1.25f;
-            case TURN: return 1.5f;
+            case RESOLVE: return 1.5f;
             case STILL_GOING: return 2.5f;
             case STILL_WENT: return 2.5f;
             case STILL_CONTINUE: return 2f;
@@ -839,6 +951,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     }
 
     private void draw() {
+        if (Gdx.graphics.getBackBufferWidth() <= 0 || Gdx.graphics.getBackBufferHeight() <= 0) return;
         if (state == State.SEA_EDGE) {
             drawSeaEdge();
             return;
@@ -851,103 +964,91 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     }
 
     private void drawPeelSky() {
-        float whiteAlpha = closingWhiteAlpha();
-        Gdx.gl.glClearColor(whiteAlpha, whiteAlpha, whiteAlpha, 1f);
+        Gdx.gl.glClearColor(0.012f, 0.014f, 0.025f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         viewport.apply();
         float shake = 0f;
         if (peelPhase == PeelPhase.TREMBLE) {
             shake = MathUtils.lerp(6f, SHAKE_MAX,
                     Math.min(1f, peelPhaseTime / TREMBLE_SECONDS));
-        } else if (peelPhase == PeelPhase.CRACK_GROW || peelPhase == PeelPhase.SUCTION) {
-            shake = SHAKE_MAX;
+        } else if (peelPhase == PeelPhase.CRACK_GROW) {
+            shake = 18f + (SHAKE_MAX - 18f) * crackImpact;
+        } else if (peelPhase == PeelPhase.SUCTION) {
+            shake = SHAKE_MAX * (1f - 0.65f * smoothStep01(peelPhaseTime / SUCTION_SECONDS));
+        } else if (peelPhase == PeelPhase.SPACE_FADE) {
+            shake = 14f * (1f - smoothStep01(peelPhaseTime / 1.2f));
         }
-        viewport.getCamera().position.set(
-                WORLD_WIDTH * 0.5f + shake * (0.72f * MathUtils.sin(environmentTime * 29f)
-                        + 0.28f * MathUtils.sin(environmentTime * 53f)),
-                WORLD_HEIGHT * 0.5f + shake * (0.52f * MathUtils.sin(environmentTime * 37f)
-                        + 0.2f * MathUtils.sin(environmentTime * 61f)), 0f);
-        viewport.getCamera().update();
+        setSceneShake(shake);
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
 
-        float imageX = seaBackground.getX();
-        float imageY = seaBackground.getY();
-        float imageWidth = seaBackground.getWidth();
-        float seamY = imageY + waterRegionHeight;
-        batch.setColor(Color.WHITE);
-        if (shake > 0f) {
-            batch.draw(seaTexture, imageX - SHAKE_OVERSCAN, imageY - SHAKE_OVERSCAN,
-                    imageWidth + SHAKE_OVERSCAN * 2f,
-                    seaBackground.getHeight() + SHAKE_OVERSCAN * 2f);
+        drawEnvironment(0f);
+        if (peelPhase == PeelPhase.CRACK_GROW || peelPhase == PeelPhase.SUCTION || peelPhase == PeelPhase.SPACE_FADE) {
+            float progress = peelPhase == PeelPhase.CRACK_GROW
+                ? MathUtils.clamp(peelPhaseTime / CRACK_GROW_SECONDS, 0f, 1f) : 1f;
+            visuals.drawSkyCrack(batch, seaBackground.getX(), seaBackground.getY(),
+                seaBackground.getWidth(), seaBackground.getHeight(), progress);
         }
-        drawMovingWater(imageX, imageY, imageWidth, waterRegionHeight);
-        float movingSkyX = imageX - CLOUD_DRIFT_MARGIN + cloudDrift();
-        float movingSkyWidth = imageWidth + CLOUD_DRIFT_MARGIN * 2f;
-        batch.draw(lightRegion, movingSkyX, seamY, movingSkyWidth, lightRegionHeight);
-        batch.draw(cloudRegion, movingSkyX,
-                seamY + lightRegionHeight, movingSkyWidth, cloudRegionHeight);
-        drawCrackFrames();
-        batch.setColor(Color.WHITE);
-        poynting.draw(batch);
+        float cursorAlpha = peelPhase == PeelPhase.SPACE_FADE || peelPhase == PeelPhase.QUIET ? 0f : peelPhase == PeelPhase.SUCTION
+            ? 1f - smoothStep01((peelPhaseTime / SUCTION_SECONDS - 0.65f) / 0.35f) : 1f;
+        visuals.drawPoynting(batch, poynting, cursorAlpha);
         drawPeelDialogue();
-        if (peelPhase == PeelPhase.FOG_WHITEOUT) drawClosingFog(whiteAlpha);
+        if (peelPhase == PeelPhase.SUCTION || peelPhase == PeelPhase.SPACE_FADE || peelPhase == PeelPhase.QUIET) {
+            float elapsed = peelPhase == PeelPhase.SUCTION ? peelPhaseTime - DARK_FLOOD_START
+                : SUCTION_SECONDS - DARK_FLOOD_START + peelPhaseTime;
+            float progress = peelPhase == PeelPhase.QUIET ? 1f
+                : MathUtils.clamp(elapsed / (SUCTION_SECONDS - DARK_FLOOD_START + SPACE_FADE_SECONDS), 0f, 1f);
+            visuals.drawDarkFlood(batch, crackFillTexture,
+                seaBackground.getX() + seaBackground.getWidth() * RIFT_X_RATIO,
+                seaBackground.getY() + seaBackground.getHeight() * RIFT_Y_RATIO, progress);
+            visuals.drawSpaceStars(batch, smoothStep01((progress - 0.68f) / 0.32f));
+        }
         batch.end();
-        viewport.getCamera().position.set(WORLD_WIDTH * 0.5f, WORLD_HEIGHT * 0.5f, 0f);
+        setSceneShake(0f);
+    }
+
+    /** Rung toàn cảnh, không dịch riêng các lớp trời/biển; phóng nhẹ để che mép ảnh. */
+    private void setSceneShake(float strength) {
+        ((OrthographicCamera)viewport.getCamera()).zoom = 1f - 0.085f * strength / SHAKE_MAX;
+        float tick = (float)Math.floor(environmentTime * 32f);
+        viewport.getCamera().position.set(
+            WORLD_WIDTH * 0.5f + strength * (0.65f * MathUtils.sin(environmentTime * 53f)
+                + 0.35f * MathUtils.sin(tick * 12.7f)),
+            WORLD_HEIGHT * 0.5f + strength * (0.58f * MathUtils.sin(environmentTime * 71f)
+                + 0.22f * MathUtils.sin(tick * 8.1f)), 0f);
         viewport.getCamera().update();
     }
 
-    private float closingWhiteAlpha() {
-        if (peelPhase != PeelPhase.FOG_WHITEOUT) return 0f;
-        float progress = MathUtils.clamp(peelPhaseTime / FOG_WHITEOUT_SECONDS, 0f, 1f);
-        return smoothStep01(progress);
-    }
-
-    private void drawClosingFog(float whiteAlpha) {
-        float progress = MathUtils.clamp(peelPhaseTime / FOG_WHITEOUT_SECONDS, 0f, 1f);
-        float firstLayer = smoothStep01(progress / 0.68f);
-        float secondLayer = smoothStep01((progress - 0.10f) / 0.78f);
-        float firstDrift = MathUtils.sin(peelPhaseTime * 0.48f) * 110f;
-        float secondDrift = MathUtils.sin(peelPhaseTime * 0.31f + 1.7f) * 170f;
-
-        float firstHeight = WORLD_HEIGHT * (0.14f + 0.92f * firstLayer);
-        batch.setColor(1f, 1f, 1f, 0.82f * smoothStep01(progress / 0.18f));
-        batch.draw(closingFogTexture, -WORLD_WIDTH * 0.08f + firstDrift, -80f,
-                WORLD_WIDTH * 1.16f, firstHeight + 140f);
-
-        float secondHeight = WORLD_HEIGHT * (0.10f + 0.84f * secondLayer);
-        batch.setColor(1f, 1f, 1f, 0.56f * secondLayer);
-        batch.draw(closingFogTexture, -WORLD_WIDTH * 0.12f + secondDrift, -120f,
-                WORLD_WIDTH * 1.24f, secondHeight + 180f);
-
-        batch.setColor(1f, 1f, 1f, whiteAlpha);
-        batch.draw(crackFillTexture, 0f, 0f, WORLD_WIDTH, WORLD_HEIGHT);
+    /** Biển giữ nguyên; toàn bộ trời nâng thẳng lên cùng một hệ tọa độ và một mép ghép. */
+    private void drawEnvironment(float opening) {
+        float x = seaBackground.getX(), y = seaBackground.getY(), width = seaBackground.getWidth();
+        float seamY = y + waterRegionHeight;
+        batch.setColor(Color.WHITE);
+        batch.draw(seaTexture, x - SHAKE_OVERSCAN, y - SHAKE_OVERSCAN,
+            width + SHAKE_OVERSCAN * 2f, seaBackground.getHeight() + SHAKE_OVERSCAN * 2f);
+        drawMovingWater(x, y, width, waterRegionHeight);
+        batch.setColor(Color.WHITE);
+        batch.draw(skyRegion, x, seamY + opening, width, seaBackground.getHeight() - waterRegionHeight);
+        if (opening > 0f) {
+            // Giữ khe ghép và các vệt sáng cũ; chỉ trời nâng lên, không dịch ngang hai lớp ảnh.
+            batch.setColor(0.035f, 0.025f, 0.065f, 1f);
+            batch.draw(crackFillTexture, 0f, seamY, WORLD_WIDTH, opening);
+            for (int i = 0; i < crackAttempts; i++) {
+                float strength = MathUtils.clamp(crackSeparation - i, 0f, 1f);
+                float offset = i == 0 ? 0f : i == 1 ? 15f : -12f;
+                batch.setColor(0.95f, 0.75f, 0.84f, 0.42f * strength);
+                batch.draw(glimmerTexture, 40f, seamY + offset - 4f, WORLD_WIDTH - 80f, 8f);
+            }
+            batch.setColor(0.90f, 0.66f, 0.80f, MathUtils.clamp(crackSeparation * 0.45f, 0f, 1f));
+            batch.draw(glimmerTexture, -WORLD_WIDTH * 0.3f, seamY - 38f,
+                WORLD_WIDTH * 1.6f, opening + 76f);
+        }
         batch.setColor(Color.WHITE);
     }
 
     private static float smoothStep01(float progress) {
         float value = MathUtils.clamp(progress, 0f, 1f);
         return value * value * (3f - 2f * value);
-    }
-
-    private void drawCrackFrames() {
-        if (peelPhase != PeelPhase.CRACK_GROW && peelPhase != PeelPhase.SUCTION
-                && peelPhase != PeelPhase.FOG_WHITEOUT) return;
-        float framePosition = peelPhase != PeelPhase.CRACK_GROW ? CRACK_FRAME_COUNT - 1f
-                : Math.min(1f, peelPhaseTime / CRACK_GROW_SECONDS) * (CRACK_FRAME_COUNT - 1f);
-        int frame = Math.min(CRACK_FRAME_COUNT - 1, (int) framePosition);
-        float x = seaBackground.getX();
-        float y = seaBackground.getY();
-        float width = seaBackground.getWidth();
-        float height = seaBackground.getHeight();
-        batch.setColor(Color.WHITE);
-        batch.draw(crackFrames[frame], x, y, width, height);
-        if (frame + 1 < CRACK_FRAME_COUNT) {
-            float blend = framePosition - frame;
-            batch.setColor(1f, 1f, 1f, blend);
-            batch.draw(crackFrames[frame + 1], x, y, width, height);
-        }
-        batch.setColor(Color.WHITE);
     }
 
     private void drawPeelDialogue() {
@@ -964,42 +1065,33 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
     }
 
     private void drawHorizonCrack() {
+        boolean warning = crackPhase == CrackPhase.SYSTEM;
+        boolean recovering = crackPhase == CrackPhase.RECOVERY;
+        if (warning || recovering) visuals.beginWarning();
         Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         viewport.apply();
+        setSceneShake(warning ? 35f * HorizonVisuals.warningPulse(crackPhaseTime)
+            * MathUtils.clamp(crackPhaseTime / 0.10f, 0f, 1f) : 0f);
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
-        float split = crackSeparation;
-        float gap = split * CRACK_GAP_PER_ATTEMPT;
-        float imageX = seaBackground.getX();
-        float imageY = seaBackground.getY();
-        float imageWidth = seaBackground.getWidth();
-        float skyHeight = seaBackground.getHeight() - waterRegionHeight;
-        drawMovingWater(imageX - split * 5f, imageY, imageWidth, waterRegionHeight);
-        batch.draw(skyRegion, imageX - CLOUD_DRIFT_MARGIN + split * 8f + cloudDrift(),
-                imageY + waterRegionHeight + gap,
-                imageWidth + CLOUD_DRIFT_MARGIN * 2f, skyHeight);
-        float seamY = imageY + waterRegionHeight;
-        if (gap > 0f) {
-            batch.setColor(0.03f, 0.20f, 0.26f, 1f);
-            batch.draw(crackFillTexture, 0f, seamY, WORLD_WIDTH, gap);
-        }
-        for (int i = 0; i < crackAttempts; i++) {
-            float strength = MathUtils.clamp(split - i, 0f, 1f);
-            float offset = i == 0 ? 0f : i == 1 ? 15f : -12f;
-            batch.setColor(0.8f, 0.95f, 1f, 0.42f * strength);
-            batch.draw(glimmerTexture, 40f, seamY + offset - 4f, WORLD_WIDTH - 80f, 8f);
-        }
-        if (split > 0f) {
-            // Ảnh gợn sáng phủ cả chiều rộng và toàn bộ khe nứt đang mở.
-            batch.setColor(0.75f, 1f, 1f, MathUtils.clamp(split * 0.45f, 0f, 1f));
-            batch.draw(glimmerTexture, -WORLD_WIDTH * 0.3f,
-                    seamY - 38f, WORLD_WIDTH * 1.6f, gap + 76f);
-        }
-        batch.setColor(Color.WHITE);
-        poynting.draw(batch);
-        drawCrackDialogue();
+        drawEnvironment(crackSeparation * CRACK_GAP_PER_ATTEMPT);
+        visuals.drawPoynting(batch, poynting, 1f);
+        if (!warning && !recovering) drawCrackDialogue();
         batch.end();
+        setSceneShake(0f);
+        batch.setProjectionMatrix(viewport.getCamera().combined);
+        if (warning || recovering) {
+            float strength = warning ? MathUtils.clamp(crackPhaseTime / 0.10f, 0f, 1f)
+                : 1f - MathUtils.clamp(crackPhaseTime / WARNING_RECOVERY_SECONDS, 0f, 1f);
+            visuals.endWarning(batch, crackPhaseTime, strength, warning ? HorizonVisuals.warningPulse(crackPhaseTime) : 0f);
+            if (warning) {
+                viewport.apply();
+                batch.begin();
+                drawSystemWarningImage();
+                batch.end();
+            }
+        }
     }
 
     private void drawCrackDialogue() {
@@ -1042,7 +1134,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
 
     private void drawSystemWarningImage() {
         float fit = Math.min(WORLD_WIDTH * 0.8f / systemWarningTexture.getWidth(),
-                WORLD_HEIGHT * 0.88f / systemWarningTexture.getHeight()) * 0.5f;
+                WORLD_HEIGHT * 0.88f / systemWarningTexture.getHeight()) * 0.72f;
         float width = systemWarningTexture.getWidth() * fit;
         float height = systemWarningTexture.getHeight() * fit;
         float centerX = viewport.getCamera().position.x;
@@ -1051,9 +1143,6 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         boolean previousBlending = batch.isBlendingEnabled();
         try {
             batch.enableBlending();
-            batch.setColor(SYSTEM_COLOR.r, SYSTEM_COLOR.g, SYSTEM_COLOR.b, 0.12f);
-            batch.draw(crackFillTexture, centerX - WORLD_WIDTH * 0.5f,
-                    centerY - WORLD_HEIGHT * 0.5f, WORLD_WIDTH, WORLD_HEIGHT);
             batch.setColor(Color.WHITE);
             batch.draw(systemWarningTexture, centerX - width * 0.5f,
                     centerY - height * 0.5f, width, height);
@@ -1069,15 +1158,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
-        float imageX = seaBackground.getX();
-        float imageY = seaBackground.getY();
-        float imageWidth = seaBackground.getWidth();
-        drawMovingWater(imageX, imageY, imageWidth, waterRegionHeight);
-        batch.setColor(Color.WHITE);
-        batch.draw(skyRegion, imageX - CLOUD_DRIFT_MARGIN + cloudDrift(),
-                imageY + waterRegionHeight,
-                imageWidth + CLOUD_DRIFT_MARGIN * 2f,
-                seaBackground.getHeight() - waterRegionHeight);
+        drawEnvironment(0f);
         for (int i = 0; i < HOVER_EFFECT_COUNT; i++) {
             float progress = hoverAge[i] / 0.65f;
             if (progress >= 1f) continue;
@@ -1094,7 +1175,7 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
             batch.draw(glimmerTexture, 0f, SEA_HORIZON_Y - 7f, WORLD_WIDTH, 14f);
         }
         batch.setColor(Color.WHITE);
-        poynting.draw(batch);
+        visuals.drawPoynting(batch, poynting, 1f);
         if (isOpeningFogGone() && seaLineIndex < SEA_LINES.length
                 && (seaLineIndex < SEA_INTERACTION_LINE_INDEX || seaBoundaryAttempts >= 2 && !seaBouncing
                 && boundaryRevealRemaining <= 0f)) {
@@ -1103,11 +1184,6 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         }
         batch.end();
         drawOpeningFog();
-    }
-
-    private float cloudDrift() {
-        return CLOUD_DRIFT_DISTANCE * MathUtils.sin(environmentTime * 0.14f)
-                + 6f * MathUtils.sin(environmentTime * 0.37f);
     }
 
     private boolean isOpeningFogGone() {
@@ -1127,35 +1203,6 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
                     float softCloud = MathUtils.cos(horizontal * 16f - vertical * 8f);
                     float alpha = MathUtils.clamp(0.82f + broadCloud * 0.11f
                             + softCloud * 0.05f, 0.58f, 0.98f);
-                    fogPixmap.drawPixel(x, y, Color.rgba8888(1f, 1f, 1f, alpha));
-                }
-            }
-            Texture texture = new Texture(fogPixmap);
-            texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-            return texture;
-        } finally {
-            fogPixmap.dispose();
-        }
-    }
-
-    private Texture createClosingFogTexture() {
-        Pixmap fogPixmap = new Pixmap(FOG_TEXTURE_WIDTH, FOG_TEXTURE_HEIGHT, Pixmap.Format.RGBA8888);
-        try {
-            fogPixmap.setBlending(Pixmap.Blending.None);
-            for (int y = 0; y < FOG_TEXTURE_HEIGHT; y++) {
-                float vertical = (y + 0.5f) / FOG_TEXTURE_HEIGHT;
-                float topFade = 1f - smoothStep01((vertical - 0.30f) / 0.70f);
-                for (int x = 0; x < FOG_TEXTURE_WIDTH; x++) {
-                    float horizontal = (x + 0.5f) / FOG_TEXTURE_WIDTH;
-                    float broadCloud = MathUtils.sin(horizontal * 7.1f
-                            + MathUtils.sin(vertical * 5.3f) * 1.5f);
-                    float mediumCloud = MathUtils.cos(horizontal * 15.7f - vertical * 10.4f
-                            + broadCloud * 0.8f);
-                    float fineCloud = MathUtils.sin(horizontal * 31f + vertical * 19f
-                            + mediumCloud * 0.6f);
-                    float density = MathUtils.clamp(0.46f + broadCloud * 0.25f
-                            + mediumCloud * 0.17f + fineCloud * 0.07f, 0f, 1f);
-                    float alpha = topFade * MathUtils.clamp((density - 0.12f) * 0.82f, 0f, 0.68f);
                     fogPixmap.drawPixel(x, y, Color.rgba8888(1f, 1f, 1f, alpha));
                 }
             }
@@ -1233,11 +1280,12 @@ public final class HorizonInterludeScreen extends ScreenAdapter {
         float rockY = MathUtils.clamp((Math.abs(vertical - 0.68f) - 0.16f) / 0.12f, 0f, 1f);
         float waterOnly = Math.max(rockX, rockY);
         float strength = edgeFade * waterOnly;
-        waterQuadVertices[index] = x + localX + strength * 18f * waveIntensity
+        // Gợn nhỏ trên ảnh biển sẵn có, tránh biến các ô lưới thành những mảng sóng gãy.
+        waterQuadVertices[index] = x + localX + strength * 6f * waveIntensity
                 * MathUtils.sin(localY * 0.055f + environmentTime * 1.2f + localX * 0.007f);
         waterQuadVertices[index + 1] = y + localY + strength * waveIntensity
-                * (14f * MathUtils.sin(localX * 0.012f - environmentTime * 1.8f
-                + localY * 0.04f) + 4f * MathUtils.sin(localX * 0.03f + environmentTime * 1.1f));
+                * (5f * MathUtils.sin(localX * 0.012f - environmentTime * 1.8f
+                + localY * 0.04f) + 1.5f * MathUtils.sin(localX * 0.03f + environmentTime * 1.1f));
         waterQuadVertices[index + 2] = Color.WHITE.toFloatBits();
         waterQuadVertices[index + 3] = u;
         waterQuadVertices[index + 4] = v;

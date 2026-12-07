@@ -1,0 +1,26 @@
+Chapter III action sounds
+
+Source recordings: Kenney (https://kenney.nl) and C_Rogers (Freesound), CC0 1.0.
+License: https://creativecommons.org/publicdomain/zero/1.0/
+These sounds may be used, modified and redistributed, including in commercial games.
+
+Packs:
+- Interface Sounds 1.0: https://kenney.nl/assets/interface-sounds
+- Impact Sounds 1.0: https://kenney.nl/assets/impact-sounds
+- Sci-fi Sounds 1.0: https://kenney.nl/assets/sci-fi-sounds
+
+Local files and original recordings:
+- grab.wav: Interface Sounds / Audio/pluck_001.ogg
+- boundary.wav: Impact Sounds / Audio/impactSoft_heavy_000.ogg
+- crack.wav: C_Rogers / glass-shattering_01.ogg (2013), a real glass-shattering recording.
+  Source and CC0 license: https://freesound.org/people/C_Rogers/sounds/203375/
+  Public OGG preview: https://cdn.freesound.org/previews/203/203375_3569783-lq.ogg
+  Strong opening shatter trimmed to 0.62 seconds, without the old soft-impact layer.
+- rumble.wav: Sci-fi Sounds / Audio/spaceEngineLow_000.ogg,
+  low-pass filtered, trimmed and crossfaded for looping.
+- pull.wav: Sci-fi Sounds / Audio/forceField_001.ogg reversed and slowed,
+  layered with a quiet reversed spaceEngineLow_000.ogg.
+
+Prepared for this game: converted to mono PCM WAV (44.1 kHz / 16 bit),
+DC removed, peak normalized to -2.5 dBFS, with short fades at both ends.
+boundary.wav is also slowed slightly. The game controls final loudness via the SFX setting.

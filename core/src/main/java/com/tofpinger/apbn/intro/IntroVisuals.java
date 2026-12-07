@@ -106,33 +106,33 @@ public final class IntroVisuals implements Disposable {
         uniform vec2 u_resolution;
         float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
         void main() {
-            float tick = floor(u_time * 30.0);
-            float row = floor(v_uv.y * 36.0);
-            float tear = step(0.64, hash(vec2(row, tick))) * u_burst * u_strength;
+            float tick = floor(u_time * 32.0);
+            float row = floor(v_uv.y * 42.0);
+            float tear = step(0.50, hash(vec2(row, tick))) * u_burst * u_strength;
             // Dải mất đồng bộ chạy qua màn hình, cộng với các lát hình bị lệch ngang.
-            float tracking = 1.0 - smoothstep(0.008, 0.045,
-                abs(v_uv.y - fract(u_time * 0.43 + 0.12)));
+            float tracking = 1.0 - smoothstep(0.012, 0.065,
+                abs(v_uv.y - fract(u_time * 0.57 + 0.12)));
             tracking *= u_burst * u_strength;
-            float offset = (hash(vec2(row + 8.0, tick)) - 0.5) * tear * 0.14;
-            offset += sin(tick * 1.7) * tracking * 0.035;
-            vec2 uv = clamp(v_uv + vec2(offset, sin(tick * 2.17) * 0.004 * tear), 0.001, 0.999);
-            float split = (tear + tracking) * 3.0 / u_resolution.x;
+            float offset = (hash(vec2(row + 8.0, tick)) - 0.5) * tear * 0.22;
+            offset += sin(tick * 1.7) * tracking * 0.07;
+            vec2 uv = clamp(v_uv + vec2(offset, sin(tick * 2.17) * 0.009 * tear), 0.001, 0.999);
+            float split = (tear + tracking) * 7.0 / u_resolution.x;
             vec3 color;
             color.r = texture2D(u_texture, clamp(uv + vec2(split, 0.0), 0.001, 0.999)).r;
             color.g = texture2D(u_texture, uv).g;
             color.b = texture2D(u_texture, clamp(uv - vec2(split, 0.0), 0.001, 0.999)).b;
             float luminance = dot(color, vec3(0.2126, 0.7152, 0.0722));
-            color = mix(color, vec3(luminance) * vec3(1.0, 0.34, 0.40), 0.42 * u_strength);
+            color = mix(color, vec3(luminance) * vec3(1.0, 0.25, 0.30), 0.55 * u_strength);
             float grain = hash(floor(v_uv * u_resolution / 2.0) + tick) - 0.5;
             float scan = 0.5 + 0.5 * sin(v_uv.y * u_resolution.y * 1.57);
             float edge = smoothstep(0.18, 0.70, length((v_uv - 0.5) * vec2(1.15, 1.0)));
-            color *= 1.0 - u_strength * (0.16 + edge * 0.28 + scan * u_burst * 0.10);
-            color *= 1.0 - tear * step(0.86, hash(vec2(row + 21.0, tick))) * 0.65;
+            color *= 1.0 - u_strength * (0.18 + edge * 0.30 + scan * u_burst * 0.14);
+            color *= 1.0 - tear * step(0.76, hash(vec2(row + 21.0, tick))) * 0.85;
             // Hồi phục có burst = 0: hết nhiễu ngay, chỉ sắc đỏ và độ tối nhạt dần.
-            color += grain * (0.018 + 0.13 * tear + 0.06 * tracking) * u_strength * u_burst;
+            color += grain * (0.025 + 0.22 * tear + 0.12 * tracking) * u_strength * u_burst;
             // Đỏ sẫm ở viền, dâng lên cùng cơn nhiễu; tâm vẫn đủ tối để đọc cảnh báo.
-            color += vec3(0.48, 0.006, 0.015) * edge * edge * u_strength * (0.40 + 0.60 * u_burst);
-            color += vec3(0.07, 0.0, 0.004) * tracking;
+            color += vec3(0.68, 0.006, 0.025) * edge * edge * u_strength * (0.40 + 0.60 * u_burst);
+            color += vec3(0.12, 0.002, 0.006) * tracking;
             gl_FragColor = vec4(color, 1.0);
         }
         """);
@@ -185,17 +185,33 @@ public final class IntroVisuals implements Disposable {
         if (alpha <= 0f) return;
         ShaderProgram previousShader = batch.getShader();
         float x = sprite.getX(), y = sprite.getY(), width = sprite.getWidth(), height = sprite.getHeight();
+        float originX = sprite.getOriginX(), originY = sprite.getOriginY();
         float previousColor = sprite.getPackedColor();
         float radius = Math.max(width, height) * 0.035f;
         batch.setShader(silhouetteShader);
         silhouetteShader.setUniformf("u_radius", radius / width, radius / height);
         sprite.setBounds(x - width * 0.125f, y - height * 0.125f, width * 1.25f, height * 1.25f);
-        sprite.setOriginCenter();
+        sprite.setOrigin(originX + width * 0.125f, originY + height * 0.125f);
         sprite.setColor(0.85f, 0.72f, 1f, alpha * 0.55f);
         sprite.draw(batch);
         sprite.setBounds(x, y, width, height);
-        sprite.setOriginCenter();
+        sprite.setOrigin(originX, originY);
         sprite.setPackedColor(previousColor);
+        batch.setShader(previousShader);
+    }
+
+    /** Lớp đen để Screen điều khiển fade; dùng pixel sẵn có và giữ lại màu/shader của batch. */
+    public void drawBlackCover(SpriteBatch batch, Viewport viewport, float alpha) {
+        if (alpha <= 0f) return;
+        Camera camera = viewport.getCamera();
+        float zoom = camera instanceof OrthographicCamera ? ((OrthographicCamera)camera).zoom : 1f;
+        float width = viewport.getWorldWidth() * zoom, height = viewport.getWorldHeight() * zoom;
+        ShaderProgram previousShader = batch.getShader();
+        float previousColor = batch.getPackedColor();
+        batch.setShader(null);
+        batch.setColor(0f, 0f, 0f, MathUtils.clamp(alpha, 0f, 1f));
+        batch.draw(pixel, camera.position.x - width * 0.5f, camera.position.y - height * 0.5f, width, height);
+        batch.setPackedColor(previousColor);
         batch.setShader(previousShader);
     }
 
@@ -251,10 +267,10 @@ public final class IntroVisuals implements Disposable {
     /** Cùng một nhịp lỗi cho xé hình, rung camera và ngắt nhạc, có khoảng yên giữa các cơn. */
     public static float warningBurst(float elapsed) {
         float phase = elapsed % 1.12f;
-        float main = MathUtils.clamp((phase - 0.04f) / 0.03f, 0f, 1f)
-            * MathUtils.clamp((0.50f - phase) / 0.06f, 0f, 1f);
-        float echo = 0.70f * MathUtils.clamp((phase - 0.66f) / 0.02f, 0f, 1f)
-            * MathUtils.clamp((0.80f - phase) / 0.04f, 0f, 1f);
+        float main = MathUtils.clamp((phase - 0.025f) / 0.025f, 0f, 1f)
+            * MathUtils.clamp((0.56f - phase) / 0.06f, 0f, 1f);
+        float echo = 0.85f * MathUtils.clamp((phase - 0.66f) / 0.02f, 0f, 1f)
+            * MathUtils.clamp((0.88f - phase) / 0.04f, 0f, 1f);
         return Math.max(main, echo);
     }
 

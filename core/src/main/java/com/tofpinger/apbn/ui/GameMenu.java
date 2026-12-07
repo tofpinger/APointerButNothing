@@ -29,7 +29,6 @@ public final class GameMenu extends InputAdapter implements Disposable {
     private boolean waitingForRelease;
     private boolean failed;
     private String failureDetail = "";
-    private boolean countdownRequested;
     private float countdownRemaining;
     private boolean resumedThisFrame;
 
@@ -56,7 +55,7 @@ public final class GameMenu extends InputAdapter implements Disposable {
         waitingForRelease = false;
         failed = false;
         failureDetail = "";
-        countdownRequested = resumedThisFrame = false;
+        resumedThisFrame = false;
         countdownRemaining = 0f;
         musicWasPlaying = false;
         releaseSnapshot();
@@ -66,8 +65,7 @@ public final class GameMenu extends InputAdapter implements Disposable {
 
     public void requestPause() {
         if (active || requested || failed) return;
-        boolean counting = countdownRequested || countdownRemaining > 0f;
-        countdownRequested = false;
+        boolean counting = countdownRemaining > 0f;
         countdownRemaining = 0f;
         requested = true;
         if (!counting) musicWasPlaying = music != null && music.isPlaying();
@@ -82,7 +80,6 @@ public final class GameMenu extends InputAdapter implements Disposable {
         failed = true;
         failureDetail = detail;
         waitingForRelease = musicWasPlaying = false;
-        countdownRequested = false;
         countdownRemaining = 0f;
         if (music != null) music.stop();
         pauseAudio.run();
@@ -97,7 +94,7 @@ public final class GameMenu extends InputAdapter implements Disposable {
             requestPause();
             return true;
         }
-        if (countdownRequested || countdownRemaining > 0f) return true;
+        if (countdownRemaining > 0f) return true;
         if (keycode == Input.Keys.R) {
             restart.run();
             return true;
@@ -107,20 +104,7 @@ public final class GameMenu extends InputAdapter implements Disposable {
 
     // Khung chụp cảnh và khung vừa tiếp tục dùng delta 0, tránh chạy bù thời gian đếm ngược.
     public float gameplayDelta(float delta) {
-        return requested || countdownRequested || resumedThisFrame ? 0f : delta;
-    }
-
-    // Screen gọi sau khi đặt lại màn. Chụp cảnh mới trước khi bắt đầu đếm, không chụp menu cũ.
-    public void requestCountdown() {
-        requested = active = waitingForRelease = failed = resumedThisFrame = false;
-        failureDetail = "";
-        countdownRequested = true;
-        countdownRemaining = 0f;
-        musicWasPlaying = music != null && music.isPlaying();
-        if (musicWasPlaying) music.pause();
-        pauseAudio.run();
-        releaseSnapshot();
-        Gdx.input.setInputProcessor(this);
+        return requested || resumedThisFrame ? 0f : delta;
     }
 
     // Gọi đầu render. Khi true, Screen dừng toàn bộ cập nhật và vẽ thế giới.
@@ -151,16 +135,10 @@ public final class GameMenu extends InputAdapter implements Disposable {
 
     // Chụp đúng một lần sau khi thế giới đã vẽ xong, trước khi đổi buffer.
     public void afterRender() {
-        if ((!requested && !countdownRequested)
+        if (!requested
             || Gdx.graphics.getBackBufferWidth() <= 0 || Gdx.graphics.getBackBufferHeight() <= 0) return;
         releaseSnapshot();
         snapshot = GameFrame.capture();
-        if (countdownRequested) {
-            countdownRequested = false;
-            beginCountdown();
-            view.drawCountdown(countdownRemaining, snapshot);
-            return;
-        }
         active = true;
         requested = false;
         if (failed) showFailure();

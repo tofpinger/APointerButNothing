@@ -6,6 +6,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -30,11 +31,13 @@ public class IntroScreen extends ScreenAdapter {
     public static final float ZOOM_IN_SECONDS = GameConfig.FLOWER_CLOSEUP_DURATION_SECONDS;
     public static final float ZOOM_OUT_SECONDS = GameConfig.ROOM_RETURN_DURATION_SECONDS;
     public static final float MAX_FRAME_SECONDS = 0.1f;
+    private static final float ENTRY_FADE_SECONDS = 1.5f;
     private static final float POYNTING_REVEAL_GLOW_ALPHA = 0.8f;
     private static final float POYNTING_IDLE_GLOW_ALPHA = 0.38f;
-    private static final float ACCESS_DENIED_SHAKE_AMPLITUDE_X = 24f;
-    private static final float ACCESS_DENIED_SHAKE_AMPLITUDE_Y = 13f;
+    private static final float ACCESS_DENIED_SHAKE_AMPLITUDE_X = 38f;
+    private static final float ACCESS_DENIED_SHAKE_AMPLITUDE_Y = 23f;
     private static final float WARNING_STUTTER_SECONDS = 0.12f;
+    private static final float WARNING_NOISE_GAIN = 1.5f;
     private static final String ACCESS_DENIED_IMAGE = "textures/story/warning/warning1.png";
     /** Ánh sáng phủ trắng trong WindowEscapePuzzle trước khi bàn giao sang màn chơi. */
     public static final float END_HOLD_SECONDS = 0f;
@@ -61,6 +64,8 @@ public class IntroScreen extends ScreenAdapter {
 
     private float zoomProgress;
     private float endTime;
+    private float entryFadeTime;
+    private boolean entryFramePending;
     private boolean started;
     private boolean transitioned;
     private boolean disposed;
@@ -78,7 +83,7 @@ public class IntroScreen extends ScreenAdapter {
             Texture accessDeniedImage = game.assets.get(ACCESS_DENIED_IMAGE, Texture.class);
             accessDeniedImage.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             dialogue = new DialogueRenderer(assets, accessDeniedImage);
-            audio = new AudioController(assets, game.audio);
+            audio = new AudioController(assets, game.audio, game.assets.get(Clip.PETAL.path, Sound.class));
             introMusic = new MusicTrack(game.audio, Clip.ROOM, game.assets.get(Clip.ROOM.path, Music.class));
             warningNoise = new MusicTrack(game.audio, Clip.REWIND, game.assets.get(Clip.REWIND.path, Music.class));
             gameMenu = new GameMenu(game, Chapter.ROOM, () -> game.openChapter(Chapter.ROOM),
@@ -108,6 +113,9 @@ public class IntroScreen extends ScreenAdapter {
             return;
         }
         started = true;
+        entryFadeTime = 0f;
+        entryFramePending = true;
+        updateCamera(0f);
         gameMenu.attach(new InputAdapter(), null);
         introMusic.play(true, 1.2f);
         lab.start(); // bật tiếng quạt và bắt đầu toàn cảnh phòng
@@ -120,9 +128,19 @@ public class IntroScreen extends ScreenAdapter {
         }
         if (gameMenu.renderIfOpen(delta)) return;
         float dt = gameMenu.gameplayDelta(Math.min(delta, MAX_FRAME_SECONDS));
+        boolean entering = entryFadeTime < ENTRY_FADE_SECONDS;
+        if (entryFramePending) {
+            entryFramePending = false; // Khung đầu luôn đen, kể cả khi nạp asset làm delta tăng lớn.
+        } else if (entering) {
+            entryFadeTime = Math.min(ENTRY_FADE_SECONDS, entryFadeTime + dt);
+        }
         visuals.update(dt);
-        dialogue.update(dt);
-        if (dt > 0f) update(dt);
+        // Chờ nhìn rõ căn phòng rồi mới chạy lời dẫn và nhận thao tác mở đầu.
+        dialogue.update(entering ? 0f : dt);
+        if (dt > 0f) {
+            if (entering) audio.update(dt);
+            else update(dt);
+        }
         updateWarningAudio(dt);
         introMusic.update(dt);
         warningNoise.update(dt);
@@ -131,6 +149,7 @@ public class IntroScreen extends ScreenAdapter {
             introMusic.fadeOut(Math.max(0f, WindowEscapePuzzle.LIGHT_FILL_SECONDS - flow.getStateTime()));
         }
         draw();
+        drawEntryFade();
         gameMenu.afterRender();
         if (dt > 0f && flow.getState() == GameFlowController.State.END) {
             endTime += dt;
@@ -211,6 +230,7 @@ public class IntroScreen extends ScreenAdapter {
         MenuView.queueAssets(game);
         if (!game.assets.isLoaded(Clip.ROOM.path)) game.assets.load(Clip.ROOM.path, Music.class);
         if (!game.assets.isLoaded(Clip.REWIND.path)) game.assets.load(Clip.REWIND.path, Music.class);
+        if (!game.assets.isLoaded(Clip.PETAL.path)) game.assets.load(Clip.PETAL.path, Sound.class);
         if (!game.assets.isLoaded(ACCESS_DENIED_IMAGE)) {
             game.assets.load(ACCESS_DENIED_IMAGE, Texture.class);
         }
@@ -256,12 +276,13 @@ public class IntroScreen extends ScreenAdapter {
             float burst = IntroVisuals.warningBurst(elapsed);
             float phase = elapsed % WARNING_STUTTER_SECONDS;
             float gate = MathUtils.clamp(phase / 0.012f, 0f, 1f)
-                * MathUtils.clamp((0.09f - phase) / 0.018f, 0f, 1f);
+                * MathUtils.clamp((0.075f - phase) / 0.018f, 0f, 1f);
             float level = MathUtils.lerp(0.8f, 0.8f * gate, burst);
-            introMusic.setInterrupted(burst > 0.5f && phase >= 0.09f);
+            introMusic.setInterrupted(burst > 0.5f && phase >= 0.075f);
             introMusic.setLevel(MathUtils.lerp(1f, level, strength));
             // Nhiễu bật rõ trong các khoảng nhạc bị ngắt, vẫn đi qua gain SFX chung.
-            warningNoise.setLevel((0.10f + 0.38f * burst + 0.14f * burst * (1f - gate)) * strength);
+            warningNoise.setLevel((0.12f + 0.43f * burst + 0.14f * burst * (1f - gate))
+                * strength * WARNING_NOISE_GAIN);
         }
     }
 
@@ -278,6 +299,7 @@ public class IntroScreen extends ScreenAdapter {
         lab.update(delta);
         interaction.update(delta, viewport, lab.isNarrationFinished(), dialogueClickConsumed);
         flower.update(delta);
+        if (flower.consumePetalDetached()) audio.onPetalDetached();
         escape.update(delta, dialogueClickConsumed);
         poynting.update(delta);
 
@@ -340,6 +362,7 @@ public class IntroScreen extends ScreenAdapter {
             float elapsed = escape.getStepTime();
             float strength = IntroVisuals.warningStrength(elapsed) * IntroVisuals.warningBurst(elapsed);
             float tick = (float)Math.floor(elapsed * 26f);
+            camera.zoom *= 1f - 0.06f * strength;
             cameraX += (MathUtils.sin(elapsed * 53f) + 0.6f * MathUtils.sin(tick * 12.7f))
                 * ACCESS_DENIED_SHAKE_AMPLITUDE_X * strength;
             cameraY += (MathUtils.sin(elapsed * 71f + 1f) + 0.4f * MathUtils.sin(tick * 8.1f))
@@ -375,7 +398,7 @@ public class IntroScreen extends ScreenAdapter {
         }
 
         // chữ trắng, vẽ sau
-        lab.renderNarration(batch, viewport);
+        if (entryFadeTime >= ENTRY_FADE_SECONDS) lab.renderNarration(batch, viewport);
         interaction.render(batch, viewport);
         // Khi hồi phục, ẩn hẳn khung cảnh báo và chờ lớp đỏ tan hết mới hiện thoại tiếp.
         if (!warning && !recovering) escape.render(batch, viewport);
@@ -396,6 +419,18 @@ public class IntroScreen extends ScreenAdapter {
                 batch.end();
             }
         }
+    }
+
+    /** Fade phủ toàn cảnh, dùng cùng đồng hồ gameplay nên tạm dừng cũng giữ nguyên độ sáng. */
+    private void drawEntryFade() {
+        if (entryFadeTime >= ENTRY_FADE_SECONDS) return;
+        float progress = MathUtils.clamp(entryFadeTime / ENTRY_FADE_SECONDS, 0f, 1f);
+        float alpha = 1f - progress * progress * (3f - 2f * progress);
+        viewport.apply();
+        batch.setProjectionMatrix(camera.combined);
+        batch.begin();
+        visuals.drawBlackCover(batch, viewport, alpha);
+        batch.end();
     }
 
     private static String buildLoadErrorMessage(RuntimeException e) {

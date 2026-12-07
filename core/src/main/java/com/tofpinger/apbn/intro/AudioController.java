@@ -6,11 +6,11 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Disposable;
 import com.tofpinger.apbn.audio.GameAudio;
 import com.tofpinger.apbn.audio.GameAudio.Clip;
+import com.tofpinger.apbn.audio.SoundEffect;
 
 /**
- * Âm thanh tương tác của cảnh mở đầu. Chỉ phát hai âm thanh do AssetCatalog cung cấp:
- * fan.ogg và glass_crack.ogg. Không có API phát file tùy ý, không nhạc nền,
- * tiếng gió hay thoại.
+ * Âm thanh tương tác của cảnh mở đầu: quạt, kính và tiếng cánh hoa tách nhẹ.
+ * Screen nạp asset; controller theo dõi instance và áp dụng mức âm lượng trong Settings.
  *
  * Quy tắc:
  * - Quạt: startFan() phát lặp lớn trong GameConfig.INTRO_DURATION_SECONDS, sau đó giảm dần
@@ -35,19 +35,21 @@ public final class AudioController implements Disposable {
     private final Sound fan;
     private final Sound glassCrack;
     private final GameAudio mixer;
+    private final SoundEffect petal;
 
     private long fanInstanceId = -1L;
     private boolean fanPlaying;
     private float fanElapsed;
     private boolean disposed;
 
-    public AudioController(AssetCatalog assets, GameAudio mixer) {
+    public AudioController(AssetCatalog assets, GameAudio mixer, Sound petalSound) {
         if (assets == null) {
             throw new IllegalArgumentException("AudioController: AssetCatalog không được null.");
         }
         this.fan = assets.getFanSound();
         this.glassCrack = assets.getGlassCrackSound();
         this.mixer = mixer;
+        petal = new SoundEffect(mixer, Clip.PETAL, petalSound);
     }
 
     /** Bắt đầu tiếng quạt (lớn trong đoạn mở đầu rồi giảm nhỏ). Bỏ qua nếu quạt đang chạy. */
@@ -66,9 +68,10 @@ public final class AudioController implements Disposable {
         fanElapsed = 0f;
     }
 
-    /** Cập nhật đường giảm âm lượng của quạt; gọi mỗi khung hình. */
+    /** Cập nhật giảm âm lượng quạt và thanh SFX của tiếng cánh hoa đang phát. */
     public void update(float delta) {
         requireActive();
+        petal.update();
         if (!fanPlaying) {
             return;
         }
@@ -87,6 +90,8 @@ public final class AudioController implements Disposable {
         }
     }
 
+    public void onPetalDetached() { requireActive(); petal.play(); }
+
     /** Poynting thoát qua cửa sổ: dừng hẳn tiếng quạt. */
     public void onWindowExit() {
         requireActive();
@@ -98,6 +103,7 @@ public final class AudioController implements Disposable {
         requireActive();
         stopFan();
         glassCrack.stop();
+        petal.stop();
     }
 
     @Override
@@ -107,6 +113,7 @@ public final class AudioController implements Disposable {
         }
         stopFan();
         glassCrack.stop();
+        petal.stop();
         disposed = true;
     }
 
@@ -114,11 +121,13 @@ public final class AudioController implements Disposable {
     public void pause() {
         if (fanPlaying) fan.pause(fanInstanceId);
         glassCrack.pause();
+        petal.pause();
     }
 
     public void resume() {
         if (fanPlaying) fan.resume(fanInstanceId);
         glassCrack.resume();
+        petal.resume();
     }
 
     // ------------------------------------------------------------------ nội bộ

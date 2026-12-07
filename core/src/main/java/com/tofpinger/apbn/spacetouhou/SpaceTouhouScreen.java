@@ -46,6 +46,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     // 0 = cả bài; 1..12 = nhảy đến phase tương ứng; phase 12 là đoạn boss xuất hiện.
     private int testStartPhase = 0;
     private static final float INTRO_END = 3f;
+    private static final float ENTRY_FADE_SECONDS = 2f;
     private static final int BULLET_POOL_CAPACITY = 10000;
     private static final int ENEMY_POOL_CAPACITY = 10000;
     private static final String PLAYER_SHIP_TEXTURE = "textures/ships/Gradient-Space-Cursor-Ship.png";
@@ -74,6 +75,8 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     private Texture hudPixel;
     private final GameMenu gameMenu;
     private float failureDelay;
+    private float entryFadeTime;
+    private boolean entryFramePending;
 
     // Trạng thái đang chạy, đồng hồ nhạc và combo.
     // Kết quả nhạc và tiến độ chuỗi bắn trúng; GameMenu quản lý tạm dừng và màn thua.
@@ -205,6 +208,8 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         playerShootTimer = 0f;
         state = GameState.RUNNING;
         stageTime = STChart.phaseStartTime(testStartPhase);
+        entryFadeTime = stageTime >= INTRO_END ? ENTRY_FADE_SECONDS : 0f;
+        entryFramePending = entryFadeTime < ENTRY_FADE_SECONDS;
         background.reset(stageTime);
         controlsPanel.setVisible(stageTime < INTRO_END);
 
@@ -239,6 +244,10 @@ public class SpaceTouhouScreen extends ScreenAdapter {
     public void render(float delta) {
         if (gameMenu.renderIfOpen(delta)) return;
         delta = gameMenu.gameplayDelta(delta);
+        // Giữ khung đầu đen hoàn toàn; thời gian nạp cảnh không làm mất đoạn mờ dần.
+        if (entryFramePending) entryFramePending = false;
+        else entryFadeTime = Math.min(ENTRY_FADE_SECONDS,
+            entryFadeTime + MathUtils.clamp(delta, 0f, 0.1f));
         float outroVolume = 1f - MathUtils.clamp((stageTime - (STTransitions.TRACK_DURATION - 1.5f)) / 1.5f, 0f, 1f);
         rhythmMusic.setLevel(outroVolume);
         delta = Math.min(delta, 1f / 30f);
@@ -254,6 +263,7 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         drawHUD();
         drawScreenEffects();
         transitions.drawLight(game.batch, shapes, gameViewport, edgeViewport);
+        drawEntryFade();
         updateFailureMenu(delta);
         gameMenu.afterRender();
         if (state == GameState.COMPLETE) game.completeChapter(Chapter.SPACE_TOUHOU);
@@ -386,7 +396,6 @@ public class SpaceTouhouScreen extends ScreenAdapter {
 
     private void restartLevel() {
         show();
-        gameMenu.requestCountdown();
     }
 
     private void updateGameplay(float delta) {
@@ -738,6 +747,21 @@ public class SpaceTouhouScreen extends ScreenAdapter {
         game.batch.begin();
         shapes.update();
         background.draw(game.batch, shapes, width, height);
+        game.batch.end();
+        game.batch.setColor(Color.WHITE);
+    }
+
+    /** Lớp đen mờ dần trong khoảng nghỉ đầu bài, phủ cả cảnh chơi và HUD. */
+    private void drawEntryFade() {
+        if (entryFadeTime >= ENTRY_FADE_SECONDS) return;
+        float progress = entryFadeTime / ENTRY_FADE_SECONDS;
+        float alpha = 1f - progress * progress * (3f - 2f * progress);
+        edgeViewport.apply();
+        game.batch.setProjectionMatrix(edgeViewport.getCamera().combined);
+        game.batch.begin();
+        shapes.update();
+        shapes.setColor(0f, 0f, 0f, alpha);
+        shapes.filledRectangle(0f, 0f, edgeViewport.getWorldWidth(), edgeViewport.getWorldHeight());
         game.batch.end();
         game.batch.setColor(Color.WHITE);
     }

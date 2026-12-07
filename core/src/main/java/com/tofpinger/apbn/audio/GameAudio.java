@@ -21,12 +21,20 @@ public final class GameAudio {
         LEGACY_LINE("audio/intro.ogg", Bus.MUSIC, 0.41f),
         REWIND("audio/Glitch.mp3", Bus.EFFECTS, 0.14f), // Nguồn mới rất lớn (-7.3 LUFS), hạ khoảng 17 dB.
         GLASS("audio/story/glass_crack.ogg", Bus.EFFECTS, 0.60f),
+        PETAL("audio/story/flower/petal.wav", Bus.EFFECTS, 0.42f),
         DEATH("audio/die_sound.wav", Bus.EFFECTS, 0.80f),
         WATER_SPLASH("audio/water_splash_sound.wav", Bus.EFFECTS, 0.65f),
         SKY_FALL("audio/sky_fall_sound.wav", Bus.EFFECTS, 0.42f),
         PLAYER_SHOT("audio/touhou_graze.mp3", Bus.EFFECTS, 0.07f),
         FAN("audio/story/fan.ogg", Bus.AMBIENCE, 0.24f),
-        SEA_WAVES("audio/story/sea_waves.wav", Bus.AMBIENCE, 0.34f);
+        SEA_WAVES("audio/story/sea_waves.wav", Bus.AMBIENCE, 0.34f),
+
+        // SFX Chương III: cùng mức đỉnh -2.5 dBFS; nền rung trầm dùng gain nhỏ hơn tiếng va/nứt.
+        HORIZON_GRAB("audio/story/horizon/grab.wav", Bus.EFFECTS, 0.28f),
+        HORIZON_BOUNDARY("audio/story/horizon/boundary.wav", Bus.EFFECTS, 0.45f),
+        HORIZON_CRACK("audio/story/horizon/crack.wav", Bus.EFFECTS, 0.45f),
+        HORIZON_RUMBLE("audio/story/horizon/rumble.wav", Bus.EFFECTS, 0.20f),
+        HORIZON_PULL("audio/story/horizon/pull.wav", Bus.EFFECTS, 0.35f);
 
         public final String path;
         public final Bus bus;
